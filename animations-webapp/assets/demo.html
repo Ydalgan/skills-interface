@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animations webapp : démo</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 20px; background: #6f675a; color: #fff; font: 16px/1.4 system-ui, sans-serif; }
+main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; max-width: 1160px; margin: auto; }
+.card { padding: 18px; border-radius: 16px; background: #5a5347; }
+.card h2 { margin: 0; font-size: 15px; }
+.stage { display: grid; place-items: center; align-content: center; gap: 12px; min-height: 250px; }
+.replay { padding: 4px 12px; border: 1px solid #fff8; border-radius: 99px; background: none; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+/* 00. Socle commun */
+:root {
+  --fx-ink: #0d0d0d;          /* surface forte */
+  --fx-paper: #eceeeb;        /* surface claire, texte sur ink */
+  --fx-track: #2f2817;        /* piste, squelette */
+  --fx-muted: #a3a3a3;        /* placeholder sur ink */
+  --fx-danger-bg: #240c0c;
+  --fx-danger: #ff7f80;
+  --fx-success: #00b862;
+  --fx-like: #e60012;
+  --fx-focus: #2f6fed;
+  /* Ressorts pré-calculés : dépassement d'environ 5 % et 13 % */
+  --fx-spring-soft: linear(0, 0.036, 0.124, 0.243, 0.374, 0.504, 0.625, 0.731, 0.821, 0.894, 0.95, 0.991, 1.019, 1.037, 1.047, 1.05, 1.049, 1.045, 1.039, 1.033, 1.026, 1.02, 1.014, 1.01, 1.006, 1.003, 1.001, 0.999, 1);
+  --fx-spring: linear(0, 0.057, 0.196, 0.376, 0.564, 0.738, 0.883, 0.993, 1.068, 1.111, 1.129, 1.127, 1.112, 1.09, 1.065, 1.042, 1.021, 1.005, 0.994, 0.987, 0.984, 0.983, 0.985, 0.987, 0.99, 0.994, 0.996, 0.999, 1);
+  --fx-out: cubic-bezier(.22, 1, .36, 1);
+}
+.fx-focus:focus-visible { outline: 3px solid var(--fx-focus); outline-offset: 3px; }
+.fx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 00. Socle commun */
+.fx-view { width: min(360px, 100%); height: 250px; overflow-y: auto; border-radius: 16px; background: #fff; color: #111; scrollbar-width: thin; }
+
+/* 01. Interrupteur écrasé */
+.fx-switch { width: 64px; height: 34px; padding: 4px; border: 0; border-radius: 99px; background: #85857f; cursor: pointer; transition: background .25s; }
+.fx-switch__thumb { display: block; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: translate .28s cubic-bezier(.5, 0, .2, 1); }
+.fx-switch[aria-checked="true"] { background: var(--fx-ink); }
+.fx-switch[aria-checked="true"] .fx-switch__thumb { translate: 30px; }
+@media (prefers-reduced-motion: reduce) { .fx-switch__thumb { transition: none; } }
+
+/* 02. Maintenir pour confirmer */
+.fx-hold { position: relative; min-width: 190px; padding: 16px 32px; border: 0; border-radius: 99px; background: var(--fx-danger-bg); color: var(--fx-danger); font: inherit; font-weight: 600; cursor: pointer; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: scale .2s var(--fx-out); }
+.fx-hold.is-holding { scale: .965; }
+.fx-hold__fill { position: absolute; inset: 0; display: grid; place-items: center; background: var(--fx-danger); color: var(--fx-danger-bg); clip-path: inset(0 100% 0 0); }
+@media (prefers-reduced-motion: reduce) { .fx-hold { transition: none; } .fx-hold.is-holding { scale: 1; } }
+
+/* 03. Bouton magnétique */
+.fx-magnet { display: inline-block; padding: 36px; margin: -36px; } /* zone d'attraction, immobile */
+.fx-magnet__btn { padding: 16px 32px; border: 0; border-radius: 99px; background: var(--fx-paper); color: var(--fx-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.fx-magnet__label { display: inline-block; }
+
+/* 04. Onglet glissant */
+@property --fx-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fx-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.fx-tabs { position: relative; display: inline-flex; padding: 4px; border-radius: 99px; background: var(--fx-track); }
+.fx-tabs__tab, .fx-tabs__over span { padding: 11px 20px; border: 0; background: none; color: var(--fx-paper); font: inherit; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.fx-tabs__tab { border-radius: 99px; cursor: pointer; }
+.fx-tabs__tab:focus-visible { outline: 3px solid var(--fx-focus); outline-offset: 5px; }
+.fx-tabs__over { position: absolute; inset: 0; display: flex; padding: 4px; border-radius: inherit; background: var(--fx-paper); pointer-events: none; clip-path: inset(4px var(--fx-r) 4px var(--fx-l) round 99px); }
+.fx-tabs__over span { color: var(--fx-ink); }
+.fx-tabs__over.is-right { transition: --fx-r .24s var(--fx-out), --fx-l .3s var(--fx-out) .13s; }
+.fx-tabs__over.is-left { transition: --fx-l .24s var(--fx-out), --fx-r .3s var(--fx-out) .13s; }
+@media (prefers-reduced-motion: reduce) { .fx-tabs__over { transition: none !important; } }
+
+/* 05. Chargement qui passe le relais */
+@property --fx-wave { syntax: '<percentage>'; inherits: false; initial-value: -25%; }
+.fx-relay { display: grid; }
+.fx-relay > * { grid-area: 1 / 1; display: flex; gap: 16px; }
+.fx-relay__skeleton > div { display: flex; flex-direction: column; gap: 9px; }
+.fx-relay__skeleton i { display: block; border-radius: 8px; background: var(--fx-track); }
+.fx-relay__skeleton { mask-image: linear-gradient(90deg, #000 calc(var(--fx-wave) - 22%), rgb(0 0 0 / .35) var(--fx-wave), #000 calc(var(--fx-wave) + 22%)); animation: fx-wave 1.2s linear infinite; }
+.fx-relay__content { visibility: hidden; }
+.fx-relay.is-revealing .fx-relay__content { visibility: visible; mask-image: linear-gradient(90deg, #000 calc(var(--fx-wave) - 22%), transparent var(--fx-wave)); animation: fx-wave .6s ease-in-out both; }
+.fx-relay.is-revealing .fx-relay__skeleton { mask-image: linear-gradient(90deg, transparent calc(var(--fx-wave) - 22%), #000 var(--fx-wave)); animation: fx-wave .6s ease-in-out both; }
+.fx-relay.is-ready .fx-relay__content { visibility: visible; }
+.fx-relay.is-ready .fx-relay__skeleton { display: none; }
+@keyframes fx-wave { from { --fx-wave: -25%; } to { --fx-wave: 125%; } }
+@media (prefers-reduced-motion: reduce) { .fx-relay__skeleton { animation: none; } }
+
+/* 05. Chargement qui passe le relais */
+.demo-photo { width: 110px; height: 150px; border-radius: 8px; background: linear-gradient(160deg, #8fc3dc, #56703f 60%, #b5793a); }
+.demo-text { display: flex; flex-direction: column; align-items: flex-start; width: 150px; }
+.demo-text h3 { margin: 0; font-size: 18px; } .demo-text p { margin: 8px 0; font-size: 13px; }
+.demo-text button { margin-top: auto; padding: 8px 24px; border: 0; border-radius: 99px; background: var(--fx-ink); color: #fff; }
+
+/* 06. Bouton qui devient une barre */
+.fx-progress { position: relative; display: grid; place-items: center; width: min(260px, 100%); height: 52px; } /* hauteur réservée */
+.fx-progress__btn { position: relative; width: 142px; height: 52px; padding: 0; border: 0; border-radius: 99px; overflow: hidden; background: var(--fx-paper); color: var(--fx-ink); font: inherit; font-weight: 600; cursor: pointer; transition: width .3s var(--fx-out), height .3s var(--fx-out), background .25s; }
+.fx-progress__label { position: relative; transition: opacity .12s; }
+.fx-progress__fill { position: absolute; inset: 0; background: var(--fx-success); transform: scaleX(var(--fx-p, 0)); transform-origin: left; transition: transform .25s ease-out; opacity: 0; }
+.fx-progress[data-state="pending"] .fx-progress__btn { width: 100%; height: 8px; background: var(--fx-track); cursor: progress; }
+.fx-progress[data-state="pending"] .fx-progress__label { opacity: 0; }
+.fx-progress[data-state="pending"] .fx-progress__fill { opacity: 1; }
+.fx-progress[data-state="success"] .fx-progress__btn { background: var(--fx-success); }
+.fx-progress[data-state="error"] .fx-progress__btn { background: var(--fx-danger-bg); color: var(--fx-danger); }
+@media (prefers-reduced-motion: reduce) { .fx-progress * { transition: none !important; } }
+
+/* 07. Menu qui sait d'où il vient */
+.fx-menu { position: relative; display: inline-block; }
+.fx-menu__trigger { padding: 10px 22px; border: 0; border-radius: 99px; background: var(--fx-paper); color: var(--fx-ink); font: inherit; font-weight: 600; cursor: pointer; transition: scale .15s; }
+.fx-menu__trigger:active { scale: .95; }
+.fx-menu__panel { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; min-width: 170px; padding: 6px; border-radius: 14px; background: var(--fx-ink); transform-origin: var(--fx-ox, 30px) var(--fx-oy, -20px); scale: 0; opacity: 0; visibility: hidden; transition: scale .15s ease-in, opacity .08s linear .07s, visibility 0s .15s; }
+.fx-menu.is-up .fx-menu__panel { top: auto; bottom: calc(100% + 8px); }
+.fx-menu.is-end .fx-menu__panel { left: auto; right: 0; }
+.fx-menu.is-open .fx-menu__panel { scale: 1; opacity: 1; visibility: visible; transition: scale .5s var(--fx-spring), opacity .08s, visibility 0s; }
+.fx-menu__panel [role=menuitem] { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 9px; background: none; color: var(--fx-paper); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.fx-menu__panel [role=menuitem]:is(:hover, :focus-visible) { background: rgb(255 255 255 / .16); outline: none; }
+.fx-menu.is-open [role=menuitem] { animation: fx-item .2s ease-out calc(60ms + var(--i) * 45ms) backwards; }
+@keyframes fx-item { from { opacity: 0; translate: 0 -5px; } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-menu__panel, .fx-menu.is-open .fx-menu__panel { scale: 1; transition: none; }
+  .fx-menu.is-open [role=menuitem] { animation: none; }
+}
+
+/* 07. Menu qui sait d'où il vient */
+.stage:has(.fx-menu) { align-content: start; padding-top: 24px; }
+
+/* 08. Recherche qui s'ouvre */
+.fx-search { display: flex; width: 48px; height: 48px; max-width: 100%; border-radius: 99px; background: var(--fx-ink); color: #fff; overflow: hidden; transition: width .28s var(--fx-out); }
+.fx-search.is-open { width: 270px; transition: width .5s var(--fx-spring-soft); }
+.fx-search:focus-within { outline: 3px solid var(--fx-focus); outline-offset: 3px; }
+.fx-search__btn { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.fx-search .fx-search__btn:focus-visible { outline: none; }
+.fx-search__input { flex: 1; min-width: 0; padding: 0 20px 0 2px; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; outline: none; opacity: 0; transition: opacity .15s; appearance: none; }
+.fx-search__input::placeholder { color: var(--fx-muted); opacity: 1; }
+.fx-search.is-open .fx-search__input { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fx-search, .fx-search.is-open, .fx-search__input { transition: none; } }
+
+/* 09. Inclinaison selon la vitesse */
+.fx-tilt { position: relative; display: block; width: min(300px, 100%); aspect-ratio: 16 / 10; border-radius: 14px; color: inherit; }
+.fx-tilt__media { position: absolute; inset: 0; border-radius: inherit; background: center / cover linear-gradient(150deg, #5d8f86, #c8d8cc 40%, #2b5a3b 70%, #12301e); }
+.fx-tilt__tag { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; padding: 10px 20px; border-radius: 99px; background: var(--fx-ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.fx-tilt.is-live .fx-tilt__tag { left: 0; top: 0; bottom: auto; translate: none; opacity: 0; transition: opacity .2s; }
+.fx-tilt.is-live.is-over .fx-tilt__tag, .fx-tilt.is-live:focus-visible .fx-tilt__tag { opacity: 1; }
+
+/* 10. Cœur liquide */
+.fx-heart { width: 96px; padding: 6px; border: 0; border-radius: 20px; background: none; color: inherit; cursor: pointer; }
+.fx-heart svg { display: block; width: 100%; overflow: visible; }
+.fx-heart__glass { fill: rgb(127 127 127 / .22); }
+.fx-heart__line { fill: none; stroke: currentColor; stroke-width: 2; }
+.fx-heart__level { transform: translateY(102px); transition: transform .4s ease-in; }
+.fx-heart[aria-pressed="true"] .fx-heart__level { transform: translateY(-16px); transition: transform .65s cubic-bezier(.45, 0, .3, 1); }
+.fx-heart__wave { fill: var(--fx-like); animation: fx-slosh .7s linear infinite paused; }
+.fx-heart__wave.is-back { opacity: .5; animation-duration: 1s; animation-direction: reverse; }
+.fx-heart.is-moving .fx-heart__wave { animation-play-state: running; }
+@keyframes fx-slosh { to { transform: translateX(-100px); } }
+@media (prefers-reduced-motion: reduce) { .fx-heart .fx-heart__level { transition: none; } .fx-heart .fx-heart__wave { animation: none; } }
+
+/* 11. Coche qui se dessine */
+.fx-done { position: relative; display: grid; place-items: center; padding: 15px 30px; border: 0; border-radius: 12px; background: var(--fx-ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .12s; }
+.fx-done > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; transition: opacity .12s, translate .2s var(--fx-out); }
+.fx-done__apres { opacity: 0; translate: 0 6px; }
+.fx-done path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.fx-done::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--fx-success); border-radius: inherit; opacity: 0; pointer-events: none; }
+.fx-done[aria-busy=true] { opacity: .75; }
+.fx-done.is-done { background: #007a45; animation: fx-done-pouls .35s .08s ease-out; }
+.fx-done.is-done .fx-done__avant { opacity: 0; translate: 0 -6px; }
+.fx-done.is-done .fx-done__apres { opacity: 1; translate: 0; }
+.fx-done.is-done path { stroke-dashoffset: 0; transition: stroke-dashoffset .18s .1s ease-out; }
+.fx-done.is-done::after { animation: fx-done-anneau .45s .15s ease-out; }
+@keyframes fx-done-pouls { 40% { scale: 1.05; } }
+@keyframes fx-done-anneau { from { opacity: .7; } to { opacity: 0; inset: -10px; border-radius: 20px; } }
+@media (prefers-reduced-motion: reduce) { .fx-done, .fx-done::after, .fx-done * { animation: none !important; transition: none !important; } }
+
+/* 12. Carte qui s'agrandit */
+.fx-expand { position: relative; width: min(320px, 100%); height: 240px; }
+.fx-expand__carte { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 190px; height: 92px; padding: 18px; overflow: hidden; border-radius: 14px; background: #fff; color: #16181d; box-shadow: 0 8px 24px #0003; }
+.fx-expand__carte.is-open { width: 100%; height: 100%; }
+.fx-expand__carte p { margin: 4px 0 0; font-size: 14px; color: #555b66; white-space: nowrap; }
+.fx-expand__titre { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.fx-expand__titre::after { content: ""; position: absolute; inset: 0; }
+.fx-expand__suite { position: absolute; top: 76px; left: 18px; right: 18px; opacity: 0; transition: opacity .08s; }
+.fx-expand__suite p { white-space: normal; margin-top: 10px; }
+.fx-expand__suite i { display: block; height: 84px; border-radius: 8px; background: linear-gradient(120deg, #ffb68a, #ee7d2b); }
+.is-open .fx-expand__suite { opacity: 1; transition: opacity .2s .22s; }
+
+/* 13. Icône qui se fond */
+.fx-swap { display: grid; place-items: center; width: 76px; height: 76px; border: 0; border-radius: 20px; background: #fff; color: #16181d; cursor: pointer; box-shadow: 0 6px 20px #0002; }
+.fx-swap svg { grid-area: 1 / 1; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .18s, scale .2s var(--fx-out), filter .18s; }
+.fx-swap[aria-pressed=false] svg:last-child, .fx-swap[aria-pressed=true] svg:first-child { opacity: 0; scale: .5; filter: blur(5px); }
+@media (prefers-reduced-motion: reduce) { .fx-swap svg { transition: none; } }
+
+/* 14. Bord élastique */
+.fx-rubber { width: min(260px, 100%); height: 230px; overflow-y: auto; overscroll-behavior: contain; border: 4px solid #16181d; border-radius: 26px; background: #dfe2e8; color: #16181d; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; scrollbar-width: none; }
+.fx-rubber.is-dragging { cursor: grabbing; }
+.fx-rubber ul { display: grid; gap: 8px; margin: 0; padding: 10px; list-style: none; }
+.fx-rubber li { padding: 13px 14px; border-radius: 12px; background: #fff; font-size: 14px; }
+
+/* 15. Dévoilement par masque */
+.fx-unmask { width: min(280px, 100%); margin: 0; }
+.fx-unmask > :first-child { display: block; width: 100%; clip-path: inset(100% 0 0 0 round 14px); }
+.fx-unmask figcaption { margin-top: 10px; overflow: hidden; font-weight: 700; }
+.fx-unmask figcaption span { display: block; translate: 0 110%; }
+.fx-unmask.is-in > :first-child { clip-path: inset(0 0 0 0 round 14px); transition: clip-path .55s var(--fx-out); }
+.fx-unmask.is-in figcaption span { translate: 0; transition: translate .45s .18s var(--fx-out); }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .fx-unmask > :first-child { clip-path: none !important; } .fx-unmask figcaption span { translate: 0 !important; } }
+
+/* 16. Fond qui recule */
+.fx-stage { position: relative; display: grid; place-items: center; width: min(320px, 100%); height: 240px; }
+.fx-stage__fond { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; transition: scale .35s var(--fx-out); }
+.fx-stage__fond.is-back { scale: .95; }
+.fx-stage__fond i { border-radius: 12px; background: #f6ad7b; }
+.fx-stage__fond i:nth-child(2) { background: #8fb4ea; } .fx-stage__fond i:nth-child(3) { background: #cbcb8c; } .fx-stage__fond i:nth-child(4) { background: #8fc6ad; } .fx-stage__fond i:nth-child(5) { background: #efafc4; } .fx-stage__fond i:nth-child(6) { background: #bfaae8; }
+.fx-stage__ouvrir, .fx-stage__fenetre button { padding: 12px 20px; border: 0; border-radius: 10px; background: #16181d; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.fx-stage__ouvrir { position: relative; }
+.fx-stage__fenetre { width: min(270px, 90vw); padding: 18px; border: 0; border-radius: 16px; background: #fff; color: #16181d; box-shadow: 0 20px 60px #0006; opacity: 0; scale: .95; transition: opacity .15s, scale .15s, display .15s allow-discrete, overlay .15s allow-discrete; }
+.fx-stage__fenetre[open] { opacity: 1; scale: 1; transition-duration: .25s; transition-timing-function: var(--fx-out); }
+.fx-stage__fenetre::backdrop { background: #0a0c1000; transition: background .2s, backdrop-filter .2s, display .2s allow-discrete, overlay .2s allow-discrete; }
+.fx-stage__fenetre[open]::backdrop { background: #0a0c1080; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+@starting-style { .fx-stage__fenetre[open] { opacity: 0; scale: .95; } .fx-stage__fenetre[open]::backdrop { background: #0a0c1000; backdrop-filter: blur(0); } }
+.fx-stage__fenetre form { display: grid; gap: 12px; }
+.fx-stage__fenetre label { display: grid; gap: 6px; font-weight: 700; }
+.fx-stage__fenetre input { min-width: 0; padding: 10px 12px; border: 1px solid #aab0bb; border-radius: 8px; font: inherit; }
+@media (prefers-reduced-motion: reduce) { .fx-stage *, .fx-stage__fenetre::backdrop { transition: none !important; } .fx-stage__fond.is-back { scale: 1; } }
+
+/* 17. Bouton qui se resserre */
+.fx-load { display: grid; justify-items: center; gap: 12px; width: min(280px, 100%); }
+.fx-load p { min-height: 1.4em; margin: 0; font-weight: 600; }
+.fx-load__btn { position: relative; display: grid; grid-template-columns: 100%; place-items: center; width: 100%; height: 56px; padding: 0; overflow: hidden; border: 0; border-radius: 28px; background: var(--fx-ink); color: #fff; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: width .28s var(--fx-out), background .15s; }
+.fx-load__btn > * { grid-area: 1 / 1; transition: opacity .12s; }
+.fx-load svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.fx-load circle { stroke-dasharray: .25 1; transform-origin: center; }
+.fx-load path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.fx-load[data-state=busy] .fx-load__btn, .fx-load[data-state=done] .fx-load__btn { width: 56px; cursor: default; }
+.fx-load:is([data-state=busy], [data-state=done]) span { opacity: 0; }
+.fx-load:is([data-state=busy], [data-state=done]) svg { opacity: 1; transition-delay: .15s; }
+.fx-load[data-state=busy] circle { animation: fx-load-tour .8s linear infinite, fx-load-arc 1.6s ease-in-out infinite alternate; }
+.fx-load[data-state=done] .fx-load__btn { background: #12833f; animation: fx-load-pop .35s ease-out; }
+.fx-load[data-state=done] circle { opacity: 0; }
+.fx-load[data-state=done] path { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .2s ease-out; }
+@keyframes fx-load-tour { to { rotate: 360deg; } }
+@keyframes fx-load-arc { to { stroke-dasharray: .75 1; } }
+@keyframes fx-load-pop { 45% { scale: 1.12; } }
+@media (prefers-reduced-motion: reduce) { .fx-load__btn, .fx-load__btn * { transition: none !important; } .fx-load[data-state=done] .fx-load__btn { animation: none; } .fx-load[data-state=busy] circle { animation-duration: 2.5s, 0s; } }
+
+/* 18. Glisser pour confirmer */
+.fx-slide { --p: 0; position: relative; display: grid; place-items: center; width: min(300px, 100%); height: 64px; border-radius: 32px; background: #123d2a; color: #fff; font-weight: 600; transition: background .2s; touch-action: none; user-select: none; -webkit-user-select: none; }
+.fx-slide__texte { opacity: calc(1 - var(--p) * 1.6); }
+.fx-slide__rond { position: absolute; left: 6px; top: 6px; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #123d2a; cursor: grab; touch-action: none; }
+.fx-slide__rond svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.fx-slide.is-done { background: #12833f; }
+.fx-slide.is-done .fx-slide__texte { opacity: 1; padding-right: 44px; }
+
+/* 19. Secousse d'erreur */
+.fx-code { padding: 22px 26px; border-radius: 18px; background: #101314; color: #fff; text-align: center; }
+.fx-code label { display: grid; gap: 14px; font-weight: 600; }
+.fx-code__cases { position: relative; display: flex; justify-content: center; gap: 8px; }
+.fx-code__champ { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: text; }
+.fx-code i { display: grid; place-items: center; width: 44px; height: 52px; border: 2px solid #3b4245; border-radius: 10px; font: 600 22px/1 ui-monospace, monospace; transition: border-color .12s, color .12s, background .12s; }
+.fx-code__champ:focus ~ i.is-next { border-color: #fff; }
+.fx-code.is-error i { border-color: var(--fx-danger); color: var(--fx-danger); background: #ff7f8014; }
+.fx-code.is-ok i { border-color: #3ddc84; color: #3ddc84; }
+.fx-code p { min-height: 1.4em; margin: 12px 0 0; font-size: 14px; color: var(--fx-danger); }
+.fx-code.is-ok p { color: #3ddc84; }
+
+/* 20. Cœur qui éclate */
+.fx-pop { display: flex; align-items: center; gap: 12px; padding: 8px; border: 0; border-radius: 40px; background: none; color: #fff; font: inherit; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.fx-pop__rond { position: relative; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #ffffff26; }
+.fx-pop svg { width: 38px; fill: transparent; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; transition: fill .08s, stroke .08s, scale .12s; }
+.fx-pop:active svg { scale: .8; }
+.fx-pop[aria-pressed=true] svg { fill: #ff2d55; stroke: #ff2d55; }
+.fx-pop__rond i { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #ff2d55; pointer-events: none; }
+.fx-pop__rond i.is-ring { inset: 0; width: auto; height: auto; margin: 0; background: none; border: 2px solid #fff; }
+.fx-pop__nb { display: inline-block; }
+
+/* 21. Bouton qui devient l'écran */
+.fx-grow { position: relative; width: min(290px, 100%); height: 240px; overflow: hidden; border-radius: 22px; background: #f6f2e9; color: #1d1a16; }
+.fx-grow section { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 18px; }
+.fx-grow b { font-size: 20px; }
+.fx-grow span { font-size: 14px; }
+.fx-grow button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.fx-grow__ouvrir { height: 48px; margin-top: 10px; border-radius: 24px; background: #b8392c; color: #fff; }
+.fx-grow__b { visibility: hidden; background: #efe4cf; }
+.fx-grow__b.is-in { visibility: visible; }
+.fx-grow .fx-grow__retour { position: absolute; left: 14px; top: 14px; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #fff; color: inherit; }
+.fx-grow__voile { position: absolute; pointer-events: none; }
+
+/* 22. Copié, puis retour */
+.fx-copy { display: grid; gap: 14px; justify-items: center; padding: 22px; border-radius: 18px; background: #f3ede2; color: #1d1a16; }
+.fx-copy code { padding: 8px 12px; border-radius: 8px; font: 600 20px/1.3 ui-monospace, monospace; letter-spacing: .06em; transition: background .25s; }
+.fx-copy button { display: grid; place-items: center; min-width: 130px; padding: 13px 22px; border: 0; border-radius: 26px; background: #241c10; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .15s; }
+.fx-copy button span { grid-area: 1 / 1; transition: opacity .15s, translate .2s var(--fx-out); }
+.fx-copy button span + span, .fx-copy.is-copied button span:first-child { opacity: 0; translate: 0 6px; }
+.fx-copy.is-copied button span + span { opacity: 1; translate: 0; }
+.fx-copy.is-copied button { background: #12833f; }
+.fx-copy.is-copied code { background: #bfe6cb; }
+@media (prefers-reduced-motion: reduce) { .fx-copy * { transition: none !important; } }
+
+/* 23. Bouton gris qui explique */
+.fx-why { position: relative; display: grid; gap: 50px; width: min(300px, 100%); padding: 18px; border-radius: 18px; background: #f7f7f8; color: #16181d; }
+.fx-why fieldset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; border: 0; }
+.fx-why legend { margin-bottom: 10px; font-size: 14px; }
+.fx-why label { position: relative; padding: 11px 4px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #d5d8de; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; }
+.fx-why input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fx-why label:has(:checked) { background: #4a3fd0; color: #fff; }
+.fx-why label:has(:focus-visible) { outline: 3px solid var(--fx-focus); outline-offset: 2px; }
+.fx-why__bulle { position: absolute; left: 50%; bottom: 76px; padding: 8px 14px; border-radius: 9px; background: #16181d; color: #fff; font-size: 14px; white-space: nowrap; translate: -50% 0; transform-origin: 50% 130%; opacity: 0; scale: .7; transition: opacity .12s, scale .12s; }
+.fx-why__bulle::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: -4px; width: 10px; height: 10px; background: inherit; rotate: 45deg; }
+.fx-why.is-why .fx-why__bulle { opacity: 1; scale: 1; transition: opacity .12s, scale .35s var(--fx-spring); }
+.fx-why button { height: 48px; border: 0; border-radius: 24px; background: #16181d; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.fx-why button[aria-disabled=true] { background: #dcdee3; color: #5d626d; }
+@media (prefers-reduced-motion: reduce) { .fx-why * { transition: none !important; } }
+
+/* 24. Plus qui se déplie */
+.fx-dial { position: relative; width: min(290px, 100%); height: 240px; overflow: hidden; border-radius: 20px; background: #f4f3ef; color: #16181d; }
+.fx-dial::before { content: ""; position: absolute; inset: 0; background: #0000; transition: background .2s; pointer-events: none; }
+.fx-dial.is-open::before { background: #0007; pointer-events: auto; }
+.fx-dial ul { position: absolute; right: 16px; bottom: 84px; display: grid; justify-items: end; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.fx-dial li { --n: 0; transform-origin: 90% 100%; opacity: 0; translate: 0 calc(60px + (2 - var(--n)) * 46px); scale: .5; transition: opacity .1s, translate .15s, scale .15s; }
+.fx-dial li:nth-last-child(2) { --n: 1; } .fx-dial li:nth-last-child(3) { --n: 2; }
+.fx-dial li button { min-height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #fff; color: inherit; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px #0003; }
+.fx-dial.is-open li { opacity: 1; translate: 0; scale: 1; transition: opacity .12s, translate .4s var(--fx-spring-soft), scale .4s var(--fx-spring-soft); transition-delay: calc(var(--n) * 60ms); }
+.fx-dial li button:focus-visible { outline: 3px solid var(--fx-focus); outline-offset: 2px; }
+.fx-dial__plus { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1f2d52; color: #fff; cursor: pointer; transition: background .2s; }
+.fx-dial__plus svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; transition: rotate .3s var(--fx-spring); }
+.fx-dial.is-open .fx-dial__plus { background: #16181d; }
+.fx-dial.is-open .fx-dial__plus svg { rotate: 45deg; }
+@media (prefers-reduced-motion: reduce) { .fx-dial *, .fx-dial::before { transition: none !important; } }
+
+/* 25. Verre liquide */
+.fx-glass { position: relative; display: grid; place-items: center; width: 116px; height: 84px; padding: 0; border: 0; border-radius: 42px; background: #ffffff1f; color: #fff; cursor: pointer; touch-action: none; -webkit-backdrop-filter: blur(5px) saturate(1.5); backdrop-filter: blur(5px) saturate(1.5); box-shadow: inset 0 0 0 1px #ffffff59, inset 2px 3px 4px -2px #fff, inset -2px -3px 5px -3px #ffffffb3, 0 10px 30px #0004; transition: scale .25s var(--fx-spring); }
+.fx-glass:active { scale: .94; }
+.fx-glass:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fx-glass svg { width: 34px; fill: currentColor; filter: drop-shadow(0 1px 3px #0009); }
+@media (prefers-reduced-transparency: reduce) { .fx-glass { background: #17323acc; } }
+
+/* 25. Verre liquide */
+.fx-glass-scene { display: grid; place-items: center; width: min(320px, 100%); height: 240px; overflow: hidden; border-radius: 18px; background: repeating-linear-gradient(115deg, #0b5f63 0 16px, #1c9a94 16px 30px, #e9f4ec 30px 36px, #0f7a7c 36px 58px); }
+
+/* 26. Révélation liquide */
+.fx-lens { width: min(340px, 100%); height: 240px; overflow: hidden; border-radius: 18px; touch-action: pan-y; }
+.fx-lens svg { display: block; width: 100%; height: 100%; }
+
+/* 27. Page en perspective */
+.fx-fly { height: 1100px; }
+.fx-fly__vue { position: sticky; top: 0; height: 250px; overflow: hidden; perspective: 260px; perspective-origin: 50% 0; background: #0b0d14; }
+.fx-fly__piste { position: absolute; left: 14%; right: 14%; bottom: 0; transform-origin: 50% 100%; transform: rotateX(48deg) translateY(var(--y, 0px)); will-change: transform; }
+.fx-fly section { height: 210px; padding: 24px; background: #1d35d6; color: #fff; border-bottom: 1px solid #ffffff55; }
+.fx-fly section:nth-child(even) { background: #7a1fb8; }
+.fx-fly h3 { margin: 0; font-size: 34px; line-height: 1.1; } .fx-fly p { margin: 8px 0 0; font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .fx-fly { height: auto; } .fx-fly__vue { position: static; height: auto; perspective: none; } .fx-fly__piste { position: static; transform: none; } }
+
+/* 28. Objets qu'on bouscule */
+.fx-toss { display: block; width: min(340px, 100%); height: 240px; border-radius: 18px; background: #14161c; cursor: pointer; touch-action: pan-y; }
+
+/* 29. Poussière de particules */
+.fx-dust { display: block; width: min(340px, 100%); height: 220px; border-radius: 18px; background: linear-gradient(#c9d0dc, #8f9bb0); touch-action: pan-y; }
+
+/* 30. Défilement génie */
+.fx-bend { display: grid; gap: 6px; padding: 6px 12%; background: #0c0c0d; }
+.fx-bend article { display: flex; justify-content: space-between; flex-direction: column; height: 190px; padding: 18px 44px; background: #e9e8e4 linear-gradient(135deg, #5b5f66, #23262b) no-repeat 44px 18px / 90px 90px; color: #16181d; }
+.fx-bend b { align-self: flex-end; }
+.fx-bend h3 { margin: 0; font-size: 28px; line-height: 1; }
+
+/* 31. Produit qui se retourne */
+.fx-spin3d { display: grid; align-content: end; justify-items: center; gap: 14px; width: min(320px, 100%); height: 250px; padding: 14px; overflow: hidden; border-radius: 20px; color: #16181d; transition: background-color .5s; }
+.fx-spin3d__scene { height: 160px; perspective: 700px; }
+.fx-spin3d__objet { position: relative; width: 76px; height: 150px; transform-style: preserve-3d; transform: rotateZ(6deg); }
+.fx-spin3d__objet i { position: absolute; left: 50%; top: 0; height: 100%; backface-visibility: hidden; background-image: linear-gradient(#0002, #fff5 6%, #0000 12% 90%, #0003), var(--etiquette); background-size: 100% 100%, var(--tour) 100%; background-position: 0 0, var(--x) 0; }
+.fx-spin3d__choix { display: flex; align-items: center; gap: 12px; }
+.fx-spin3d__choix button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: inherit; font: inherit; font-size: 18px; cursor: pointer; }
+.fx-spin3d__choix span { min-width: 130px; padding: 10px 14px; border-radius: 22px; background: #fff; text-align: center; font-weight: 600; }
+
+/* 32. Tunnel */
+.fx-tunnel { height: 1500px; }
+.fx-tunnel__vue { position: sticky; top: 0; display: grid; place-items: center; height: 250px; overflow: hidden; background: #fff; }
+.fx-tunnel__vue > * { grid-area: 1 / 1; }
+.fx-tunnel canvas { width: 100%; height: 100%; opacity: calc(1 - var(--fin, 0)); }
+.fx-tunnel p { margin: 0; font-size: 20px; font-weight: 700; color: #16181d; opacity: var(--fin, 0); }
+
+/* 33. Fenêtre qui s'ouvre */
+.fx-window { height: 900px; }
+.fx-window__vue { --p: 0; --o: clamp(0, var(--p) * 1.25, 1); position: sticky; top: 0; height: 250px; overflow: hidden; background: #fff; color: #16181d; font-family: Georgia, serif; }
+.fx-window__image { position: absolute; inset: 0; background: radial-gradient(circle at 25% 20%, #6d5bd0, #0000 45%), radial-gradient(circle at 80% 75%, #3f6bff, #0000 40%), #0b0b16; clip-path: inset(calc(12% * (1 - var(--o))) calc(49.4% * (1 - var(--o))) round calc(10px * (1 - var(--o)))); }
+.fx-window span { position: absolute; font-size: 24px; }
+.fx-window span:nth-child(1) { left: 16%; top: 26%; translate: calc(var(--o) * -160px) 0; }
+.fx-window span:nth-child(2) { right: 14%; top: 60%; translate: calc(var(--o) * 160px) 0; }
+.fx-window h3 { position: absolute; inset: auto 0 34px; margin: 0; text-align: center; font-size: 30px; font-weight: 400; color: #fff; opacity: clamp(0, (var(--p) - .8) * 8, 1); translate: 0 calc(12px * (1 - clamp(0, (var(--p) - .8) * 8, 1))); }
+@media (prefers-reduced-motion: reduce) { .fx-window { height: auto; } .fx-window__vue { --p: 1 !important; } }
+
+/* 34. Carrousel cylindre */
+.fx-cyl { width: min(360px, 100%); height: 220px; overflow: hidden; border-radius: 18px; background: #fbfbf9; perspective: 420px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fx-cyl:active { cursor: grabbing; }
+.fx-cyl__roue { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform: translateZ(140px) rotateX(-7deg) rotateY(var(--a, 0deg)); }
+.fx-cyl a { position: absolute; width: 150px; height: 96px; margin: -48px 0 0 -75px; display: grid; place-items: center; border-radius: 10px; background: hsl(calc(var(--i) * 47) 62% 40%); color: #fff; font-weight: 700; text-decoration: none; backface-visibility: hidden; transform: rotateY(calc(var(--i) * var(--pas))) translateZ(calc(var(--r) * -1)); }
+
+/* 35. Page qui se construit */
+.fx-build { position: relative; display: grid; grid-template-columns: 1fr 92px; align-content: center; gap: 12px 16px; width: min(330px, 100%); height: 240px; padding: 20px; overflow: hidden; border-radius: 18px; background: #121216; color: #fff; }
+.fx-build h3 { grid-column: 1 / -1; margin: 0; font-size: 22px; }
+.fx-build p { margin: 0; font-size: 14px; }
+.fx-build__image { grid-row: 2 / 4; grid-column: 2; border-radius: 10px; background: linear-gradient(160deg, #ff5063, #b3203c); }
+.fx-build a { justify-self: start; padding: 10px 16px; border-radius: 8px; background: #fff; color: #16181d; font-size: 14px; font-weight: 600; text-decoration: none; }
+.fx-build__cadre { position: absolute; border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); pointer-events: none; }
+.fx-build__cadre::before { content: ""; position: absolute; right: -4px; bottom: -4px; width: 6px; height: 6px; border: 1.5px solid var(--c); background: #fff; }
+.fx-build__cadre svg { position: absolute; left: 100%; top: 100%; width: 18px; fill: var(--c); stroke: #fff; stroke-width: 1.5; }
+
+</style></head><body><main>
+<section class="card"><h2>01. Interrupteur écrasé</h2><div class="stage"><button class="fx-switch fx-focus" type="button" role="switch" aria-checked="false" aria-label="Notifications">
+  <span class="fx-switch__thumb"></span>
+</button>
+</div></section>
+<section class="card"><h2>02. Maintenir pour confirmer</h2><div class="stage"><button class="fx-hold fx-focus" type="button" data-label="Supprimer" data-hold="Maintiens…" data-done="Supprimé">
+  <span class="fx-hold__label">Supprimer</span>
+</button>
+</div></section>
+<section class="card"><h2>03. Bouton magnétique</h2><div class="stage"><span class="fx-magnet">
+  <button class="fx-magnet__btn fx-focus" type="button"><span class="fx-magnet__label">Découvrir</span></button>
+</span>
+</div></section>
+<section class="card"><h2>04. Onglet glissant</h2><div class="stage"><div class="fx-tabs" role="tablist" aria-label="Navigation">
+  <button class="fx-tabs__tab" role="tab" type="button" aria-selected="true">Accueil</button>
+  <button class="fx-tabs__tab" role="tab" type="button" aria-selected="false">Projets</button>
+  <button class="fx-tabs__tab" role="tab" type="button" aria-selected="false">Contact</button>
+</div>
+</div></section>
+<section class="card"><h2>05. Chargement qui passe le relais</h2><div class="stage"><article class="fx-relay" aria-busy="true">
+  <div class="fx-relay__content" inert>
+    <div class="demo-photo" role="img" aria-label="Photo de la collection"></div>
+    <div class="demo-text"><h3>Nouvelle collection</h3><p>Douze pièces, cousues à la main.</p><button type="button">Voir</button></div>
+  </div>
+  <div class="fx-relay__skeleton" aria-hidden="true">
+    <i style="width:110px;height:150px"></i>
+    <div><i style="width:120px;height:18px"></i><i style="width:92px;height:18px"></i><i style="width:140px;height:10px"></i><i style="width:80px;height:34px;border-radius:99px;margin-top:auto"></i></div>
+  </div>
+</article>
+</div></section>
+<section class="card"><h2>06. Bouton qui devient une barre</h2><div class="stage"><div class="fx-progress">
+  <button class="fx-progress__btn fx-focus" type="button">
+    <span class="fx-progress__fill"></span><span class="fx-progress__label">Envoyer</span>
+  </button>
+  <span class="fx-sr" role="status"></span>
+</div>
+</div></section>
+<section class="card"><h2>07. Menu qui sait d'où il vient</h2><div class="stage"><div class="fx-menu">
+  <button class="fx-menu__trigger fx-focus" type="button" aria-haspopup="menu" aria-expanded="false">Options</button>
+  <div class="fx-menu__panel" role="menu" aria-label="Options">
+    <button role="menuitem" type="button" tabindex="-1">Renommer</button>
+    <button role="menuitem" type="button" tabindex="-1">Dupliquer</button>
+    <button role="menuitem" type="button" tabindex="-1">Partager</button>
+    <button role="menuitem" type="button" tabindex="-1">Archiver</button>
+  </div>
+</div>
+</div></section>
+<section class="card"><h2>08. Recherche qui s'ouvre</h2><div class="stage"><form class="fx-search" role="search">
+  <button class="fx-search__btn fx-focus" type="submit" aria-label="Ouvrir la recherche" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+  </button>
+  <input class="fx-search__input" type="search" name="q" placeholder="Rechercher" aria-label="Rechercher" autocomplete="off" inert>
+</form>
+</div></section>
+<section class="card"><h2>09. Inclinaison selon la vitesse</h2><div class="stage"><a class="fx-tilt fx-focus" href="#explorer" aria-label="Explorer la vallée">
+  <span class="fx-tilt__media"></span>
+  <span class="fx-tilt__tag" aria-hidden="true">Explorer</span>
+</a>
+</div></section>
+<section class="card"><h2>10. Cœur liquide</h2><div class="stage"><button class="fx-heart fx-focus" type="button" aria-pressed="false" aria-label="Ajouter aux favoris">
+  <svg viewBox="0 0 100 90" aria-hidden="true">
+    <clipPath id="fx-heart-clip"><path d="M50 88C18 64 2 47 2 27A24 24 0 0 1 50 17 24 24 0 0 1 98 27C98 47 82 64 50 88Z"/></clipPath>
+    <g class="fx-heart__clip" clip-path="url(#fx-heart-clip)">
+      <rect class="fx-heart__glass" width="100" height="90"/>
+      <g class="fx-heart__level">
+        <path class="fx-heart__wave is-back" d="M-100 0q25-12 50 0t50 0 50 0 50 0 50 0 50 0V130H-100Z"/>
+        <path class="fx-heart__wave" d="M-100 4q25 12 50 0t50 0 50 0 50 0 50 0 50 0V130H-100Z"/>
+      </g>
+    </g>
+    <path class="fx-heart__line" d="M50 88C18 64 2 47 2 27A24 24 0 0 1 50 17 24 24 0 0 1 98 27C98 47 82 64 50 88Z"/>
+  </svg>
+</button>
+</div></section>
+<section class="card"><h2>11. Coche qui se dessine</h2><div class="stage"><button class="fx-done fx-focus" type="button">
+  <span class="fx-done__avant">Enregistrer</span>
+  <span class="fx-done__apres" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 13l4.5 4.5L19 7.5" pathLength="1"/></svg>Enregistré</span>
+</button>
+</div></section>
+<section class="card"><h2>12. Carte qui s'agrandit</h2><div class="stage"><div class="fx-expand">
+  <article class="fx-expand__carte">
+    <button class="fx-expand__titre fx-focus" type="button" aria-expanded="false">Dossier Martin</button>
+    <p>Visite prévue mardi</p>
+    <div class="fx-expand__suite" inert><i></i><p>Clés à récupérer à l'agence. Prévoir les diagnostics et le plan du sous-sol.</p></div>
+  </article>
+</div>
+</div></section>
+<section class="card"><h2>13. Icône qui se fond</h2><div class="stage"><button class="fx-swap fx-focus" type="button" aria-pressed="false" aria-label="Thème sombre">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+</button>
+</div></section>
+<section class="card"><h2>14. Bord élastique</h2><div class="stage"><div class="fx-rubber fx-focus" tabindex="0" role="region" aria-label="Rendez-vous de la semaine">
+  <ul><li>Lundi, visite rue Pasteur</li><li>Mardi, état des lieux</li><li>Mercredi, signature</li><li>Jeudi, relevé de compteurs</li><li>Vendredi, remise des clés</li><li>Samedi, portes ouvertes</li></ul>
+</div>
+</div></section>
+<section class="card"><h2>15. Dévoilement par masque</h2><div class="stage"><figure class="fx-unmask">
+  <svg viewBox="0 0 280 150" role="img" aria-label="Montagnes au coucher du soleil"><rect width="280" height="150" fill="#ffb877"/><circle cx="205" cy="45" r="20" fill="#fff3d0"/><path d="M0 150 90 60l90 90z" fill="#a9623a"/><path d="M120 150l90-70 90 70z" fill="#6d3420"/></svg>
+  <figcaption><span>Nouveautés de l'été</span></figcaption>
+</figure>
+</div></section>
+<section class="card"><h2>16. Fond qui recule</h2><div class="stage"><div class="fx-stage">
+  <div class="fx-stage__fond"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <button class="fx-stage__ouvrir fx-focus" type="button">Renommer</button>
+  <dialog class="fx-stage__fenetre" aria-label="Renommer le projet">
+    <form method="dialog"><label>Nom du projet<input value="Lancement printemps" autocomplete="off"></label><button>Enregistrer</button></form>
+  </dialog>
+</div>
+</div></section>
+<section class="card"><h2>17. Bouton qui se resserre</h2><div class="stage"><div class="fx-load">
+  <button class="fx-load__btn fx-focus" type="button"><span>Réserver à 20 h 30</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" pathLength="1"/><path d="M6 12.5l4 4L18 8.5" pathLength="1"/></svg></button>
+  <p role="status" data-done="Table réservée, 20 h 30"></p>
+</div>
+</div></section>
+<section class="card"><h2>18. Glisser pour confirmer</h2><div class="stage"><div class="fx-slide" data-done="Mission acceptée">
+  <span class="fx-slide__texte">Glisse pour accepter</span>
+  <button class="fx-slide__rond fx-focus" type="button" aria-label="Accepter la mission"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+</div></section>
+<section class="card"><h2>19. Secousse d'erreur</h2><div class="stage"><div class="fx-code">
+  <label>Entre ton code<span class="fx-code__cases"><input class="fx-code__champ" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*"><i></i><i></i><i></i><i></i></span></label>
+  <p role="alert"></p>
+</div>
+</div></section>
+<section class="card"><h2>20. Cœur qui éclate</h2><div class="stage"><button class="fx-pop fx-focus" type="button" aria-pressed="false" aria-label="J'aime">
+  <span class="fx-pop__rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.3 3.5 9.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.7c0 6-8.5 11.2-8.5 11.2z"/></svg></span>
+  <span class="fx-pop__nb">2184</span>
+</button>
+</div></section>
+<section class="card"><h2>21. Bouton qui devient l'écran</h2><div class="stage"><div class="fx-grow">
+  <section class="fx-grow__a"><b>Maison Citron</b><span>3 chambres, terrasse, vue mer</span><button class="fx-grow__ouvrir fx-focus" type="button">Voir le bien</button></section>
+  <section class="fx-grow__b" inert><button class="fx-grow__retour fx-focus" type="button">Retour</button><b>Chambre principale</b><span>18 m², balcon plein sud</span></section>
+</div>
+</div></section>
+<section class="card"><h2>22. Copié, puis retour</h2><div class="stage"><div class="fx-copy">
+  <code>VISITE-7Q4K</code>
+  <button class="fx-focus" type="button"><span>Copier</span><span aria-hidden="true">✓ Copié</span></button>
+</div>
+</div></section>
+<section class="card"><h2>23. Bouton gris qui explique</h2><div class="stage"><form class="fx-why">
+  <fieldset><legend>Jeudi, choisis une heure</legend>
+    <label><input type="radio" name="heure" value="9 h 30">9 h 30</label><label><input type="radio" name="heure" value="12 h 15">12 h 15</label><label><input type="radio" name="heure" value="17 h 45">17 h 45</label></fieldset>
+  <span class="fx-why__bulle" role="status"></span>
+  <button class="fx-focus" type="submit" aria-disabled="true" data-why="Choisis d'abord une heure">Réserver</button>
+</form>
+</div></section>
+<section class="card"><h2>24. Plus qui se déplie</h2><div class="stage"><div class="fx-dial">
+  <ul inert><li><button type="button">Écrire une note</button></li><li><button type="button">Note vocale</button></li><li><button type="button">Photo</button></li></ul>
+  <button class="fx-dial__plus fx-focus" type="button" aria-expanded="false" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+</div></section>
+<section class="card"><h2>25. Verre liquide</h2><div class="stage"><div class="fx-glass-scene"><button class="fx-glass" type="button" aria-label="Lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+</div></section>
+<section class="card"><h2>26. Révélation liquide</h2><div class="stage"><div class="fx-lens">
+  <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Une maison ; au passage du curseur, sa structure apparaît">
+    <defs><filter id="fx-lens-goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter>
+      <mask id="fx-lens-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="240"><g class="fx-lens__taches" filter="url(#fx-lens-goo)" fill="#fff"></g></mask></defs>
+    <g><rect width="320" height="240" fill="#dff0f7"/><rect y="195" width="320" height="45" fill="#8fbf7f"/><path d="M80 110h160v90H80z" fill="#f4e3c8"/><path d="M62 112 160 42l98 70z" fill="#b5502f"/><path d="M145 145h32v55h-32z" fill="#6b3d24"/><path d="M95 130h34v30H95zM193 130h34v30h-34z" fill="#7fb3cf"/></g>
+    <g mask="url(#fx-lens-mask)"><rect width="320" height="240" fill="#12233f"/><g fill="none" stroke="#9fd0ff" stroke-width="1.5"><path d="M80 110h160v90H80zM62 112l98-70 98 70zM80 155h160M107 110v90M134 110v90M188 110v90M215 110v90M111 77v35M160 42v70M209 77v35M111 77h98M0 200h320M145 145h32v55h-32z"/></g></g>
+  </svg>
+</div>
+</div></section>
+<section class="card"><h2>27. Page en perspective</h2><div class="stage"><div class="fx-view" tabindex="0" role="region" aria-label="Nouveautés en perspective">
+  <div class="fx-fly"><div class="fx-fly__vue"><div class="fx-fly__piste">
+    <section><h3>Printemps</h3><p>Nouveau planning</p></section><section><h3>Été</h3><p>Partage de photos</p></section><section><h3>Automne</h3><p>Suivi des comptes</p></section><section><h3>Hiver</h3><p>Bilan de l'année</p></section>
+  </div></div></div>
+</div>
+</div></section>
+<section class="card"><h2>28. Objets qu'on bouscule</h2><div class="stage"><canvas class="fx-toss" aria-hidden="true"></canvas>
+</div></section>
+<section class="card"><h2>29. Poussière de particules</h2><div class="stage"><canvas class="fx-dust" role="img" aria-label="Bonjour" data-text="Bonjour"></canvas>
+</div></section>
+<section class="card"><h2>30. Défilement génie</h2><div class="stage"><div class="fx-view" tabindex="0" role="region" aria-label="Réalisations">
+  <div class="fx-bend"><article><b>1</b><h3>Îles Canaries</h3></article><article><b>2</b><h3>Atelier Nord</h3></article><article><b>3</b><h3>Collectif Héros</h3></article><article><b>4</b><h3>Glace Boba</h3></article><article><b>5</b><h3>Forner</h3></article></div>
+</div>
+</div></section>
+<section class="card"><h2>31. Produit qui se retourne</h2><div class="stage"><div class="fx-spin3d">
+  <div class="fx-spin3d__scene"><div class="fx-spin3d__objet"></div></div>
+  <div class="fx-spin3d__choix"><button class="fx-focus" type="button" aria-label="Précédent">←</button><span role="status"></span><button class="fx-focus" type="button" aria-label="Suivant">→</button></div>
+  <ul hidden><li data-fond="#a9dc7f" data-couleur="#1f7a3d">Melon menthe</li><li data-fond="#f7cf6b" data-couleur="#d3452f">Pamplemousse</li><li data-fond="#bfd4ff" data-couleur="#3c3aa8">Myrtille</li></ul>
+</div>
+</div></section>
+<section class="card"><h2>32. Tunnel</h2><div class="stage"><div class="fx-view" tabindex="0" role="region" aria-label="Tunnel d'images"><div class="fx-tunnel"><div class="fx-tunnel__vue"><canvas aria-hidden="true"></canvas><p>Et maintenant, la suite</p></div></div></div>
+</div></section>
+<section class="card"><h2>33. Fenêtre qui s'ouvre</h2><div class="stage"><div class="fx-view" tabindex="0" role="region" aria-label="Fenêtre qui s'ouvre"><div class="fx-window"><div class="fx-window__vue">
+  <span aria-hidden="true">On crée</span><span aria-hidden="true">des lieux</span>
+  <div class="fx-window__image"></div><h3>On crée des lieux</h3>
+</div></div></div>
+</div></section>
+<section class="card"><h2>34. Carrousel cylindre</h2><div class="stage"><div class="fx-cyl fx-focus" tabindex="0" role="group" aria-label="Réalisations, flèches gauche et droite pour tourner">
+  <div class="fx-cyl__roue"><a href="#a">Fantôme</a><a href="#b">Graphite</a><a href="#c">Paramètre</a><a href="#d">Balise</a><a href="#e">Vagabond</a><a href="#f">Merlin</a><a href="#g">Citron</a><a href="#h">Atelier</a><a href="#i">Boréal</a><a href="#j">Sillage</a></div>
+</div>
+</div></section>
+<section class="card"><h2>35. Page qui se construit</h2><div class="stage"><div class="fx-build">
+  <h3 data-bloc>Bonjour, moi c'est Sam</h3>
+  <p data-bloc>J'aide les équipes à ranger leurs outils et à gagner du temps.</p>
+  <div class="fx-build__image" data-bloc></div>
+  <a data-bloc href="#contact">Me contacter</a>
+</div>
+</div></section>
+</main><script>
+// 00. Socle commun
+const fxReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fxFinePointer = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+const fxMs = ms => (fxReduced() ? 0 : ms);
+const fxClamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+// Zone annoncée par les lecteurs d'écran, posée juste après l'élément.
+function fxLive(el) {
+  const live = Object.assign(document.createElement('span'), { className: 'fx-sr' });
+  live.setAttribute('role', 'status');
+  el.after(live);
+  return live;
+}
+// Émet fx:action et attend la promesse que l'application donne avec e.detail.waitUntil(promesse).
+async function fxAction(el, detail = {}) {
+  let attente;
+  el.dispatchEvent(new CustomEvent('fx:action', { bubbles: true, detail: { ...detail, waitUntil: p => { attente = p; } } }));
+  return attente;
+}
+// Boucle d'animation suspendue dès que l'élément sort de l'écran. tick reçoit les secondes écoulées.
+function fxLoop(el, tick) {
+  let raf = 0, avant = 0;
+  const run = t => { const dt = Math.min(t - (avant || t), 50) / 1000; avant = t; raf = requestAnimationFrame(run); tick(dt, t); };
+  new IntersectionObserver(es => { cancelAnimationFrame(raf); avant = 0; if (es.at(-1).isIntersecting) raf = requestAnimationFrame(run); }).observe(el);
+}
+// Avancement de 0 à 1 d'une piste haute, dans la page ou dans un conteneur qui défile.
+function fxScroll(piste, cb) {
+  let sc = piste.parentElement;
+  while (sc && sc !== document.body && !/auto|scroll/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+  const page = !sc || sc === document.body;
+  const run = () => {
+    const r = piste.getBoundingClientRect(), haut = page ? 0 : sc.getBoundingClientRect().top, h = page ? innerHeight : sc.clientHeight;
+    cb(fxClamp((haut - r.top) / Math.max(1, r.height - h)));
+  };
+  (page ? window : sc).addEventListener('scroll', run, { passive: true });
+  new ResizeObserver(run).observe(piste);
+  run();
+}
+
+// 01. Interrupteur écrasé
+function initSwitch(root = document) {
+  root.querySelectorAll('.fx-switch').forEach(sw => {
+    const thumb = sw.firstElementChild;
+    sw.addEventListener('click', () => {
+      const on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', on);
+      sw.dispatchEvent(new CustomEvent('fx:change', { bubbles: true, detail: { on } }));
+      if (fxReduced()) return;
+      thumb.style.transformOrigin = on ? 'right center' : 'left center'; // s'écrase contre le bord atteint
+      thumb.getAnimations().filter(a => a.id === 'squash').forEach(a => a.cancel());
+      thumb.animate([
+        { scale: '1 1' },
+        { scale: '1.35 .8', offset: .3 },
+        { scale: '.72 1.12', offset: .58 },
+        { scale: '1.07 .97', offset: .8 },
+        { scale: '1 1' },
+      ], { id: 'squash', duration: 480, easing: 'ease-out' });
+    });
+  });
+}
+
+// 02. Maintenir pour confirmer
+function initHold(root = document, duration = 1500) {
+  root.querySelectorAll('.fx-hold').forEach(btn => {
+    const label = btn.querySelector('.fx-hold__label');
+    const fill = Object.assign(document.createElement('span'), { className: 'fx-hold__fill' });
+    fill.setAttribute('aria-hidden', 'true');
+    btn.append(fill);
+    const setText = t => { label.textContent = fill.textContent = t; };
+    setText(btn.dataset.label);
+    let anim, done = false;
+
+    const confirmed = () => {
+      done = true;
+      btn.classList.remove('is-holding');
+      setText(btn.dataset.done);
+      btn.dispatchEvent(new CustomEvent('fx:confirm', { bubbles: true }));
+    };
+    const start = () => {
+      if (done) return;
+      btn.classList.add('is-holding');
+      setText(btn.dataset.hold);
+      if (!anim || anim.playState === 'idle') {
+        anim = fill.animate({ clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] }, { duration, fill: 'forwards' });
+        anim.onfinish = () => (anim.playbackRate > 0 ? confirmed() : anim.cancel());
+      } else { anim.playbackRate = 1; anim.play(); }
+    };
+    const stop = () => {
+      if (done || !btn.classList.contains('is-holding')) return;
+      btn.classList.remove('is-holding');
+      setText(btn.dataset.label);
+      if (!anim.currentTime) return anim.cancel(); // sinon play() en arrière repartirait de la fin
+      anim.playbackRate = -Math.max(1, anim.currentTime / 300);
+      anim.play();
+    };
+
+    btn.addEventListener('pointerdown', e => { if (e.button === 0) { btn.setPointerCapture(e.pointerId); start(); } });
+    ['pointerup', 'pointercancel', 'blur'].forEach(t => btn.addEventListener(t, stop));
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+    btn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) start(); } });
+    btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stop(); } });
+    // Lecteur d'écran ou commande vocale : clic sans maintien possible, donc confirmation classique.
+    btn.addEventListener('click', e => { if (e.detail === 0 && !done && confirm(btn.dataset.label + ' ?')) confirmed(); });
+    btn.fxReset = () => { done = false; anim?.cancel(); setText(btn.dataset.label); };
+  });
+}
+
+// 03. Bouton magnétique
+function initMagnet(root = document, { pull = .3, depth = .2, stiffness = 190, damping = 15 } = {}) {
+  if (fxReduced() || !fxFinePointer()) return;
+  root.querySelectorAll('.fx-magnet').forEach(zone => {
+    const btn = zone.querySelector('.fx-magnet__btn'), label = zone.querySelector('.fx-magnet__label');
+    let x = 0, y = 0, vx = 0, vy = 0, tx = 0, ty = 0, raf = 0, last = 0;
+    const tick = now => {
+      const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+      vx += ((tx - x) * stiffness - vx * damping) * dt; x += vx * dt;
+      vy += ((ty - y) * stiffness - vy * damping) * dt; y += vy * dt;
+      const still = Math.hypot(tx - x, ty - y) < .001 && Math.hypot(vx, vy) < .01;
+      if (still) { x = tx; y = ty; }
+      btn.style.translate = `${x * pull}px ${y * pull}px`;
+      label.style.translate = `${x * depth}px ${y * depth}px`;
+      raf = still ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    zone.addEventListener('pointermove', e => {
+      const r = zone.getBoundingClientRect();
+      tx = e.clientX - r.left - r.width / 2; ty = e.clientY - r.top - r.height / 2; wake();
+    });
+    zone.addEventListener('pointerleave', () => { tx = ty = 0; wake(); });
+  });
+}
+
+// 04. Onglet glissant
+function initTabs(root = document) {
+  root.querySelectorAll('.fx-tabs').forEach(list => {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const over = Object.assign(document.createElement('div'), { className: 'fx-tabs__over' });
+    over.setAttribute('aria-hidden', 'true');
+    tabs.forEach(t => over.append(Object.assign(document.createElement('span'), { textContent: t.textContent })));
+    list.append(over);
+    let current = Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'));
+    const place = () => {
+      const t = tabs[current];
+      over.style.setProperty('--fx-l', t.offsetLeft + 'px');
+      over.style.setProperty('--fx-r', list.offsetWidth - t.offsetLeft - t.offsetWidth + 'px');
+    };
+    const select = (i, focus) => {
+      if (i !== current) {
+        over.classList.toggle('is-right', i > current);
+        over.classList.toggle('is-left', i < current);
+        current = i;
+        list.dispatchEvent(new CustomEvent('fx:change', { bubbles: true, detail: { index: i } }));
+      }
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+      if (focus) tabs[i].focus();
+      place();
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+    list.addEventListener('keydown', e => {
+      const n = tabs.length, to = { ArrowRight: (current + 1) % n, ArrowLeft: (current - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); select(to, true); }
+    });
+    new ResizeObserver(() => { over.classList.remove('is-right', 'is-left'); place(); }).observe(list);
+    select(current);
+  });
+}
+
+// 05. Chargement qui passe le relais
+// À appeler quand les données sont écrites dans .fx-relay__content
+async function relayReveal(el) {
+  if (el.dataset.relay) return;
+  el.dataset.relay = 'pending';
+  await Promise.all([...el.querySelectorAll('.fx-relay__content img')].map(i => i.decode().catch(() => {})));
+  if (!fxReduced()) {
+    const skeleton = el.querySelector('.fx-relay__skeleton');
+    const wave = skeleton.getAnimations()[0];
+    if (wave) {
+      wave.updatePlaybackRate(3);
+      await Promise.race([
+        new Promise(r => skeleton.addEventListener('animationiteration', r, { once: true })),
+        new Promise(r => setTimeout(r, 450)), // onglet en arrière-plan : ne jamais bloquer le contenu
+      ]);
+    }
+    el.classList.add('is-revealing');
+    await new Promise(r => setTimeout(r, 620));
+  }
+  el.classList.add('is-ready');
+  el.classList.remove('is-revealing');
+  el.removeAttribute('aria-busy');
+  el.querySelector('.fx-relay__content').inert = false;
+}
+
+// 06. Bouton qui devient une barre
+// task(report) renvoie une promesse ; report(0..1) transmet la progression réelle.
+function initProgress(el, task, text = { pending: 'Envoi en cours', success: 'Envoyé', error: 'Réessayer' }) {
+  const btn = el.querySelector('button'), label = el.querySelector('.fx-progress__label'), status = el.querySelector('[role=status]');
+  const wait = ms => new Promise(r => setTimeout(r, fxReduced() ? 0 : ms));
+  const report = p => el.style.setProperty('--fx-p', Math.min(1, Math.max(0, p)));
+  btn.addEventListener('click', async () => {
+    if (el.dataset.state === 'pending' || el.dataset.state === 'success') return; // pas de double envoi
+    report(0);
+    el.dataset.state = 'pending';
+    btn.setAttribute('aria-disabled', 'true'); // et non disabled, qui ferait perdre le focus
+    status.textContent = text.pending;
+    try {
+      await Promise.all([task(report), wait(350)]);
+      report(1);
+      await wait(280);
+      label.textContent = status.textContent = text.success;
+      el.dataset.state = 'success';
+    } catch (err) {
+      label.textContent = text.error;
+      status.textContent = "Échec de l'envoi";
+      el.dataset.state = 'error';
+      btn.removeAttribute('aria-disabled');
+      el.dispatchEvent(new CustomEvent('fx:error', { bubbles: true, detail: err }));
+    }
+  });
+}
+
+// 07. Menu qui sait d'où il vient
+function initMenu(root = document) {
+  root.querySelectorAll('.fx-menu').forEach(menu => {
+    const trigger = menu.querySelector('.fx-menu__trigger'), panel = menu.querySelector('.fx-menu__panel');
+    const items = [...panel.querySelectorAll('[role=menuitem]')];
+    items.forEach((it, i) => it.style.setProperty('--i', i));
+    const isOpen = () => menu.classList.contains('is-open');
+    const outside = e => { if (!menu.contains(e.target)) close(false); };
+    const open = (index = 0) => {
+      const b = trigger.getBoundingClientRect(), w = panel.offsetWidth, h = panel.offsetHeight; // offset* ignore scale
+      const up = b.bottom + h + 8 > innerHeight && b.top > h + 8, end = b.left + w > innerWidth;
+      menu.classList.toggle('is-up', up);
+      menu.classList.toggle('is-end', end);
+      panel.style.setProperty('--fx-ox', (end ? w - b.width / 2 : b.width / 2) + 'px'); // centre du bouton
+      panel.style.setProperty('--fx-oy', (up ? h + 8 + b.height / 2 : -8 - b.height / 2) + 'px');
+      menu.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      items.at(index).focus({ preventScroll: true });
+      document.addEventListener('pointerdown', outside);
+    };
+    const close = (refocus = true) => {
+      menu.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', outside);
+      if (refocus) trigger.focus({ preventScroll: true });
+    };
+    trigger.addEventListener('click', () => (isOpen() ? close() : open()));
+    trigger.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); open(e.key === 'ArrowUp' ? -1 : 0); }
+    });
+    panel.addEventListener('click', e => { if (e.target.closest('[role=menuitem]')) close(); });
+    menu.addEventListener('keydown', e => {
+      if (!isOpen()) return;
+      const i = items.indexOf(document.activeElement), n = items.length;
+      const to = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); items[to].focus(); }
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+      if (e.key === 'Tab') close(false);
+    });
+  });
+}
+
+// 08. Recherche qui s'ouvre
+function initSearch(root = document) {
+  root.querySelectorAll('.fx-search').forEach(form => {
+    const btn = form.querySelector('button'), input = form.querySelector('input');
+    const set = open => {
+      form.classList.toggle('is-open', open);
+      input.inert = !open;
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Lancer la recherche' : 'Ouvrir la recherche');
+    };
+    form.addEventListener('submit', e => {
+      const open = form.classList.contains('is-open');
+      if (open && input.value.trim()) return; // recherche normale
+      e.preventDefault();
+      if (!open) set(true);
+      input.focus(); // synchrone : sinon iOS n'ouvre pas le clavier
+    });
+    form.addEventListener('focusout', e => { if (!form.contains(e.relatedTarget) && !input.value) set(false); });
+    form.addEventListener('keydown', e => { if (e.key === 'Escape' && form.classList.contains('is-open')) { e.preventDefault(); input.value = ''; btn.focus(); set(false); } });
+  });
+}
+
+// 09. Inclinaison selon la vitesse
+function initTilt(root = document, { max = 35, offsetY = 38 } = {}) {
+  if (fxReduced() || !fxFinePointer()) return; // l'étiquette reste fixe en bas de l'image
+  root.querySelectorAll('.fx-tilt').forEach(card => {
+    const tag = card.querySelector('.fx-tilt__tag');
+    card.classList.add('is-live');
+    let tx = card.offsetWidth / 2, ty = card.offsetHeight / 2, x = tx, y = ty, a = 0, va = 0, raf = 0, last = 0;
+    const draw = () => { tag.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${a}deg)`; };
+    const tick = now => {
+      const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+      if (dt > 0) {
+        const k = 1 - Math.exp(-11 * dt), dx = (tx - x) * k; // indépendant du 60 ou 120 Hz
+        x += dx; y += (ty - y) * k;
+        const aim = Math.max(-max, Math.min(max, dx / dt * .05)); // vitesse en px/s
+        va += ((aim - a) * 260 - va * 20) * dt; a += va * dt;
+      }
+      draw();
+      const still = Math.abs(tx - x) + Math.abs(ty - y) < .1 && Math.abs(a) + Math.abs(va) < .1;
+      raf = still ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const aimAt = e => { const r = card.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top + offsetY; };
+    card.addEventListener('pointerenter', e => { aimAt(e); if (!card.classList.contains('is-over')) { x = tx; y = ty; } card.classList.add('is-over'); wake(); });
+    card.addEventListener('pointermove', e => { aimAt(e); wake(); });
+    card.addEventListener('pointerleave', () => card.classList.remove('is-over'));
+    draw();
+  });
+}
+
+// 10. Cœur liquide
+let fxHeartId = 0;
+function initHeart(root = document) {
+  root.querySelectorAll('.fx-heart').forEach(btn => {
+    const id = `fx-heart-clip-${++fxHeartId}`; // identifiant unique par cœur dans la page
+    btn.querySelector('clipPath').id = id;
+    btn.querySelector('.fx-heart__clip').setAttribute('clip-path', `url(#${id})`);
+    const level = btn.querySelector('.fx-heart__level');
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      if (!fxReduced()) btn.classList.add('is-moving'); // les vagues ne tournent que pendant le mouvement
+      btn.setAttribute('aria-pressed', on);
+      btn.dispatchEvent(new CustomEvent('fx:change', { bubbles: true, detail: { on } }));
+    });
+    level.addEventListener('transitionend', () => btn.classList.remove('is-moving'));
+  });
+}
+
+// 11. Coche qui se dessine
+function initDone(root = document, retour = 1800) {
+  root.querySelectorAll('.fx-done').forEach(btn => {
+    const live = fxLive(btn);
+    let occupe = false;
+    btn.addEventListener('click', async () => {
+      if (occupe) return;
+      occupe = true; live.textContent = '';
+      btn.setAttribute('aria-busy', 'true');
+      try {
+        await fxAction(btn);
+        btn.classList.add('is-done');
+        live.textContent = btn.querySelector('.fx-done__apres').textContent;
+        setTimeout(() => { btn.classList.remove('is-done'); occupe = false; }, retour);
+      } catch (e) { live.textContent = e.message || 'Échec, réessaie.'; occupe = false; }
+      btn.removeAttribute('aria-busy');
+    });
+  });
+}
+
+// 12. Carte qui s'agrandit
+function initExpand(root = document) {
+  root.querySelectorAll('.fx-expand__carte').forEach(carte => {
+    const btn = carte.querySelector('.fx-expand__titre'), suite = carte.querySelector('.fx-expand__suite');
+    let anim;
+    const basculer = ouvrir => {
+      const taille = () => { const s = getComputedStyle(carte); return { width: s.width, height: s.height }; };
+      const de = taille(); // taille affichée, même en plein mouvement
+      anim?.cancel();
+      carte.classList.toggle('is-open', ouvrir);
+      btn.setAttribute('aria-expanded', ouvrir);
+      suite.inert = !ouvrir;
+      const ressort = getComputedStyle(carte).getPropertyValue('--fx-spring-soft').trim();
+      anim = carte.animate([de, taille()], { duration: fxMs(ouvrir ? 420 : 260), easing: ouvrir && CSS.supports('transition-timing-function', ressort) ? ressort : 'cubic-bezier(.22, 1, .36, 1)' });
+    };
+    btn.addEventListener('click', () => basculer(!carte.classList.contains('is-open')));
+    carte.addEventListener('keydown', e => { if (e.key === 'Escape' && carte.classList.contains('is-open')) { basculer(false); btn.focus(); } });
+  });
+}
+
+// 13. Icône qui se fond
+function initSwap(root = document) {
+  root.querySelectorAll('.fx-swap').forEach(btn => btn.addEventListener('click', () => {
+    const actif = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', actif);
+    btn.dispatchEvent(new CustomEvent('fx:change', { bubbles: true, detail: { actif } }));
+  }));
+}
+
+// 14. Bord élastique
+function initRubber(root = document) {
+  // Résistance croissante : jamais plus que la hauteur visible, quelle que soit la distance tirée.
+  const elastique = (d, h) => Math.sign(d) * h * (1 - 1 / (Math.abs(d) * .55 / h + 1));
+  root.querySelectorAll('.fx-rubber').forEach(zone => {
+    const contenu = zone.firstElementChild;
+    let depart = null, retour;
+    zone.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      const dejaTire = new DOMMatrix(getComputedStyle(contenu).transform).m42;
+      retour?.cancel();
+      contenu.style.transform = `translateY(${dejaTire}px)`;
+      zone.setPointerCapture(e.pointerId);
+      depart = { y: e.clientY, haut: zone.scrollTop };
+      zone.classList.add('is-dragging');
+    });
+    zone.addEventListener('pointermove', e => {
+      if (!depart) return;
+      const voulu = depart.haut - (e.clientY - depart.y), max = zone.scrollHeight - zone.clientHeight;
+      const borne = fxClamp(voulu, 0, depart.max ??= max);
+      zone.scrollTop = borne;
+      contenu.style.transform = `translateY(${elastique(borne - voulu, zone.clientHeight)}px)`;
+    });
+    const lacher = () => {
+      if (!depart) return;
+      depart = null;
+      zone.classList.remove('is-dragging');
+      retour = contenu.animate([{ transform: contenu.style.transform || 'none' }, { transform: 'none' }], { duration: fxMs(420), easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      contenu.style.transform = '';
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => zone.addEventListener(t, lacher));
+  });
+}
+
+// 15. Dévoilement par masque
+function initUnmask(root = document) {
+  const vue = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); vue.unobserve(e.target); } }), { threshold: .3 });
+  root.querySelectorAll('.fx-unmask').forEach(el => vue.observe(el));
+}
+
+// 16. Fond qui recule
+function initStage(root = document) {
+  root.querySelectorAll('.fx-stage').forEach(el => {
+    const fond = el.querySelector('.fx-stage__fond'), fenetre = el.querySelector('.fx-stage__fenetre');
+    el.querySelector('.fx-stage__ouvrir').addEventListener('click', () => { fenetre.showModal(); fond.classList.add('is-back'); });
+    fenetre.addEventListener('click', e => { const r = fenetre.getBoundingClientRect(); if (e.clientX && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) fenetre.close(); });
+    fenetre.addEventListener('close', () => fond.classList.remove('is-back'));
+  });
+}
+
+// 17. Bouton qui se resserre
+function initLoad(root = document) {
+  root.querySelectorAll('.fx-load').forEach(el => {
+    const btn = el.querySelector('button'), msg = el.querySelector('[role=status]');
+    btn.addEventListener('click', async () => {
+      if (el.dataset.state === 'busy' || el.dataset.state === 'done') return;
+      el.dataset.state = 'busy'; msg.textContent = '';
+      btn.setAttribute('aria-disabled', 'true');
+      try { await fxAction(el); el.dataset.state = 'done'; msg.textContent = msg.dataset.done; }
+      catch (e) { el.dataset.state = 'idle'; msg.textContent = e.message || 'Échec, réessaie.'; btn.removeAttribute('aria-disabled'); }
+    });
+    el.fxReset = () => { el.dataset.state = 'idle'; msg.textContent = ''; btn.removeAttribute('aria-disabled'); };
+  });
+}
+
+// 18. Glisser pour confirmer
+function initSlide(root = document) {
+  root.querySelectorAll('.fx-slide').forEach(el => {
+    const rond = el.querySelector('.fx-slide__rond'), texte = el.querySelector('.fx-slide__texte'), libelle = texte.textContent;
+    texte.setAttribute('role', 'status');
+    let x = 0, debut = null, fini = false, glisse = false;
+    const course = () => el.clientWidth - rond.offsetWidth - 12;
+    const placer = (v, doux) => {
+      const de = x; x = fxClamp(v, 0, course());
+      el.style.setProperty('--p', x / course());
+      rond.style.transform = `translateX(${x}px)`;
+      if (doux) rond.animate([{ transform: `translateX(${de}px)` }, { transform: `translateX(${x}px)` }], { duration: fxMs(320), easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    };
+    const valider = () => {
+      if (fini) return;
+      fini = true; placer(course(), true);
+      el.classList.add('is-done'); texte.textContent = el.dataset.done;
+      rond.setAttribute('aria-disabled', 'true');
+      el.dispatchEvent(new CustomEvent('fx:confirm', { bubbles: true }));
+    };
+    rond.addEventListener('pointerdown', e => { if (fini || e.button) return; rond.setPointerCapture(e.pointerId); debut = e.clientX - x; glisse = false; });
+    rond.addEventListener('pointermove', e => { if (debut === null) return; glisse = true; placer(e.clientX - debut); });
+    const lacher = () => { if (debut === null) return; debut = null; x >= course() * .9 ? valider() : placer(0, true); };
+    ['pointerup', 'pointercancel'].forEach(t => rond.addEventListener(t, lacher));
+    rond.addEventListener('keydown', e => {
+      const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!pas || fini) return;
+      e.preventDefault(); placer(x + pas * course() / 5, true);
+      if (x >= course() * .98) valider();
+    });
+    // Entrée, lecteur d'écran, commande vocale : pas de glissement possible, donc confirmation classique.
+    rond.addEventListener('click', e => { if (!glisse && !fini && e.detail === 0 && confirm(rond.getAttribute('aria-label') + ' ?')) valider(); });
+    el.fxReset = () => { fini = false; el.classList.remove('is-done'); texte.textContent = libelle; rond.removeAttribute('aria-disabled'); placer(0, true); };
+  });
+}
+
+// 19. Secousse d'erreur
+// Réutilisable sur n'importe quel champ refusé.
+function fxShake(el) {
+  if (fxReduced()) return;
+  el.animate([0, -8, 7, -5, 3, -1, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 380, easing: 'ease-out' });
+}
+function initCode(root = document) {
+  root.querySelectorAll('.fx-code').forEach(el => {
+    const champ = el.querySelector('input'), cases = [...el.querySelectorAll('i')], msg = el.querySelector('p');
+    const dessiner = () => cases.forEach((c, i) => { c.textContent = champ.value[i] ?? ''; c.classList.toggle('is-next', i === Math.min(champ.value.length, cases.length - 1)); });
+    champ.addEventListener('input', async () => {
+      champ.value = champ.value.replace(/\D/g, '');
+      if (el.classList.contains('is-error')) { el.classList.remove('is-error'); champ.removeAttribute('aria-invalid'); msg.textContent = ''; }
+      dessiner();
+      if (champ.value.length < cases.length) return;
+      champ.readOnly = true;
+      try { msg.textContent = (await fxAction(el, { code: champ.value })) ?? ''; el.classList.add('is-ok'); }
+      catch (e) {
+        el.classList.add('is-error'); champ.setAttribute('aria-invalid', 'true'); msg.textContent = e.message;
+        fxShake(el.querySelector('.fx-code__cases'));
+        champ.readOnly = false; champ.select();
+      }
+    });
+    dessiner();
+  });
+}
+
+// 20. Cœur qui éclate
+function initPop(root = document) {
+  root.querySelectorAll('.fx-pop').forEach(btn => {
+    const rond = btn.querySelector('.fx-pop__rond'), nb = btn.querySelector('.fx-pop__nb');
+    const jeter = (classe, images, options) => { const i = document.createElement('i'); i.className = classe; rond.append(i); i.animate(images, { fill: 'both', ...options }).onfinish = () => i.remove(); };
+    btn.addEventListener('click', () => {
+      const actif = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', actif);
+      nb.textContent = +nb.textContent + (actif ? 1 : -1);
+      btn.dispatchEvent(new CustomEvent('fx:change', { bubbles: true, detail: { actif } }));
+      if (fxReduced()) return;
+      nb.animate([{ translate: `0 ${actif ? 10 : -10}px`, opacity: 0 }, { translate: '0', opacity: 1 }], { duration: 180, easing: 'ease-out' });
+      if (!actif) return;
+      navigator.vibrate?.(12);
+      btn.querySelector('svg').animate([{ scale: .8 }, { scale: 1.3, offset: .35 }, { scale: .95, offset: .7 }, { scale: 1 }], { duration: 380, easing: 'ease-out' });
+      jeter('is-ring', [{ scale: .6, opacity: .9 }, { scale: 1.5, opacity: 0 }], { duration: 450, easing: 'ease-out' });
+      for (let n = 0; n < 8; n++) {
+        const a = n * Math.PI / 4 + .3;
+        jeter('', [{ translate: '0', scale: 1 }, { translate: `${Math.cos(a) * 52}px ${Math.sin(a) * 52}px`, scale: 0 }], { duration: 450 + n % 3 * 60, easing: 'cubic-bezier(.1, .8, .3, 1)' });
+      }
+    });
+  });
+}
+
+// 21. Bouton qui devient l'écran
+function initGrow(root = document) {
+  root.querySelectorAll('.fx-grow').forEach(el => {
+    const a = el.querySelector('.fx-grow__a'), b = el.querySelector('.fx-grow__b'), ouvrir = el.querySelector('.fx-grow__ouvrir'), retour = el.querySelector('.fx-grow__retour');
+    let occupe = false;
+    const aller = async versB => {
+      if (occupe) return;
+      occupe = true;
+      const c = el.getBoundingClientRect(), r = ouvrir.getBoundingClientRect(), s = getComputedStyle(ouvrir);
+      const petit = { left: r.left - c.left + 'px', top: r.top - c.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: s.borderRadius };
+      const grand = { left: '0px', top: '0px', width: c.width + 'px', height: c.height + 'px', borderRadius: '0px' };
+      const voile = Object.assign(document.createElement('div'), { className: 'fx-grow__voile' });
+      voile.style.background = s.backgroundColor;
+      el.append(voile);
+      const jouer = (images, duration, easing) => voile.animate(images, { duration: fxMs(duration), easing, fill: 'forwards' }).finished;
+      if (versB) await jouer([petit, grand], 340, 'cubic-bezier(.5, 0, .1, 1)');
+      else await jouer([{ ...grand, opacity: 0 }, { ...grand, opacity: 1 }], 100, 'linear');
+      b.classList.toggle('is-in', versB); b.inert = !versB; a.inert = versB;
+      if (versB) await jouer([{ opacity: 1 }, { opacity: 0 }], 220, 'ease-out');
+      else await jouer([grand, petit], 240, 'cubic-bezier(.22, 1, .36, 1)');
+      voile.remove();
+      (versB ? retour : ouvrir).focus({ preventScroll: true });
+      occupe = false;
+    };
+    ouvrir.addEventListener('click', () => aller(true));
+    retour.addEventListener('click', () => aller(false));
+  });
+}
+
+// 22. Copié, puis retour
+function initCopy(root = document) {
+  const copier = async (texte, hote) => {
+    try { await navigator.clipboard.writeText(texte); } catch {
+      // Page en http ou permission refusée : ancienne méthode.
+      const t = Object.assign(document.createElement('textarea'), { value: texte, className: 'fx-sr' });
+      hote.append(t); t.select();
+      const ok = document.execCommand('copy');
+      t.remove();
+      if (!ok) throw new Error();
+    }
+  };
+  root.querySelectorAll('.fx-copy').forEach(el => {
+    const btn = el.querySelector('button'), live = fxLive(btn);
+    let minuterie;
+    btn.addEventListener('click', async () => {
+      live.textContent = '';
+      try { await copier(el.querySelector('code').textContent, el); btn.focus({ preventScroll: true }); } catch { live.className = ''; live.textContent = 'Copie refusée, sélectionne le texte.'; return; }
+      live.className = 'fx-sr'; live.textContent = 'Copié';
+      el.classList.add('is-copied');
+      clearTimeout(minuterie);
+      minuterie = setTimeout(() => el.classList.remove('is-copied'), 1400);
+    });
+  });
+}
+
+// 23. Bouton gris qui explique
+function initWhy(root = document) {
+  root.querySelectorAll('.fx-why').forEach(form => {
+    const btn = form.querySelector('[type=submit]'), bulle = form.querySelector('.fx-why__bulle'), libelle = btn.textContent;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (btn.getAttribute('aria-disabled') !== 'true') return form.dispatchEvent(new CustomEvent('fx:confirm', { bubbles: true, detail: new FormData(form) }));
+      bulle.textContent = btn.dataset.why;
+      form.classList.add('is-why');
+      form.querySelectorAll('fieldset label').forEach((l, i) => l.animate([{}, { boxShadow: '0 0 0 3px #6d62f0' }, {}], { duration: fxReduced() ? 1200 : 600, delay: fxMs(i * 90) }));
+    });
+    form.addEventListener('change', () => {
+      form.classList.remove('is-why'); bulle.textContent = '';
+      btn.setAttribute('aria-disabled', 'false');
+      btn.textContent = `${libelle} à ${form.querySelector(':checked').value}`;
+    });
+  });
+}
+
+// 24. Plus qui se déplie
+function initDial(root = document) {
+  root.querySelectorAll('.fx-dial').forEach(el => {
+    const plus = el.querySelector('.fx-dial__plus'), liste = el.querySelector('ul');
+    const basculer = (ouvrir, rendre) => {
+      el.classList.toggle('is-open', ouvrir);
+      plus.setAttribute('aria-expanded', ouvrir);
+      liste.inert = !ouvrir;
+      if (rendre) plus.focus({ preventScroll: true });
+    };
+    plus.addEventListener('click', () => basculer(!el.classList.contains('is-open')));
+    liste.addEventListener('click', e => { if (e.target.closest('button')) basculer(false, true); });
+    el.addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('is-open')) basculer(false, true); });
+    document.addEventListener('pointerdown', e => { if (el.classList.contains('is-open') && !e.target.closest('.fx-dial__plus, .fx-dial li')) basculer(false); });
+  });
+}
+
+// 25. Verre liquide
+function initGlass(root = document) {
+  // Seul Chromium sait déformer un fond avec un filtre SVG ; ailleurs, le verre dépoli du CSS reste.
+  const deforme = /Chrome\//.test(navigator.userAgent) && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
+  root.querySelectorAll('.fx-glass').forEach((el, n) => {
+    if (!deforme) return;
+    const w = el.offsetWidth, h = el.offsetHeight, r = Math.min(parseFloat(getComputedStyle(el).borderRadius), h / 2), bord = Math.min(24, r);
+    const toile = Object.assign(document.createElement('canvas'), { width: w, height: h }), ctx = toile.getContext('2d'), img = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const px = x + .5 - w / 2, py = y + .5 - h / 2, qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
+      const ax = Math.max(qx, 0), ay = Math.max(qy, 0), l = Math.hypot(ax, ay), dist = l + Math.min(Math.max(qx, qy), 0) - r; // négatif à l'intérieur
+      const f = fxClamp(1 + dist / bord) ** 2, nx = l ? ax / l * Math.sign(px) : qx > qy ? Math.sign(px) : 0, ny = l ? ay / l * Math.sign(py) : qx > qy ? 0 : Math.sign(py);
+      img.data.set([128 - nx * f * 127, 128 - ny * f * 127, 128, 255], (y * w + x) * 4);
+    }
+    ctx.putImageData(img, 0, 0);
+    el.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fx-verre-${n}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${toile.toDataURL()}" width="${w}" height="${h}" result="carte"/><feDisplacementMap in="SourceGraphic" in2="carte" scale="60" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+    el.style.backdropFilter = `url(#fx-verre-${n}) blur(1px) saturate(1.4)`;
+  });
+}
+
+// 26. Révélation liquide
+function initLens(root = document) {
+  root.querySelectorAll('.fx-lens').forEach(el => {
+    const svg = el.querySelector('svg'), hote = el.querySelector('.fx-lens__taches');
+    const taches = Array.from({ length: 14 }, () => ({ x: -99, y: -99, r: 0, n: hote.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'circle')) }));
+    let but = null, energie = 0;
+    const viser = e => {
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      if (!but || energie < .02) taches.forEach(t => { t.x = p.x; t.y = p.y; });
+      but = p; energie = 1;
+    };
+    el.addEventListener('pointermove', viser);
+    el.addEventListener('pointerdown', viser);
+    fxLoop(el, dt => {
+      if (!but || (energie < .005 && taches[0].r < .1)) return;
+      energie *= Math.exp(-dt * 1.8);
+      const suivi = 1 - Math.exp(-dt * 28);
+      taches.forEach((t, i) => {
+        const chef = i ? taches[i - 1] : but;
+        t.x += (chef.x - t.x) * suivi; t.y += (chef.y - t.y) * suivi;
+        t.r += ((energie > .25 ? 42 * (1 - i / 18) : 0) - t.r) * (1 - Math.exp(-dt * 7));
+        t.n.setAttribute('cx', t.x); t.n.setAttribute('cy', t.y); t.n.setAttribute('r', Math.max(0, t.r));
+      });
+    });
+  });
+}
+
+// 27. Page en perspective
+function initFly(root = document) {
+  if (fxReduced()) return; // la page reste à plat et se lit normalement
+  root.querySelectorAll('.fx-fly').forEach(el => {
+    const piste = el.querySelector('.fx-fly__piste'), vue = el.querySelector('.fx-fly__vue');
+    fxScroll(el, p => piste.style.setProperty('--y', `${(1 - p) * (piste.offsetHeight - vue.clientHeight * .55)}px`));
+  });
+}
+
+// 28. Objets qu'on bouscule
+function initToss(root = document, accents = ['#ff3b3b', '#8b4dff', '#ffc928', '#5fd13a']) {
+  root.querySelectorAll('.fx-toss').forEach(c => {
+    const ctx = c.getContext('2d'), tons = ['#f1f1ee', '#4a4f5c', null];
+    let w = 0, h = 0, accent = 0, souris = null;
+    const corps = Array.from({ length: 20 }, (_, i) => ({ x: (i % 5 - 2) * 50, y: ((i / 5 | 0) - 1.5) * 50, vx: 0, vy: 0, a: i, va: 0, r: 20 + i % 3 * 5, ton: i % 3 }));
+    new ResizeObserver(() => { const d = Math.min(devicePixelRatio, 2); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); dessiner(); }).observe(c);
+    const lire = e => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left - w / 2, y: e.clientY - r.top - h / 2 }; };
+    c.addEventListener('pointermove', e => { souris = lire(e); });
+    c.addEventListener('pointerleave', () => { souris = null; });
+    c.addEventListener('pointerdown', e => {
+      const p = lire(e); accent = (accent + 1) % accents.length;
+      for (const b of corps) { const dx = b.x - p.x, dy = b.y - p.y, d = Math.hypot(dx, dy) || 1, f = 9000 / (d + 25); b.vx += dx / d * f; b.vy += dy / d * f; b.va += (dx > 0 ? 1 : -1) * f / 25; }
+      if (fxReduced()) dessiner();
+    });
+    function avancer(dt) {
+      for (const b of corps) {
+        b.vx += -b.x * 5 * dt; b.vy += -b.y * 7 * dt;
+        if (souris) { const dx = b.x - souris.x, dy = b.y - souris.y, d = Math.hypot(dx, dy) || 1; if (d < 60) { b.vx += dx / d * 1800 * dt; b.vy += dy / d * 1800 * dt; b.va += dx * dt * .8; } }
+        const frein = Math.exp(-dt * 1.4); b.vx *= frein; b.vy *= frein; b.va *= frein;
+        b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt;
+      }
+      for (let i = 0; i < corps.length; i++) for (let j = i + 1; j < corps.length; j++) {
+        const a = corps[i], b = corps[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, trop = a.r + b.r - d;
+        if (trop <= 0) continue;
+        const nx = dx / d, ny = dy / d, v = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+        a.x -= nx * trop / 2; a.y -= ny * trop / 2; b.x += nx * trop / 2; b.y += ny * trop / 2;
+        if (v > 0) { a.vx -= nx * v * .8; a.vy -= ny * v * .8; b.vx += nx * v * .8; b.vy += ny * v * .8; a.va -= v * .006; b.va += v * .006; }
+      }
+    }
+    function dessiner() {
+      ctx.clearRect(0, 0, w, h); ctx.lineCap = 'round';
+      for (const b of corps) {
+        ctx.save(); ctx.translate(w / 2 + b.x, h / 2 + b.y); ctx.rotate(b.a);
+        for (const [couleur, e, o] of [['#0006', b.r * .8, 3], [tons[b.ton] ?? accents[accent], b.r * .72, 0], ['#ffffff38', b.r * .18, -b.r * .16]]) {
+          ctx.strokeStyle = couleur; ctx.lineWidth = e; const l = b.r * .72;
+          ctx.beginPath(); ctx.moveTo(-l, o); ctx.lineTo(l, o); ctx.moveTo(o, -l); ctx.lineTo(o, l); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+    if (!fxReduced()) fxLoop(c, dt => { avancer(dt); dessiner(); });
+  });
+}
+
+// 29. Poussière de particules
+function initDust(root = document) {
+  root.querySelectorAll('.fx-dust').forEach(c => {
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    let w = 0, h = 0, grains = [], souris = null, calme = false;
+    const semer = () => {
+      w = c.width = c.clientWidth; h = c.height = c.clientHeight;
+      if (!w) return;
+      let corps = 120; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const police = () => { ctx.font = `800 ${corps}px system-ui, sans-serif`; };
+      police(); corps = Math.min(corps, corps * w * .86 / ctx.measureText(c.dataset.text).width); police();
+      ctx.fillText(c.dataset.text, w / 2, h / 2);
+      const { data } = ctx.getImageData(0, 0, w, h); grains = [];
+      for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (data[(y * w + x) * 4 + 3] > 128) grains.push({ x, y, ox: x, oy: y, vx: 0, vy: 0, k: 14 + Math.random() * 22, ton: 40 + Math.random() * 45 });
+      dessiner();
+    };
+    const dessiner = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const g of grains) { const loin = Math.min(1, Math.hypot(g.x - g.ox, g.y - g.oy) / 40), t = g.ton + (255 - g.ton) * loin | 0; ctx.fillStyle = `rgb(${t} ${t + 4} ${t + 14})`; ctx.fillRect(g.x, g.y, 1.8, 1.8); }
+    };
+    new ResizeObserver(semer).observe(c);
+    if (fxReduced()) return;
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; souris = { x, y, dx: souris ? x - souris.x : 0, dy: souris ? y - souris.y : 0 }; calme = false; });
+    ['pointerleave', 'pointercancel'].forEach(t => c.addEventListener(t, () => { souris = null; }));
+    fxLoop(c, dt => {
+      if (calme) return;
+      let bouge = 0; const frein = Math.exp(-dt * 4);
+      for (const g of grains) {
+        if (souris) {
+          const dx = g.x - souris.x, dy = g.y - souris.y, d2 = dx * dx + dy * dy;
+          if (d2 < 1600) { const d = Math.sqrt(d2) || 1, f = (1 - d / 40) * 2600 * dt; g.vx += dx / d * f + souris.dx * f * .06 * Math.random(); g.vy += dy / d * f + souris.dy * f * .06 * Math.random(); }
+        }
+        g.vx = (g.vx + (g.ox - g.x) * g.k * dt) * frein; g.vy = (g.vy + (g.oy - g.y) * g.k * dt) * frein;
+        g.x += g.vx * dt; g.y += g.vy * dt; bouge += Math.abs(g.vx) + Math.abs(g.vy);
+      }
+      if (souris) souris.dx = souris.dy = 0;
+      dessiner(); calme = !souris && bouge < grains.length * .05;
+    });
+  });
+}
+
+// 30. Défilement génie
+function initBend(root = document) {
+  if (fxReduced()) return;
+  root.querySelectorAll('.fx-bend').forEach(el => {
+    const cartes = [...el.children];
+    let sc = el.parentElement;
+    while (sc && !/auto|scroll/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+    const lire = () => (sc ? { y: sc.scrollTop, h: sc.clientHeight, haut: sc.getBoundingClientRect().top } : { y: scrollY, h: innerHeight, haut: 0 });
+    let avant = lire().y, force = 0, droit = true;
+    fxLoop(el, dt => {
+      if (!dt) return;
+      const { y, h, haut } = lire(), v = fxClamp((y - avant) / dt / 1200, -1, 1); avant = y;
+      force += (v - force) * (1 - Math.exp(-dt * (Math.abs(v) > Math.abs(force) ? 14 : 5)));
+      if (Math.abs(force) < .004) { if (!droit) cartes.forEach(c => { c.style.clipPath = ''; }); droit = true; return; }
+      droit = false;
+      for (const c of cartes) {
+        const r = c.getBoundingClientRect();
+        if (r.bottom < haut || r.top > haut + h) continue;
+        const g = [], d = [];
+        for (let i = 0; i <= 8; i++) {
+          const pos = fxClamp((r.top + r.height * i / 8 - haut) / h), bout = force > 0 ? 1 - pos : pos;
+          const creux = bout * bout * Math.abs(force) * 17;
+          g.push(`${creux}% ${i * 12.5}%`); d.unshift(`${100 - creux}% ${i * 12.5}%`);
+        }
+        c.style.clipPath = `polygon(${[...g, ...d].join()})`;
+      }
+    });
+  });
+}
+
+// 31. Produit qui se retourne
+function initSpin3d(root = document) {
+  const N = 28, RAYON = 38, TOUR = Math.ceil(2 * Math.PI * RAYON), LARGE = TOUR / N;
+  const etiquette = p => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" preserveAspectRatio="none"><rect width="240" height="150" fill="#f7f4ec"/><rect y="118" width="240" height="32" fill="${p.couleur}"/>${[0, 120].map(x => `<circle cx="${x + 60}" cy="52" r="30" fill="${p.couleur}"/><circle cx="${x + 70}" cy="44" r="10" fill="#fff" opacity=".6"/><text x="${x + 60}" y="105" font-family="sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="${p.couleur}">${p.nom.split(' ')[0].slice(0, 8)}</text>`).join('')}</svg>`)}")`;
+  root.querySelectorAll('.fx-spin3d').forEach(el => {
+    const objet = el.querySelector('.fx-spin3d__objet'), nom = el.querySelector('[role=status]'), [prec, suiv] = el.querySelectorAll('.fx-spin3d__choix button');
+    const produits = [...el.querySelectorAll('li')].map(li => ({ nom: li.textContent, ...li.dataset }));
+    objet.style.setProperty('--tour', TOUR + 'px');
+    for (let i = 0; i < N; i++) {
+      const s = document.createElement('i');
+      s.style.cssText = `width:${LARGE + .8}px;margin-left:${-LARGE / 2}px;--x:${-i * LARGE}px;transform:rotateY(${(i - N / 4 + .5) * 360 / N}deg) translateZ(${RAYON}px)`;
+      objet.append(s);
+    }
+    let rang = 0, anim, minuterie;
+    const poser = () => { objet.style.setProperty('--etiquette', etiquette(produits[rang])); };
+    const aller = pas => {
+      rang = (rang + pas + produits.length) % produits.length;
+      nom.textContent = produits[rang].nom; el.style.backgroundColor = produits[rang].fond;
+      clearTimeout(minuterie); anim?.cancel();
+      if (fxReduced()) return poser();
+      minuterie = setTimeout(poser, 430);
+      anim = objet.animate([
+        { transform: 'rotateZ(6deg)' },
+        { transform: `translateY(46px) rotateZ(${pas * 38}deg) rotateX(62deg) rotateY(${pas * 200}deg)`, offset: .45 },
+        { transform: `rotateZ(6deg) rotateX(0deg) rotateY(${pas * 360}deg)` },
+      ], { duration: 1000, easing: 'cubic-bezier(.45, 0, .2, 1)' });
+    };
+    prec.addEventListener('click', () => aller(-1));
+    suiv.addEventListener('click', () => aller(1));
+    nom.textContent = produits[0].nom; el.style.backgroundColor = produits[0].fond; poser();
+  });
+}
+
+// 32. Tunnel
+function initTunnel(root = document, couleurs = ['#16181d', '#2447e6', '#f2c230', '#1f9d5b', '#e2512f', '#8a4fe0', '#e8e6df', '#3b4048', '#f3a7bd']) {
+  root.querySelectorAll('.fx-tunnel').forEach(el => {
+    const vue = el.querySelector('.fx-tunnel__vue'), c = el.querySelector('canvas'), ctx = c.getContext('2d'), PARTS = 18, ANNEAUX = 16;
+    let but = 0, z = 0, w = 0, h = 0, dessine = -1;
+    const hasard = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+    new ResizeObserver(() => { const d = Math.min(devicePixelRatio, 2); w = vue.clientWidth; h = vue.clientHeight; c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); dessine = -1; if (fxReduced()) tracer(); }).observe(vue);
+    fxScroll(el, p => { but = p * 26; vue.style.setProperty('--fin', fxClamp((p - .85) / .12)); if (fxReduced()) { vue.style.setProperty('--fin', p > .5 ? 1 : 0); } });
+    function tracer() {
+      if (Math.abs(z - dessine) < .0005) return;
+      dessine = z; ctx.clearRect(0, 0, w, h);
+      const R = Math.hypot(w, h) * .36, tour = z * .05;
+      for (let k = ANNEAUX; k >= 0; k--) {
+        const n = Math.floor(z) + k, pres = Math.max(n - z, .02) * .5 + .25, loin = pres + .5, r1 = R / pres, r2 = R / loin;
+        if (r2 > R * 5) continue;
+        for (let s = 0; s < PARTS; s++) {
+          const v = hasard(n, s);
+          if (v < .12) continue;
+          const a = tour + (s + (n % 2) / 2) * 2 * Math.PI / PARTS, b = a + 2 * Math.PI / PARTS - .012;
+          ctx.globalAlpha = fxClamp(1.15 - k / ANNEAUX); ctx.fillStyle = couleurs[Math.floor(v * 97) % couleurs.length];
+          ctx.beginPath(); ctx.arc(w / 2, h / 2, r1, a, b); ctx.arc(w / 2, h / 2, r2 * 1.02, b, a, true); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (!fxReduced()) fxLoop(vue, dt => { z += (but - z) * (1 - Math.exp(-dt * 7)); tracer(); });
+  });
+}
+
+// 33. Fenêtre qui s'ouvre
+function initWindow(root = document) {
+  root.querySelectorAll('.fx-window').forEach(el => {
+    const vue = el.querySelector('.fx-window__vue');
+    if (!fxReduced()) fxScroll(el, p => vue.style.setProperty('--p', p));
+  });
+}
+
+// 34. Carrousel cylindre
+function initCyl(root = document) {
+  root.querySelectorAll('.fx-cyl').forEach(el => {
+    const roue = el.querySelector('.fx-cyl__roue'), cartes = [...roue.children], pas = 360 / cartes.length;
+    const rayon = (cartes[0].offsetWidth + 14) / 2 / Math.tan(Math.PI / cartes.length);
+    roue.style.setProperty('--pas', pas + 'deg'); roue.style.setProperty('--r', rayon + 'px');
+    cartes.forEach((c, i) => { c.style.setProperty('--i', i); c.draggable = false; });
+    let angle = 0, v = fxReduced() ? 0 : 7, main = null, parcours = 0, cible = null;
+    const degres = px => px / rayon * 57.3 * .7;
+    el.addEventListener('pointerdown', e => { if (e.button) return; main = { x: e.clientX, t: e.timeStamp }; parcours = 0; v = 0; cible = null; });
+    el.addEventListener('pointermove', e => {
+      if (!main) return;
+      const d = degres(e.clientX - main.x), dt = Math.max(e.timeStamp - main.t, 1) / 1000;
+      parcours += Math.abs(e.clientX - main.x);
+      if (parcours > 6 && !el.hasPointerCapture(e.pointerId)) el.setPointerCapture(e.pointerId);
+      angle -= d; v = v * .6 - d / dt * .4; main = { x: e.clientX, t: e.timeStamp };
+    });
+    ['pointerup', 'pointercancel'].forEach(t => el.addEventListener(t, e => { if (main && e.timeStamp - main.t > 80) v = 0; if (fxReduced()) v = 0; main = null; }));
+    el.addEventListener('click', e => { if (parcours > 6) e.preventDefault(); }, true); // un glissement n'est pas un clic
+    const vers = i => { const brut = i * -pas; cible = brut + 360 * Math.round((angle - brut) / 360); v = 0; };
+    el.addEventListener('keydown', e => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); vers(Math.round(-angle / pas) + s); } });
+    cartes.forEach((c, i) => c.addEventListener('focus', () => { if (c.matches(':focus-visible')) { vers(i); el.scrollLeft = 0; } }));
+    fxLoop(el, dt => {
+      if (cible !== null) { angle += (cible - angle) * (fxReduced() ? 1 : 1 - Math.exp(-dt * 9)); }
+      else if (!main) { angle += v * dt; v *= Math.exp(-dt * 1.6); }
+      roue.style.setProperty('--a', angle + 'deg');
+    });
+  });
+}
+
+// 35. Page qui se construit
+function initBuild(root = document, couleurs = ['#4aa3ff', '#ff8a3d', '#3ddc84', '#d77bff']) {
+  root.querySelectorAll('.fx-build').forEach(el => {
+    const blocs = [...el.querySelectorAll('[data-bloc]')];
+    el.fxPlay = () => {
+      el.querySelectorAll('.fx-build__cadre').forEach(c => c.remove());
+      if (fxReduced()) return;
+      const o = el.getBoundingClientRect();
+      blocs.forEach((b, i) => {
+        const r = b.getBoundingClientRect(), x = r.left - o.left - 5, y = r.top - o.top - 5, w = r.width + 10, h = r.height + 10, depart = i * 380;
+        const cadre = Object.assign(document.createElement('div'), { className: 'fx-build__cadre' });
+        cadre.setAttribute('aria-hidden', 'true');
+        cadre.style.setProperty('--c', couleurs[i % couleurs.length]);
+        cadre.innerHTML = '<svg viewBox="0 0 18 18"><path d="M2 2l5 13 2.5-5.5L15 7z"/></svg>';
+        el.append(cadre);
+        b.getAnimations().forEach(a => a.cancel());
+        b.animate([{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: 420, delay: depart + 620, easing: 'steps(12)', fill: 'backwards' });
+        cadre.animate([
+          { left: `${o.width * (.2 + .2 * i)}px`, top: `${o.height}px`, width: '0px', height: '0px', opacity: 0 },
+          { left: `${x}px`, top: `${y}px`, width: '0px', height: '0px', opacity: 1, offset: .3, easing: 'ease-in-out' },
+          { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, opacity: 1, offset: .5 },
+          { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, opacity: 1, offset: .88 },
+          { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, opacity: 0 },
+        ], { duration: 1500, delay: depart, fill: 'both' }).onfinish = () => cadre.remove();
+      });
+    };
+    new IntersectionObserver((es, vue) => { if (es.at(-1).isIntersecting) { vue.disconnect(); el.fxPlay(); } }, { threshold: .4 }).observe(el);
+  });
+}
+
+initSwitch();
+initHold();
+initMagnet();
+initTabs();
+initMenu();
+initSearch();
+initTilt();
+initHeart();
+initDone();
+initExpand();
+initSwap();
+initRubber();
+initUnmask();
+initStage();
+initLoad();
+initSlide();
+initCode();
+initPop();
+initGrow();
+initCopy();
+initWhy();
+initDial();
+initGlass();
+initLens();
+initFly();
+initToss();
+initDust();
+initBend();
+initSpin3d();
+initTunnel();
+initWindow();
+initCyl();
+initBuild();
+document.querySelector('.fx-hold').addEventListener('fx:confirm', e => setTimeout(() => e.target.fxReset(), 1500));
+
+(() => {
+  const el = document.querySelector('.fx-relay');
+  const run = () => {
+    el.classList.remove('is-ready'); delete el.dataset.relay;
+    el.setAttribute('aria-busy', 'true'); el.querySelector('.fx-relay__content').inert = true;
+    setTimeout(() => relayReveal(el), 2200);
+  };
+  const again = Object.assign(document.createElement('button'), { textContent: 'Rejouer', className: 'replay' });
+  again.onclick = run; el.after(again); run();
+})();
+
+document.querySelectorAll('.fx-progress').forEach(el => {
+  const label = el.querySelector('.fx-progress__label');
+  initProgress(el, async report => { for (let i = 1; i <= 10; i++) { await new Promise(r => setTimeout(r, 120)); report(i / 10); } });
+  new MutationObserver(() => { if (el.dataset.state === 'success') setTimeout(() => { delete el.dataset.state; label.textContent = 'Envoyer'; el.querySelector('button').removeAttribute('aria-disabled'); }, 2000); }).observe(el, { attributeFilter: ['data-state'] });
+});
+
+document.querySelector('.fx-search').addEventListener('submit', e => e.preventDefault());
+
+(() => {
+  const el = document.querySelector('.fx-unmask'), b = Object.assign(document.createElement('button'), { className: 'replay', type: 'button', textContent: 'Rejouer' });
+  el.after(b);
+  b.onclick = () => { el.classList.remove('is-in'); setTimeout(() => el.classList.add('is-in'), 250); };
+})();
+
+document.querySelector('.fx-load').addEventListener('fx:action', e => { const el = e.currentTarget; e.detail.waitUntil(new Promise(r => setTimeout(r, 1500))); setTimeout(el.fxReset, 4200); });
+
+document.querySelector('.fx-slide').addEventListener('fx:confirm', e => { const el = e.currentTarget; setTimeout(() => el.fxReset(), 1800); });
+
+document.querySelector('.fx-code').addEventListener('fx:action', e => {
+  const el = e.currentTarget, champ = el.querySelector('input');
+  e.detail.waitUntil(e.detail.code === '1234' ? Promise.resolve('Code accepté') : Promise.reject(new Error('Ce code ne marche pas.')));
+  if (e.detail.code === '1234') setTimeout(() => { el.classList.remove('is-ok'); champ.readOnly = false; champ.value = ''; champ.dispatchEvent(new Event('input')); el.querySelector('p').textContent = ''; }, 2000);
+});
+
+(() => {
+  const el = document.querySelector('.fx-glass'); let d = null, x = 0, y = 0;
+  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); d = [e.clientX - x, e.clientY - y]; });
+  el.addEventListener('pointermove', e => { if (!d) return; x = fxClamp(e.clientX - d[0], -90, 90); y = fxClamp(e.clientY - d[1], -70, 70); el.style.translate = `${x}px ${y}px`; });
+  ['pointerup', 'pointercancel'].forEach(t => el.addEventListener(t, () => { d = null; }));
+})();
+
+document.querySelector('.fx-cyl').addEventListener('click', e => e.preventDefault());
+
+(() => {
+  const el = document.querySelector('.fx-build'), b = Object.assign(document.createElement('button'), { className: 'replay', type: 'button', textContent: 'Rejouer' });
+  el.style.height = '215px'; el.after(b); b.onclick = el.fxPlay;
+  el.addEventListener('click', e => e.preventDefault());
+})();
+
+</script></body></html>

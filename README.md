@@ -4,6 +4,7 @@ Du code HTML, CSS et JavaScript prêt à adapter, sans dépendance, que Claude a
 
 - [animations-webapp](animations-webapp/SKILL.md) : 35 animations, codes ANIM-01 à ANIM-35.
 - [regles-interface](regles-interface/SKILL.md) : 7 règles de design, codes REGLE-01 à REGLE-07.
+- [affichages-tuiles](affichages-tuiles/SKILL.md) : 8 styles de tuiles, codes AFFICHAGE-01 à AFFICHAGE-08.
 
 ## Utiliser une seule fiche
 Donner à Claude le lien de la fiche et celui du socle commun de son skill (`references/00-socle.md`), dont elle a besoin, puis dire où l'appliquer.

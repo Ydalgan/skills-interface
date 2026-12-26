@@ -18,6 +18,7 @@
   --fx-spring: linear(0, 0.057, 0.196, 0.376, 0.564, 0.738, 0.883, 0.993, 1.068, 1.111, 1.129, 1.127, 1.112, 1.09, 1.065, 1.042, 1.021, 1.005, 0.994, 0.987, 0.984, 0.983, 0.985, 0.987, 0.99, 0.994, 0.996, 0.999, 1);
   --fx-out: cubic-bezier(.22, 1, .36, 1);
 }
+html { -webkit-tap-highlight-color: transparent; } /* pas d'éclair bleu au toucher sur téléphone */
 .fx-focus:focus-visible { outline: 3px solid var(--fx-focus); outline-offset: 3px; }
 .fx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```

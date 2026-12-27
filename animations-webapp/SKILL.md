@@ -1,6 +1,6 @@
 ---
 name: animations-webapp
-description: Catalogue de 39 micro-interactions, transitions et effets pour applications web et sites vitrines, avec code HTML/CSS/JS testé, accessible et sans dépendance (boutons qui chargent, confirment, copient, s'expliquent ou se glissent, interrupteur, onglets, menus, cartes qui s'agrandissent, secousse d'erreur, cœur, dévoilements, verre liquide, particules, tunnel, carrousel 3D, reçu imprimé, effets de défilement). À utiliser dès qu'on crée ou améliore l'interface d'une webapp ou d'un site et qu'il est question d'animation, de transition, de survol, de micro-interaction, d'état de chargement, de bouton, d'onglets, de menu, de sous-menu, de switch, de favori, d'erreur de saisie, de défilement ou de suppression à confirmer, ou quand l'utilisateur trouve l'interface plate, générique ou « faite par l'IA », même sans prononcer le mot animation, ou quand il cite un code comme ANIM-04.
+description: Catalogue de 48 micro-interactions, transitions et effets pour applications web et sites vitrines, avec code HTML/CSS/JS testé, accessible et sans dépendance (boutons qui chargent, confirment, copient, s'expliquent ou se glissent, interrupteur, onglets, menus, cartes qui s'agrandissent, secousse d'erreur, cœur, dévoilements, verre liquide, particules, tunnel, carrousel 3D, reçu imprimé, thème clair/sombre, étapes, glissement d'une ligne, barre flottante, pile de fichiers, écran vide, retour par le bord, effets de défilement). À utiliser dès qu'on crée ou améliore l'interface d'une webapp ou d'un site et qu'il est question d'animation, de transition, de survol, de micro-interaction, d'état de chargement, de bouton, d'onglets, de menu, de sous-menu, de switch, de favori, d'erreur de saisie, de défilement ou de suppression à confirmer, ou quand l'utilisateur trouve l'interface plate, générique ou « faite par l'IA », même sans prononcer le mot animation, ou quand il cite un code comme ANIM-04.
 ---
 
 # Animations webapp
@@ -50,6 +50,15 @@ Une bonne animation explique quelque chose : d'où vient l'élément, ce qui a c
 | Conclure un paiement ou une commande | [ANIM-37 Reçu qui s'imprime](references/37-recu-qui-s-imprime.md) | avec retenue | oui |
 | Ranger des liens dans un sous-menu | [ANIM-38 Sous-menu qui pardonne](references/38-sous-menu-qui-pardonne.md) | oui | oui |
 | Faire remarquer une valeur qui change | [ANIM-39 Compteur qui réagit](references/39-compteur-qui-reagit.md) | oui | oui |
+| Passer du thème clair au sombre | [ANIM-40 Thème qui s'ouvre en cercle](references/40-theme-en-cercle.md) | oui | oui |
+| Montrer où l'on en est | [ANIM-41 Étapes reliées](references/41-etapes-reliees.md) | oui | oui |
+| Agir sur une ligne au doigt | [ANIM-42 Glisser une ligne](references/42-glisser-une-ligne.md) | oui | non |
+| Mettre en forme un texte choisi | [ANIM-43 Barre sur la sélection](references/43-barre-sur-la-selection.md) | oui | non |
+| Fêter une tâche terminée | [ANIM-44 Tâche qui éclate](references/44-tache-qui-eclate.md) | avec retenue | oui |
+| Déplacer plusieurs éléments | [ANIM-45 Fichiers en pile](references/45-fichiers-en-pile.md) | oui | non |
+| Vider une liste en douceur | [ANIM-46 Dernière tâche](references/46-derniere-tache.md) | oui | oui |
+| Revenir à l'écran d'avant au doigt | [ANIM-47 Retour par le bord](references/47-retour-par-le-bord.md) | oui | non |
+| Charger plusieurs cartes à la fois | [ANIM-48 Squelette en fondu](references/48-squelette-en-fondu.md) | oui | oui |
 
 L'utilisateur choisit ses animations dans sa webapp « Skills » et les désigne par leur code ou leur nom (« mets ANIM-04 sur les filtres »). Un code vaut décision : appliquer cette animation-là, et signaler en une phrase si elle convient mal à l'endroit visé plutôt que de la remplacer. Ces codes sont définitifs : ne jamais les renuméroter ni les réattribuer.
 

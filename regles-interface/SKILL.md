@@ -1,6 +1,6 @@
 ---
 name: regles-interface
-description: Règles de design d'interface pour applications web, avec code testé : couleurs, coins, tailles de texte, grille de 8, alignement, gris et ombres teintés, animation, taille des boutons, menus, vitesse ressentie, attente, formulaires et validation, longs numéros, raccourcis, palette Ctrl K, annulation, enregistrement automatique, édition dans un tableau, reprise, écran vide, téléphone, lisibilité, aperçu de lien, et retrait du style « généré par l'IA » (unslop). À utiliser dès qu'on crée, améliore, polit ou relit l'écran d'une webapp ou d'un site, un formulaire, un tableau ou un menu, avant une mise en ligne, ou quand l'utilisateur trouve l'interface trop colorée, brouillonne, lente, difficile à utiliser ou « faite par l'IA », ou quand il cite un code comme REGLE-03.
+description: Règles de design d'interface pour applications web, avec code testé : couleurs, coins, tailles de texte, grille de 8, alignement, gris et ombres teintés, animation, taille des boutons, menus, vitesse ressentie, attente, formulaires et validation, longs numéros, raccourcis, palette Ctrl K, annulation, enregistrement automatique, édition dans un tableau, reprise, écran vide, cache, listes virtualisées, images et polices rapides, mot de passe, gestes de téléphone, squircle, téléphone, lisibilité, aperçu de lien, et retrait du style « généré par l'IA » (unslop). À utiliser dès qu'on crée, améliore, polit ou relit l'écran d'une webapp ou d'un site, un formulaire, un tableau ou un menu, avant une mise en ligne, ou quand l'utilisateur trouve l'interface trop colorée, brouillonne, lente, difficile à utiliser ou « faite par l'IA », ou quand il cite un code comme REGLE-03.
 ---
 
 # Règles d'interface
@@ -39,6 +39,18 @@ Des règles courtes à appliquer pendant la conception, et une liste de contrôl
 | Éviter les erreurs de lecture | [REGLE-26 Lisible par tous](references/26-lisible-par-tous.md) | oui | oui |
 | Soigner l'aperçu d'un lien envoyé | [REGLE-27 Prêt à partager](references/27-pret-a-partager.md) | avec retenue | oui |
 | Relooker un écran « fait par l'IA » | [REGLE-28 Enlever l'air d'IA](references/28-enlever-l-air-d-ia.md) | oui | oui |
+| Ouvrir sans écran vide | [REGLE-29 Cache d'abord](references/29-cache-d-abord.md) | oui | oui |
+| Afficher des milliers de lignes | [REGLE-30 Longues listes](references/30-longues-listes.md) | oui | avec retenue |
+| Gagner 100 ms à chaque appui | [REGLE-31 Agir dès l'appui](references/31-agir-des-l-appui.md) | avec retenue | avec retenue |
+| Faire patienter devant une photo | [REGLE-32 Image floue d'abord](references/32-image-floue-d-abord.md) | oui | oui |
+| Alléger les photos | [REGLE-33 Images à la bonne taille](references/33-images-a-la-bonne-taille.md) | oui | oui |
+| Empêcher le texte de bouger | [REGLE-34 Police sans saut](references/34-police-sans-saut.md) | oui | oui |
+| Aider à taper un mot de passe | [REGLE-35 Dernière lettre visible](references/35-derniere-lettre-visible.md) | oui | oui |
+| Revenir au début d'une liste | [REGLE-36 Toucher en haut pour remonter](references/36-toucher-en-haut-pour-remonter.md) | oui | oui |
+| Pardonner un toucher imprécis | [REGLE-37 Zone qui s'agrandit](references/37-zone-qui-s-agrandit.md) | oui | avec retenue |
+| Annuler d'un geste sur téléphone | [REGLE-38 Secouer pour annuler](references/38-secouer-pour-annuler.md) | avec retenue | non |
+| Centrer un bouton lecture | [REGLE-39 Triangle de lecture centré](references/39-triangle-de-lecture-centre.md) | oui | oui |
+| Adoucir un grand arrondi | [REGLE-40 Coins squircle](references/40-coins-squircle.md) | avec retenue | oui |
 
 L'utilisateur choisit dans sa webapp « Skills » et désigne une règle par son code ou son nom. Un code vaut décision : l'appliquer. Ces codes sont définitifs : ne jamais les renuméroter ni les réattribuer.
 
@@ -65,6 +77,7 @@ L'utilisateur choisit dans sa webapp « Skills » et désigne une règle par son
 - Une seule famille de gris, des ombres teintées, des dégradés sans cassure (22, 23).
 - À 320 px : boutons sur une ligne, rien ne défile de côté, plein écran en `svh` (25).
 - Au clavier : contour toujours visible. Sans couleur : l'urgence se lit encore (26).
+- Images à la bonne taille, police préchargée, rien qui bouge au chargement (32, 33, 34).
 - Titre, description et image de partage écrits pour ce site (27).
 - Couleurs de réussite et d'erreur prises dans la palette du projet : garder le sens, ajuster la nuance.
 - Plus d'émoji en guise d'icône, de violet dégradé ni de point d'exclamation (28).

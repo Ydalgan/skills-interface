@@ -6,6 +6,8 @@
 
 **Règle** : une exigence se coche dès qu'elle est remplie. Une erreur, elle, attend que l'on quitte le champ, puis disparaît dès la correction. Au clic sur « Valider », aller au premier champ à corriger.
 
+**À dire à Claude** : « input feedback » : les exigences se valident pendant que l'on tape.
+
 ```html
 <form class="fx-saisie demo-boite" novalidate>
   <label>E-mail<input type="email" name="email" autocomplete="off" required aria-describedby="err-email"></label><p id="err-email" class="fx-saisie__erreur"></p>
@@ -19,6 +21,7 @@
 .fx-saisie input { width: 100%; min-height: 40px; padding: 0 12px; border: 1.5px solid #aab0ba; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400; }
 .fx-saisie input[aria-invalid=true] { border-color: #b3261e; }
 .fx-saisie__erreur { min-height: 1.4em; margin: 0; color: #b3261e; font-size: 14px; font-weight: 600; }
+.fx-saisie li { flex: auto; white-space: nowrap; padding-top: 5px; border-top: 4px solid #c9ced6; transition: border-color .2s; } .fx-saisie li.est-bon { border-color: #1c9a5b; } /* la jauge se remplit */
 .fx-saisie li::before { content: "○ "; } .fx-saisie li.est-bon::before { content: "✓ "; }
 .fx-saisie li.est-bon { color: #12703f; }
 ```
@@ -51,7 +54,7 @@ function initSaisie(root = document) {
 
 ```css demo
 .fx-saisie { display: grid; gap: 4px; width: min(300px, 100%); font-size: 14px; } .fx-saisie label { display: grid; gap: 3px; font-weight: 600; }
-.fx-saisie ul { display: flex; justify-content: space-between; margin: 4px 0 8px; padding: 0; list-style: none; }
+.fx-saisie ul { display: flex; gap: 6px; margin: 6px 0 8px; font-size: 12.5px; padding: 0; list-style: none; }
 .fx-saisie button { min-height: 44px; border: 0; border-radius: 10px; background: #16181d; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 ```
 

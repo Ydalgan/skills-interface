@@ -6,6 +6,8 @@
 
 **Règle** : le guillemet d'une citation sort dans la marge, pour que toutes les lignes commencent au même bord. Le fond de la ligne active déborde, pour que son texte reste aligné avec celui des autres lignes et ne saute pas de côté.
 
+**À dire à Claude** : « alignement optique ». Pour le triangle d'un bouton lecture, voir REGLE-39.
+
 ```html
 <div class="demo-essai"><label class="demo-regle"><input type="checkbox" checked> Règle appliquée</label>
   <div class="demo-boite fx-optique" data-classe="fx-optique">

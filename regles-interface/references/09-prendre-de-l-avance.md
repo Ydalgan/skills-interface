@@ -8,6 +8,8 @@
 
 **À combiner** : ANIM-05 à la place d'une roue qui tourne, REGLE-07 pour les gestes simples, REGLE-08 pour des mouvements courts.
 
+**À dire à Claude** : « debounce la recherche et annule les anciennes requêtes », « prefetch au survol ou au toucher ».
+
 ```html
 <div class="fx-avance demo-boite">
   <input type="search" placeholder="Rechercher" aria-label="Rechercher une boisson" autocomplete="off">

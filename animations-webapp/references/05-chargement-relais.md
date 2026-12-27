@@ -8,6 +8,8 @@
 
 **Écart volontaire** : la vidéo attend la fin d'un cycle. Ici l'onde en cours est accélérée dès que les données arrivent, pour ne pas faire attendre l'utilisateur.
 
+**À dire à Claude** : « skeleton loader ». Pour un simple fondu, plus discret, voir ANIM-48.
+
 ```html
 <article class="fx-relay" aria-busy="true">
   <div class="fx-relay__content" inert>

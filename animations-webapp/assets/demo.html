@@ -442,6 +442,119 @@ html { -webkit-tap-highlight-color: transparent; } /* pas d'éclair bleu au touc
 .fx-panier button { min-height: 44px; border: 0; border-radius: 10px; background: #16181d; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .fx-panier button + button { background: #e8ebf0; color: #16181d; }
 
+/* 40. Thème qui s'ouvre en cercle */
+.fx-theme { --fond: #f4f4f2; --carte: #fff; --texte: #15161a; --doux: #5a5f69; background: var(--fond); color: var(--texte); }
+.fx-theme[data-theme=sombre] { --fond: #15161a; --carte: #26282f; --texte: #f4f4f2; --doux: #b4b9c4; }
+::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(fx-theme), ::view-transition-old(fx-theme), ::view-transition-new(fx-theme) { animation: none; mix-blend-mode: normal; }
+
+/* 40. Thème qui s'ouvre en cercle */
+.fx-theme { width: min(320px, 100%); padding: 16px 18px 18px; border-radius: 18px; }
+.fx-theme header { display: flex; justify-content: space-between; align-items: center; font-size: 20px; } .fx-theme p { margin: 0 0 16px; color: var(--doux); }
+.fx-theme button { width: 48px; height: 48px; margin-right: -8px; border: 0; border-radius: 50%; background: var(--carte); color: inherit; cursor: pointer; } .fx-theme svg { width: 24px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.fx-theme[data-theme=clair] .soleil, .fx-theme[data-theme=sombre] .lune { display: none; }
+.fx-theme > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .fx-theme span { display: grid; padding: 14px; border-radius: 10px; background: var(--carte); color: var(--doux); font-size: 14px; } .fx-theme span b { color: var(--texte); font-size: 15px; }
+
+/* 41. Étapes reliées */
+.fx-fil ol { margin: 0; padding: 0; list-style: none; }
+.fx-fil li { position: relative; display: grid; padding: 2px 0 14px 42px; color: #9aa0ab; transition: color .15s; }
+.fx-fil li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: linear-gradient(#fff, #fff) no-repeat 0 0 / 100% 0 #41444d; transition: background-size .22s ease-out; }
+.fx-fil i { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #6b707b; font-style: normal; font-size: 14px; font-weight: 700; transition: background .15s, color .15s; }
+.fx-fil li.est-faite::after { background-size: 100% 100%; }
+.fx-fil li:is(.est-faite, [aria-current]) { color: #fff; }
+.fx-fil li:is(.est-faite, [aria-current]) i { background: #fff; color: #15161a; }
+.fx-fil li[aria-current], .fx-fil li[aria-current] i { transition-delay: .2s; } /* le trait arrive, puis le rond s'allume */
+@media (prefers-reduced-motion: reduce) { .fx-fil li, .fx-fil li i, .fx-fil li::after { transition: none !important; } }
+
+/* 41. Étapes reliées */
+.fx-fil { width: min(290px, 100%); padding: 14px 18px 16px; border-radius: 18px; background: #15161a; color: #fff; font-size: 15px; line-height: 1.3; } .fx-fil p { margin: 0 0 10px; color: #b4b9c4; font-size: 14px; } .fx-fil small { font-size: 13px; }
+.fx-fil > div { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; } .fx-fil button { min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #15161a; font: inherit; font-weight: 600; cursor: pointer; } .fx-fil button:first-child { background: #30333b; color: #fff; }
+
+/* 42. Glisser une ligne */
+.fx-lignes li { position: relative; overflow: hidden; }
+.fx-lignes li > div { position: relative; background: #15161a; touch-action: pan-y; cursor: grab; transition: translate .25s var(--fx-out); user-select: none; -webkit-user-select: none; }
+.fx-lignes li > button { position: absolute; inset: 0 0 0 auto; width: max(96px, var(--fx-tire, 0px)); border: 0; background: #2458d6; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.fx-lignes li > button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.fx-lignes li.est-tiree > div { transition: none; cursor: grabbing; }
+
+/* 42. Glisser une ligne */
+.fx-lignes { width: min(320px, 100%); height: 192px; margin: 0; padding: 0; border-radius: 16px; background: #15161a; color: #fff; list-style: none; overflow: hidden; }
+.fx-lignes li + li { border-top: 1px solid #30333b; } .fx-lignes li > div { display: grid; grid-template-columns: 44px 1fr; align-content: center; height: 63px; padding: 0 14px; line-height: 1.3; }
+.fx-lignes i { grid-row: 1 / 3; align-self: center; width: 28px; height: 28px; border-radius: 50%; } .fx-lignes small { color: #b4b9c4; font-size: 14px; }
+
+/* 43. Barre sur la sélection */
+.fx-barre { position: fixed; top: 0; left: 0; z-index: 5; display: flex; padding: 4px; border-radius: 12px; background: #fff; color: #15161a; box-shadow: 0 6px 20px rgb(0 0 0 / .35); opacity: 0; scale: .9; visibility: hidden; transition: opacity .12s, scale .16s var(--fx-out), visibility 0s .12s; }
+.fx-barre.est-la { opacity: 1; scale: 1; visibility: visible; transition: opacity .12s, scale .16s var(--fx-out); }
+.fx-barre button { width: 44px; height: 40px; border: 0; border-radius: 8px; background: none; color: inherit; font: 500 17px Georgia, serif; cursor: pointer; }
+.fx-barre button:is(:hover, :focus-visible, [aria-pressed=true]) { background: #dfe5f2; }
+@media (prefers-reduced-motion: reduce) { .fx-barre, .fx-barre.est-la { scale: 1; transition: none; } }
+
+/* 43. Barre sur la sélection */
+.fx-redac { width: min(320px, 100%); padding: 40px 18px 18px; border-radius: 16px; background: #15161a; color: #fff; font-size: 17px; line-height: 1.55; } .fx-redac p { margin: 0 0 6px; } .fx-redac::selection, .fx-redac ::selection { background: #2f5fe0; color: #fff; }
+
+/* 44. Tâche qui éclate */
+.fx-taches input { appearance: none; position: relative; flex: none; width: 28px; height: 28px; margin: 0; border: 2px solid #8a909c; border-radius: 9px; cursor: pointer; transition: background .12s, border-color .12s; }
+.fx-taches input::after { content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px; border: solid #0c2e08; border-width: 0 3px 3px 0; rotate: 45deg; scale: 0; transition: scale .2s var(--fx-spring); }
+.fx-taches input:checked { border-color: #7fe04b; background: #7fe04b; } .fx-taches input:checked::after { scale: 1; }
+.fx-taches input:focus-visible { outline: 3px solid #8fb1ff; outline-offset: 3px; }
+.fx-taches span { background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px; transition: background-size .25s ease-out, color .25s; }
+.fx-taches input:checked + span { background-size: 100% 1.5px; color: #a4aab6; }
+.fx-grain { position: fixed; z-index: 9; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .fx-taches :is(input, input::after, span) { transition: none; } }
+
+/* 44. Tâche qui éclate */
+.fx-taches { width: min(310px, 100%); padding: 10px 18px; border-radius: 16px; background: #15161a; color: #fff; } .fx-taches label { display: flex; align-items: center; gap: 14px; min-height: 56px; font-size: 17px; cursor: pointer; }
+
+/* 45. Fichiers en pile */
+.fx-pile__grille button { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.fx-pile__grille [aria-pressed=true] { box-shadow: 0 0 0 2px #15161a, 0 0 0 4px #8fb1ff; }
+.fx-pile__grille .est-prise { visibility: hidden; }
+.fx-pile__dossier.est-visee { box-shadow: 0 0 0 3px #8fb1ff; }
+.fx-pile__main { position: fixed; inset: 0; z-index: 9; pointer-events: none; }
+.fx-pile__main > * { position: absolute; margin: 0; transition: translate .22s var(--fx-out), rotate .22s var(--fx-out), scale .2s, opacity .2s; }
+.fx-pile__badge { display: grid; place-items: center; min-width: 26px; height: 26px; border-radius: 99px; background: #2458d6; color: #fff; font-size: 14px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .fx-pile__main > * { transition: none; } }
+
+/* 45. Fichiers en pile */
+.fx-pile { width: min(300px, 100%); padding: 14px; border-radius: 18px; background: #15161a; color: #fff; } .fx-pile__grille { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 62px; gap: 12px; min-height: 136px; }
+.fx-pile button { border: 0; border-radius: 10px; color: #fff; font: inherit; font-weight: 700; } .fx-pile :is(.fx-pile__grille, .fx-pile__main) button { background: var(--c); } .fx-pile button small { display: block; font-size: 13px; font-weight: 500; } .fx-pile button[hidden] { display: none; }
+.fx-pile__dossier { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 52px; margin-top: 14px; padding: 0 16px; background: #30333b; cursor: pointer; }
+
+/* 46. Dernière tâche */
+.fx-fini { min-height: 210px; } /* la hauteur ne change pas entre les deux états */
+.fx-fini label { overflow: hidden; }
+
+/* 46. Dernière tâche */
+.fx-fini { width: min(310px, 100%); padding: 16px 18px; border-radius: 18px; background: #15161a; color: #fff; } .fx-fini [hidden] { display: none !important; } .fx-fini h4 { margin: 0 0 10px; font-size: 18px; }
+.fx-fini label { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 12px; background: #2a2d35; cursor: pointer; } .fx-fini input { width: 22px; height: 22px; margin: 0; accent-color: #7fe04b; }
+.fx-fini__vide { display: grid; justify-items: center; gap: 10px; } .fx-fini__vide i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #7fe04b; color: #0c2e08; font-style: normal; font-weight: 800; font-size: 20px; } .fx-fini__vide b { font-size: 18px; } .fx-fini button { min-height: 44px; padding: 0 16px; border: 1.5px solid #6b707b; border-radius: 10px; background: none; color: #fff; font: inherit; cursor: pointer; }
+
+/* 47. Retour par le bord */
+.fx-ecrans { --p: 0; position: relative; overflow: hidden; } /* --p : 0 fermé, 1 ouvert */
+.fx-ecrans > section { position: absolute; inset: 0; transition: translate .3s var(--fx-out), filter .3s; }
+.fx-ecrans > section:first-child { translate: calc(var(--p) * -25%) 0; filter: brightness(calc(1 - var(--p) * .18)); }
+.fx-ecrans > .fx-ecrans__dessus { translate: calc((1 - var(--p)) * 115%) 0; box-shadow: -8px 0 24px rgb(0 0 0 / .3); touch-action: pan-y; }
+.fx-ecrans.est-tire > section { transition: none; }
+@media (prefers-reduced-motion: reduce) { .fx-ecrans > section { transition: none; } }
+
+/* 47. Retour par le bord */
+.fx-ecrans { width: 220px; height: 250px; border: 6px solid #15161a; border-radius: 30px; color: #15161a; background: #fff; user-select: none; -webkit-user-select: none; } .fx-ecrans > section { padding: 16px 18px; background: #fff; } .fx-ecrans > .fx-ecrans__dessus { background: #eef1f6; }
+.fx-ecrans h4 { margin: 0 0 6px; font-size: 22px; } .fx-ecrans p { margin: 0 0 16px; line-height: 1.9; } .fx-ecrans button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #2458d6; color: #fff; font: inherit; font-weight: 600; cursor: pointer; } .fx-ecrans [data-retour] { margin-left: -14px; background: none; color: #1f4fc4; }
+
+/* 48. Squelette en fondu */
+.fx-cartes article { display: grid; }
+.fx-cartes article > * { grid-area: 1 / 1; transition: opacity .24s ease-out; }
+.fx-cartes article > div:first-child { opacity: 0; }
+.fx-cartes__os { display: grid; align-content: start; gap: 10px; animation: fx-os 1.4s ease-in-out infinite alternate; }
+.fx-cartes__os span { height: 13px; border-radius: 5px; background: #454955; }
+.fx-cartes__os span:first-child { width: 36px; height: 36px; border-radius: 50%; } .fx-cartes__os span:nth-child(3) { width: 62%; }
+.fx-cartes article.est-prete > div:first-child { opacity: 1; } .fx-cartes article.est-prete > .fx-cartes__os { opacity: 0; animation: none; }
+@keyframes fx-os { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .fx-cartes article > * { transition: none; animation: none; } }
+
+/* 48. Squelette en fondu */
+.fx-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(330px, 100%); padding: 12px; border-radius: 18px; background: #15161a; color: #fff; } .fx-cartes article { padding: 14px; border-radius: 12px; background: #2a2d35; } .fx-cartes article > div:first-child { display: grid; justify-items: start; }
+.fx-cartes article i { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 10px; border-radius: 50%; font-style: normal; font-weight: 700; } .fx-cartes small { min-height: 2.6em; color: #b4b9c4; font-size: 13px; line-height: 1.3; } .fx-cartes progress { width: 100%; height: 5px; margin-top: 12px; accent-color: #fff; }
+
 </style></head><body><main>
 <section class="card"><h2>01. Interrupteur écrasé</h2><div class="stage"><button class="fx-switch fx-focus" type="button" role="switch" aria-checked="false" aria-label="Notifications">
   <span class="fx-switch__thumb"></span>
@@ -664,6 +777,49 @@ html { -webkit-tap-highlight-color: transparent; } /* pas d'éclair bleu au touc
   <p><b>Panier</b><span class="fx-compteur" role="status" aria-label="0 article"><span>0</span></span></p>
   <button class="fx-focus" type="button" data-pas="1">Ajouter un burger</button>
   <button class="fx-focus" type="button" data-pas="-1">Retirer</button>
+</div>
+</div></section>
+<section class="card"><h2>40. Thème qui s'ouvre en cercle</h2><div class="stage"><section class="fx-theme" data-theme="clair">
+  <header><b>Apparence</b><button class="fx-focus" type="button" aria-label="Thème sombre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lune" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><path class="soleil" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></header>
+  <p>Pour tous tes appareils.</p>
+  <div><span><b>Densité</b>Confortable</span><span><b>Accent</b>Bleu</span></div>
+</section>
+</div></section>
+<section class="card"><h2>41. Étapes reliées</h2><div class="stage"><div class="fx-fil">
+  <p role="status">Étape 1 sur 3</p>
+  <ol><li><i>1</i><b>Détails</b><small>Nom et dates</small></li><li><i>2</i><b>Équipe</b><small>Inviter des personnes</small></li><li><i>3</i><b>Vérification</b><small>Tout relire</small></li></ol>
+  <div><button class="fx-focus" type="button" data-pas="-1">Retour</button><button class="fx-focus" type="button" data-pas="1">Suivant</button></div>
+</div>
+</div></section>
+<section class="card"><h2>42. Glisser une ligne</h2><div class="stage"><ul class="fx-lignes">
+  <li><button type="button">Archiver</button><div><i style="background:#8b3ff0"></i><b>Réunion de lundi</b><small>Équipe, 9:41</small></div></li>
+  <li><button type="button">Archiver</button><div><i style="background:#2f6fed"></i><b>Maquette à relire</b><small>Design, 10:02</small></div></li>
+  <li><button type="button">Archiver</button><div><i style="background:#ef8b2c"></i><b>Facture payée</b><small>Compta, 11:30</small></div></li>
+</ul>
+</div></section>
+<section class="card"><h2>43. Barre sur la sélection</h2><div class="stage"><div class="fx-redac" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Compte rendu" spellcheck="false"><p>La relecture finit mercredi.</p><p>On ouvre la boutique vendredi, avec la nouvelle page des prix.</p></div>
+<div class="fx-barre" role="toolbar" aria-label="Mise en forme"><button type="button" data-ordre="bold" aria-label="Gras"><b>G</b></button><button type="button" data-ordre="italic" aria-label="Italique"><i>I</i></button><button type="button" data-ordre="underline" aria-label="Souligné"><u>S</u></button></div>
+</div></section>
+<section class="card"><h2>44. Tâche qui éclate</h2><div class="stage"><div class="fx-taches"><label><input type="checkbox"><span>Refaire la page d'accueil</span></label><label><input type="checkbox"><span>Répondre à l'imprimeur</span></label><label><input type="checkbox"><span>Envoyer la facture</span></label></div>
+</div></section>
+<section class="card"><h2>45. Fichiers en pile</h2><div class="stage"><div class="fx-pile">
+  <div class="fx-pile__grille"><button type="button" aria-pressed="true" style="--c:#7c35e8">FIG<small>maquette</small></button><button type="button" aria-pressed="true" style="--c:#c92f47">PDF<small>devis</small></button><button type="button" aria-pressed="true" style="--c:#5a606d">ZIP<small>photos</small></button><button type="button" aria-pressed="false" style="--c:#2458d6">DOC<small>notes</small></button><button type="button" aria-pressed="false" style="--c:#23704f">XLS<small>budget</small></button><button type="button" aria-pressed="false" style="--c:#9c5412">SVG<small>logo</small></button></div>
+  <button class="fx-pile__dossier" type="button"><b>Archives</b><small role="status">12 éléments</small></button>
+</div>
+</div></section>
+<section class="card"><h2>46. Dernière tâche</h2><div class="stage"><section class="fx-fini"><h4>À faire</h4>
+  <label><input type="checkbox"> Relire la liste de lancement</label>
+  <div class="fx-fini__vide" hidden><i aria-hidden="true">✓</i><b>Tout est fait</b><button class="fx-focus" type="button">Revoir la tâche</button></div>
+</section>
+</div></section>
+<section class="card"><h2>47. Retour par le bord</h2><div class="stage"><div class="fx-ecrans">
+  <section><h4>Accueil</h4><p>Bonjour Léa</p><button class="fx-focus" type="button" data-ouvrir>Réglages ›</button></section>
+  <section class="fx-ecrans__dessus" inert><button class="fx-focus" type="button" data-retour>‹ Accueil</button><h4>Réglages</h4><p>Langue<br>Notifications<br>Confidentialité</p></section>
+</div>
+</div></section>
+<section class="card"><h2>48. Squelette en fondu</h2><div class="stage"><div class="fx-cartes" aria-busy="true">
+  <article><div><i style="background:#2f6fed">S</i><b>Site web</b><small>12 tâches, vendredi</small><progress max="100" value="72" aria-label="Avancement"></progress></div></article>
+  <article><div><i style="background:#8b3ff0">A</i><b>Application</b><small>8 tâches, lundi</small><progress max="100" value="45" aria-label="Avancement"></progress></div></article>
 </div>
 </div></section>
 </main><script>
@@ -1681,6 +1837,205 @@ function changerCompteur(el, valeur, texte = String(valeur)) {
   envol.animate([{ opacity: 1, translate: '0 6px' }, { opacity: 1, translate: '0 -4px', offset: .5 }, { opacity: 0, translate: '0 -14px' }], { duration: 650, easing: 'ease-out' }).onfinish = () => envol.remove();
 }
 
+// 40. Thème qui s'ouvre en cercle
+// appliquer change le thème (une classe, un attribut). cible : la page entière par défaut.
+async function changerTheme(bouton, appliquer, cible = document.documentElement) {
+  if (!document.startViewTransition || fxReduced()) return appliquer();
+  const page = cible === document.documentElement, b = bouton.getBoundingClientRect();
+  const c = page ? { left: 0, top: 0, width: innerWidth, height: innerHeight } : cible.getBoundingClientRect();
+  const x = b.left + b.width / 2 - c.left, y = b.top + b.height / 2 - c.top;
+  const rayon = Math.hypot(Math.max(x, c.width - x), Math.max(y, c.height - y));
+  cible.style.viewTransitionName = 'fx-theme';
+  const passage = document.startViewTransition(appliquer);
+  try {
+    await passage.ready;
+    document.documentElement.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${rayon}px at ${x}px ${y}px)`] }, { duration: 550, easing: 'ease-in-out', fill: 'both', pseudoElement: '::view-transition-new(fx-theme)' });
+  } catch { /* page cachée ou nouveau clic : le thème est déjà changé */ }
+  await passage.finished.catch(() => {});
+  cible.style.viewTransitionName = '';
+}
+
+// 41. Étapes reliées
+function allerEtape(fil, rang) {
+  const etapes = [...fil.querySelectorAll('li')];
+  etapes.forEach((li, i) => {
+    li.classList.toggle('est-faite', i < rang);
+    li.querySelector('i').textContent = i < rang ? '✓' : i + 1;
+    i === rang ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
+  });
+  fil.querySelector('[role=status]').textContent = rang < etapes.length ? `Étape ${rang + 1} sur ${etapes.length}` : 'Projet créé';
+}
+
+// 42. Glisser une ligne
+function initLignes(root = document) {
+  root.querySelectorAll('.fx-lignes li').forEach(li => {
+    const ligne = li.querySelector('div'), action = li.querySelector('button'), OUVERT = 96;
+    let depart = null, base = 0, x = 0;
+    const poser = v => { x = v; ligne.style.translate = `${v}px 0`; li.style.setProperty('--fx-tire', `${-v}px`); };
+    const partir = async () => {
+      li.classList.remove('est-tiree'); poser(-li.clientWidth); action.disabled = true;
+      await li.animate([{ height: `${li.offsetHeight}px` }, { height: `${li.offsetHeight}px`, offset: .45 }, { height: 0 }], { duration: fxMs(360), easing: 'ease-in-out' }).finished;
+      li.hidden = true; fxAction(li);
+    };
+    ligne.addEventListener('pointerdown', e => { if (e.button === 0) { depart = { x: e.clientX, id: e.pointerId }; base = x; } });
+    ligne.addEventListener('pointermove', e => {
+      if (!depart) return;
+      const dx = e.clientX - depart.x;
+      if (!li.classList.contains('est-tiree')) { if (Math.abs(dx) < 6) return; li.classList.add('est-tiree'); ligne.setPointerCapture(depart.id); }
+      poser(Math.min(0, base + dx));
+    });
+    const lacher = e => {
+      if (!depart) return;
+      depart = null;
+      if (!li.classList.contains('est-tiree')) { if (e.type === 'pointerup') poser(0); return; }
+      li.classList.remove('est-tiree');
+      if (e.type === 'pointerup' && x < -li.clientWidth * .55) partir(); else poser(x < -OUVERT / 2 ? -OUVERT : 0);
+    };
+    ligne.addEventListener('pointerup', lacher); ligne.addEventListener('pointercancel', lacher);
+    action.addEventListener('click', partir);
+    action.addEventListener('focus', () => { if (action.matches(':focus-visible')) poser(-OUVERT); });
+    action.addEventListener('blur', () => { if (!action.disabled) poser(0); });
+  });
+}
+
+// 43. Barre sur la sélection
+function initBarre(root = document) {
+  root.querySelectorAll('.fx-redac').forEach(zone => {
+    const barre = zone.nextElementSibling, doc = zone.ownerDocument;
+    const placer = () => {
+      const s = doc.getSelection();
+      const ok = s.rangeCount && !s.isCollapsed && zone.contains(s.anchorNode) && zone.contains(s.focusNode);
+      barre.classList.toggle('est-la', !!ok);
+      if (!ok) return;
+      const r = s.getRangeAt(0).getBoundingClientRect(), l = barre.offsetWidth, h = barre.offsetHeight;
+      const haut = r.top - h - 8; // pas la place au-dessus : la barre passe dessous
+      barre.style.left = `${fxClamp(r.left + r.width / 2 - l / 2, 8, innerWidth - l - 8)}px`;
+      barre.style.top = `${haut < 8 ? Math.min(r.bottom + 8, innerHeight - h - 8) : haut}px`;
+      barre.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', doc.queryCommandState(b.dataset.ordre)));
+    };
+    doc.addEventListener('selectionchange', placer);
+    addEventListener('scroll', placer, { passive: true, capture: true }); addEventListener('resize', placer);
+    barre.addEventListener('pointerdown', e => e.preventDefault()); // la sélection reste
+    barre.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { doc.execCommand(b.dataset.ordre); placer(); } });
+    zone.addEventListener('keydown', e => { if (e.key === 'Escape') doc.getSelection().collapseToEnd(); });
+  });
+}
+
+// 44. Tâche qui éclate
+function eclat(el, couleurs = ['#7fe04b', '#ffd23f', '#ff8a5c', '#8fb1ff'], nombre = 12) {
+  if (fxReduced()) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < nombre; i++) {
+    const g = Object.assign(document.createElement('i'), { className: 'fx-grain' }), angle = (i / nombre) * 2 * Math.PI + Math.random() * .4, loin = 26 + Math.random() * 20;
+    g.setAttribute('aria-hidden', 'true');
+    g.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;background:${couleurs[i % couleurs.length]}`;
+    document.body.append(g);
+    g.animate([{ translate: `${Math.cos(angle) * 12}px ${Math.sin(angle) * 12}px`, scale: 1, opacity: 1 }, { opacity: 1, offset: .6 }, { translate: `${Math.cos(angle) * loin}px ${Math.sin(angle) * loin}px`, scale: .2, opacity: 0 }], { duration: 360, easing: 'cubic-bezier(.15, .8, .4, 1)' }).onfinish = () => g.remove();
+  }
+}
+function initTaches(root = document) {
+  root.querySelectorAll('.fx-taches').forEach(t => t.addEventListener('change', e => { if (e.target.checked) eclat(e.target); }));
+}
+
+// 45. Fichiers en pile
+function initPile(root = document) {
+  root.querySelectorAll('.fx-pile').forEach(pile => {
+    const grille = pile.querySelector('.fx-pile__grille'), dossier = pile.querySelector('.fx-pile__dossier'), choisis = () => [...grille.querySelectorAll('[aria-pressed=true]:not([hidden])')];
+    let depart = null, main = null, prises = [], glisse = false;
+    const ranger = liste => { if (!liste.length) return; liste.forEach(f => { f.hidden = true; f.setAttribute('aria-pressed', 'false'); }); fxAction(pile, { fichiers: liste }); };
+    const suivre = e => {
+      main.forEach((m, i) => { m.style.translate = `${e.clientX - m.dataset.x - 34 + i * 5}px ${e.clientY - m.dataset.y - 24 - i * 4}px`; m.style.rotate = m.dataset.badge ? '0deg' : `${(i - 1) * 7}deg`; });
+      const d = dossier.getBoundingClientRect();
+      dossier.classList.toggle('est-visee', e.clientX > d.left && e.clientX < d.right && e.clientY > d.top && e.clientY < d.bottom);
+    };
+    grille.addEventListener('pointerdown', e => {
+      const f = e.target.closest('button');
+      if (f && e.button === 0 && !main) { depart = { x: e.clientX, y: e.clientY, f }; f.setPointerCapture(e.pointerId); glisse = false; }
+    });
+    grille.addEventListener('pointermove', e => {
+      if (!depart) return;
+      if (!main) {
+        if (Math.hypot(e.clientX - depart.x, e.clientY - depart.y) < 6) return;
+        if (depart.f.getAttribute('aria-pressed') !== 'true') { choisis().forEach(f => f.setAttribute('aria-pressed', 'false')); depart.f.setAttribute('aria-pressed', 'true'); }
+        glisse = true; prises = choisis();
+        const calque = Object.assign(document.createElement('div'), { className: 'fx-pile__main' });
+        main = [...prises.filter(f => f !== depart.f), depart.f].map(f => { // le fichier attrapé reste au-dessus
+          const r = f.getBoundingClientRect(), m = f.cloneNode(true);
+          m.style.cssText += `;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+          m.dataset.x = r.left; m.dataset.y = r.top; m.setAttribute('aria-hidden', 'true'); calque.append(m); return m;
+        });
+        const badge = Object.assign(document.createElement('span'), { className: 'fx-pile__badge', textContent: prises.length });
+        badge.dataset.badge = 1; badge.dataset.x = -46; badge.dataset.y = 14; badge.style.cssText = 'left:0;top:0;transition:none'; calque.append(badge); main.push(badge);
+        prises.forEach(f => f.classList.add('est-prise'));
+        pile.append(calque); calque.offsetWidth; // part de la vraie place
+      }
+      suivre(e);
+    });
+    const lacher = e => {
+      if (!main) { depart = null; return; }
+      const calque = main[0].parentElement, dedans = e.type === 'pointerup' && dossier.classList.contains('est-visee'), liste = prises;
+      if (dedans) main.forEach(m => { m.style.scale = '.2'; m.style.opacity = '0'; });
+      else main.forEach(m => { m.style.translate = '0 0'; m.style.rotate = '0deg'; if (m.dataset.badge) m.remove(); });
+      dossier.classList.remove('est-visee'); depart = null;
+      setTimeout(() => { calque.remove(); main = null; liste.forEach(f => f.classList.remove('est-prise')); if (dedans) ranger(liste); }, fxMs(230));
+    };
+    grille.addEventListener('pointerup', lacher); grille.addEventListener('pointercancel', lacher);
+    grille.addEventListener('click', e => { const f = e.target.closest('button'); if (f && !glisse) f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true'); glisse = false; });
+    dossier.addEventListener('click', () => ranger(choisis())); // même action sans glisser
+  });
+}
+
+// 46. Dernière tâche
+async function remplacerParVide(ligne, vide) {
+  const h = ligne.offsetHeight;
+  await ligne.animate([{ height: `${h}px`, minHeight: `${h}px`, opacity: 1 }, { height: 0, minHeight: 0, opacity: 0 }], { duration: fxMs(200), easing: 'ease-in' }).finished;
+  ligne.hidden = true; vide.hidden = false;
+  if (!fxReduced()) vide.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+  vide.querySelector('button')?.focus({ preventScroll: true });
+}
+
+// 47. Retour par le bord
+function initEcrans(root = document) {
+  root.querySelectorAll('.fx-ecrans').forEach(el => {
+    const [dessous, dessus] = el.children, ouvrir = el.querySelector('[data-ouvrir]'), retour = el.querySelector('[data-retour]');
+    let depart = null, dernier = null, vitesse = 0;
+    const aller = (ouvert, focus = false) => { el.style.setProperty('--p', ouvert ? 1 : 0); dessus.inert = !ouvert; dessous.inert = ouvert; if (focus) (ouvert ? retour : ouvrir).focus({ preventScroll: true }); };
+    ouvrir.addEventListener('click', () => aller(true, true));
+    retour.addEventListener('click', () => aller(false, true));
+    dessus.addEventListener('pointerdown', e => { if (e.button === 0 && e.clientX - el.getBoundingClientRect().left < 32) depart = dernier = { x: e.clientX, t: e.timeStamp }; }); // seulement depuis le bord
+    dessus.addEventListener('pointermove', e => {
+      if (!depart) return;
+      const dx = Math.max(0, e.clientX - depart.x);
+      if (!el.classList.contains('est-tire')) { if (dx < 6) return; el.classList.add('est-tire'); dessus.setPointerCapture(e.pointerId); }
+      vitesse = (e.clientX - dernier.x) / Math.max(1, e.timeStamp - dernier.t); dernier = { x: e.clientX, t: e.timeStamp };
+      el.style.setProperty('--p', 1 - fxClamp(dx / el.clientWidth));
+    });
+    const lacher = e => {
+      if (!depart) return;
+      depart = null;
+      if (!el.classList.contains('est-tire')) return;
+      el.classList.remove('est-tire');
+      aller(e.type === 'pointercancel' || (Number(el.style.getPropertyValue('--p')) > .67 && vitesse < .5));
+    };
+    dessus.addEventListener('pointerup', lacher); dessus.addEventListener('pointercancel', lacher);
+  });
+}
+
+// 48. Squelette en fondu
+// La place est tenue par le contenu lui-même : aucune taille à recopier.
+function initCartes(root = document) {
+  root.querySelectorAll('.fx-cartes article').forEach(a => {
+    const os = Object.assign(document.createElement('div'), { className: 'fx-cartes__os', innerHTML: '<span></span><span></span><span></span>' });
+    os.setAttribute('aria-hidden', 'true'); a.append(os); a.firstElementChild.inert = true;
+  });
+}
+// À appeler carte par carte, dès que ses données sont écrites.
+function cartePrete(article) {
+  article.classList.add('est-prete'); article.firstElementChild.inert = false;
+  const grille = article.parentElement;
+  if (!grille.querySelector('article:not(.est-prete)')) grille.removeAttribute('aria-busy');
+}
+
 initSwitch();
 initHold();
 initMagnet();
@@ -1717,6 +2072,12 @@ initBuild();
 initTouche();
 initRecu();
 initSousMenu();
+initLignes();
+initBarre();
+initTaches();
+initPile();
+initEcrans();
+initCartes();
 document.querySelector('.fx-hold').addEventListener('fx:confirm', e => setTimeout(() => e.target.fxReset(), 1500));
 
 (() => {
@@ -1782,6 +2143,46 @@ document.querySelectorAll('.fx-sous a').forEach(a => a.addEventListener('click',
     n = Math.max(0, n + Number(b.dataset.pas));
     changerCompteur(document.querySelector('.fx-compteur'), n, `${n} article${n > 1 ? 's' : ''}`);
   }));
+})();
+
+(() => {
+  const carte = document.querySelector('.fx-theme'), bouton = carte.querySelector('button');
+  bouton.addEventListener('click', () => changerTheme(bouton, () => {
+    const sombre = carte.dataset.theme === 'clair';
+    carte.dataset.theme = sombre ? 'sombre' : 'clair';
+    bouton.setAttribute('aria-pressed', sombre);
+  }, carte));
+})();
+
+(() => {
+  const fil = document.querySelector('.fx-fil'); let rang = 0;
+  allerEtape(fil, rang);
+  fil.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { rang = rang === 3 ? 0 : fxClamp(rang + Number(b.dataset.pas), 0, 3); allerEtape(fil, rang); }));
+})();
+
+document.querySelectorAll('.fx-lignes li').forEach(li => li.addEventListener('fx:action', () => setTimeout(() => {
+  li.hidden = false; li.style.removeProperty('--fx-tire'); li.querySelector('div').style.translate = ''; li.querySelector('button').disabled = false;
+}, 1600)));
+
+(() => {
+  const pile = document.querySelector('.fx-pile'), texte = pile.querySelector('[role=status]'); let n = 12;
+  pile.addEventListener('fx:action', e => {
+    n += e.detail.fichiers.length; texte.textContent = `${n} éléments`;
+    if (!pile.querySelector('.fx-pile__grille button:not([hidden])')) setTimeout(() => { pile.querySelectorAll('.fx-pile__grille button').forEach((f, i) => { f.hidden = false; f.setAttribute('aria-pressed', i < 3); }); }, 900);
+  });
+})();
+
+(() => {
+  const el = document.querySelector('.fx-fini'), ligne = el.querySelector('label'), vide = el.querySelector('.fx-fini__vide'), coche = el.querySelector('input');
+  coche.addEventListener('change', () => { if (coche.checked) setTimeout(() => remplacerParVide(ligne, vide), 260); }); // le temps de voir la coche
+  vide.querySelector('button').addEventListener('click', () => { vide.hidden = true; ligne.hidden = false; coche.checked = false; coche.focus(); });
+})();
+
+(() => {
+  const el = document.querySelector('.fx-cartes'), cartes = el.querySelectorAll('article');
+  const jouer = () => { el.setAttribute('aria-busy', 'true'); cartes.forEach((c, i) => { c.classList.remove('est-prete'); setTimeout(() => cartePrete(c), 1500 + i * 350); }); };
+  const encore = Object.assign(document.createElement('button'), { textContent: 'Rejouer', className: 'replay' });
+  encore.onclick = jouer; el.after(encore); jouer();
 })();
 
 </script></body></html>

@@ -6,6 +6,8 @@
 
 **Règle** : afficher le résultat au clic, envoyer la demande ensuite, et revenir en arrière avec un message si elle échoue. Dans la vidéo, la version qui attend le serveur met environ 1,4 s à changer ; l'autre change au clic.
 
+**À dire à Claude** : « optimistic update » : l'écran change tout de suite, le serveur suit en arrière-plan.
+
 ```html
 <div class="fx-vite">
   <div class="demo-duo"><div><b>Attend le serveur</b><button class="fx-vite__btn fx-focus" type="button" aria-pressed="false" data-lent>♥ <span>128</span></button></div><div><b>Répond tout de suite</b><button class="fx-vite__btn fx-focus" type="button" aria-pressed="false">♥ <span>128</span></button></div></div>

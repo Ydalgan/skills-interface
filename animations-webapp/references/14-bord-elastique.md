@@ -6,6 +6,8 @@
 
 **Mouvement mesuré** : sous le doigt, la liste suit de moins en moins à mesure qu'on tire. Au relâchement, elle revient en 0,3 s environ.
 
+**À dire à Claude** : « elastic overscroll », ou « rebond de liste » comme sur iPhone : un peu de résistance en bout de liste, puis retour.
+
 ```html
 <div class="fx-rubber fx-focus" tabindex="0" role="region" aria-label="Rendez-vous de la semaine">
   <ul><li>Lundi, visite rue Pasteur</li><li>Mardi, état des lieux</li><li>Mercredi, signature</li><li>Jeudi, relevé de compteurs</li><li>Vendredi, remise des clés</li><li>Samedi, portes ouvertes</li></ul>

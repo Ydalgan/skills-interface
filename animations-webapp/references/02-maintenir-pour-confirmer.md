@@ -12,6 +12,8 @@
 
 **Écart volontaire** : dans la vidéo le texte devient illisible pendant le remplissage. Ici un second calque porte le texte inversé, donc chaque lettre reste contrastée.
 
+**À dire à Claude** : « hold to confirm » : le bouton se remplit, relâcher trop tôt annule.
+
 ```html
 <button class="fx-hold fx-focus" type="button" data-label="Supprimer" data-hold="Maintiens…" data-done="Supprimé">
   <span class="fx-hold__label">Supprimer</span>

@@ -395,6 +395,53 @@ html { -webkit-tap-highlight-color: transparent; } /* pas d'éclair bleu au touc
 .fx-build__cadre::before { content: ""; position: absolute; right: -4px; bottom: -4px; width: 6px; height: 6px; border: 1.5px solid var(--c); background: #fff; }
 .fx-build__cadre svg { position: absolute; left: 100%; top: 100%; width: 18px; fill: var(--c); stroke: #fff; stroke-width: 1.5; }
 
+/* 36. Bouton tactile */
+.fx-touche { --face: #3a3d42; --tranche: #141518; --epaisseur: 7px; padding: 0 0 var(--epaisseur); border: 0; border-radius: 16px; background: var(--tranche); box-shadow: 0 10px 18px -8px rgb(0 0 0 / .55); color: #fff; font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+.fx-touche span { display: block; padding: 15px 28px; border-radius: inherit; background: linear-gradient(color-mix(in srgb, var(--face) 86%, #fff), var(--face)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28); transition: translate .2s var(--fx-spring-soft); }
+.fx-touche i { font-style: normal; }
+.fx-touche:is(:active, .is-down) span { translate: 0 calc(var(--epaisseur) - 1px); transition: translate .06s ease-out; }
+.fx-touche:disabled { opacity: .55; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .fx-touche span { transition: none !important; } }
+
+/* 37. Reçu qui s'imprime */
+.fx-recu { width: min(270px, 100%); }
+.fx-recu p { display: flex; justify-content: space-between; margin: 0; }
+.fx-recu__machine { position: relative; z-index: 1; display: grid; gap: 8px; padding: 14px 14px 20px; border-radius: 16px; background: linear-gradient(#34363b, #1b1c1f); color: #fff; box-shadow: 0 8px 16px -8px rgb(0 0 0 / .6); font-size: 14px; }
+.fx-recu__machine::after { content: ""; position: absolute; inset: auto 12px 7px; height: 5px; border-radius: 9px; background: #000; }
+.fx-recu__machine button { min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #16181d; font: inherit; font-weight: 600; cursor: pointer; }
+.fx-recu__machine [role=status] { min-height: 44px; align-items: center; }
+.fx-recu[data-etat=pret] [role=status], .fx-recu:not([data-etat=pret]) .fx-recu__machine button { display: none; }
+.fx-recu__fente { margin: -10px 22px 0; overflow: hidden; }
+.fx-recu__papier { display: grid; gap: 5px; padding: 22px 14px 18px; background: #fff; color: #16181d; font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; translate: 0 -101%; visibility: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 95% 100%, 90% calc(100% - 6px), 85% 100%, 80% calc(100% - 6px), 75% 100%, 70% calc(100% - 6px), 65% 100%, 60% calc(100% - 6px), 55% 100%, 50% calc(100% - 6px), 45% 100%, 40% calc(100% - 6px), 35% 100%, 30% calc(100% - 6px), 25% 100%, 20% calc(100% - 6px), 15% 100%, 10% calc(100% - 6px), 5% 100%, 0 calc(100% - 6px)); }
+.fx-recu__total { padding: 6px 0; border-block: 1px dashed #8a8f98; }
+.fx-recu:is([data-etat=impression], [data-etat=fini]) .fx-recu__papier { translate: 0 0; visibility: visible; transition: translate 1.1s steps(16); }
+@media (prefers-reduced-motion: reduce) { .fx-recu .fx-recu__papier { transition: none !important; } }
+
+/* 38. Sous-menu qui pardonne */
+.fx-sous, .fx-sous ul { width: 136px; margin: 0; padding: 6px; border-radius: 14px; background: #fff; color: #16181d; list-style: none; font-size: 15px; }
+.fx-sous { position: relative; }
+.fx-sous ul { position: absolute; top: 0; left: calc(100% + 6px); visibility: hidden; opacity: 0; }
+.fx-sous .est-ouvert > ul { visibility: visible; opacity: 1; transition: opacity .12s; }
+.fx-sous :is(button, a) { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.fx-sous button::after { content: "›"; }
+.fx-sous .est-ouvert > button, .fx-sous a:is(:hover, :focus-visible) { background: #e8ebf0; }
+.fx-sous :focus-visible { outline: 2px solid var(--fx-focus); outline-offset: -2px; }
+
+/* 38. Sous-menu qui pardonne */
+.stage:has(.fx-sous) { justify-content: start; }
+
+/* 39. Compteur qui réagit */
+.fx-compteur { position: relative; display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 9px; border-radius: 99px; background: #c2361b; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fx-compteur > * { grid-area: 1 / 1; }
+.fx-compteur__plus { position: absolute; bottom: 100%; color: #c2361b; font-size: 14px; pointer-events: none; }
+
+/* 39. Compteur qui réagit */
+.fx-panier { display: grid; gap: 8px; width: min(250px, 100%); padding: 18px; border-radius: 18px; background: #fff; color: #16181d; }
+.fx-panier p { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; font-size: 20px; }
+.fx-panier i { font-style: normal; }
+.fx-panier button { min-height: 44px; border: 0; border-radius: 10px; background: #16181d; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.fx-panier button + button { background: #e8ebf0; color: #16181d; }
+
 </style></head><body><main>
 <section class="card"><h2>01. Interrupteur écrasé</h2><div class="stage"><button class="fx-switch fx-focus" type="button" role="switch" aria-checked="false" aria-label="Notifications">
   <span class="fx-switch__thumb"></span>
@@ -593,6 +640,30 @@ html { -webkit-tap-highlight-color: transparent; } /* pas d'éclair bleu au touc
   <p data-bloc>J'aide les équipes à ranger leurs outils et à gagner du temps.</p>
   <div class="fx-build__image" data-bloc></div>
   <a data-bloc href="#contact">Me contacter</a>
+</div>
+</div></section>
+<section class="card"><h2>36. Bouton tactile</h2><div class="stage"><button class="fx-touche fx-focus" type="button"><span>Continuer <i aria-hidden="true">→</i></span></button>
+</div></section>
+<section class="card"><h2>37. Reçu qui s'imprime</h2><div class="stage"><div class="fx-recu" data-etat="pret">
+  <div class="fx-recu__machine"><p><span>Abonnement annuel</span><b>96,00 €</b></p><button class="fx-focus" type="button">Payer</button><p role="status"></p></div>
+  <div class="fx-recu__fente"><div class="fx-recu__papier">
+    <p><b>Abonnement</b><b>80,00 €</b></p><p><span>TVA 20 %</span><span>16,00 €</span></p>
+    <p class="fx-recu__total"><b>Total payé</b><b>96,00 €</b></p><p><span>N° 2048</span><span>27/12/2026</span></p>
+  </div></div>
+</div>
+</div></section>
+<section class="card"><h2>38. Sous-menu qui pardonne</h2><div class="stage"><ul class="fx-sous" aria-label="Produits">
+  <li><button type="button" aria-expanded="false">Analyser</button><ul><li><a href="#">Rapports</a></li><li><a href="#">Objectifs</a></li></ul></li>
+  <li><button type="button" aria-expanded="false">Automatiser</button><ul><li><a href="#">Scénarios</a></li><li><a href="#">Horaires</a></li><li><a href="#">Validations</a></li><li><a href="#">Déclencheurs</a></li><li><a href="#">Modèles</a></li></ul></li>
+  <li><button type="button" aria-expanded="false">Connecter</button><ul><li><a href="#">Agenda</a></li><li><a href="#">Messagerie</a></li></ul></li>
+  <li><button type="button" aria-expanded="false">Sécuriser</button><ul><li><a href="#">Accès</a></li><li><a href="#">Journal</a></li></ul></li>
+  <li><button type="button" aria-expanded="false">Partager</button><ul><li><a href="#">Équipe</a></li><li><a href="#">Lien public</a></li></ul></li>
+</ul>
+</div></section>
+<section class="card"><h2>39. Compteur qui réagit</h2><div class="stage"><div class="fx-panier">
+  <p><b>Panier</b><span class="fx-compteur" role="status" aria-label="0 article"><span>0</span></span></p>
+  <button class="fx-focus" type="button" data-pas="1">Ajouter un burger</button>
+  <button class="fx-focus" type="button" data-pas="-1">Retirer</button>
 </div>
 </div></section>
 </main><script>
@@ -1520,6 +1591,96 @@ function initBuild(root = document, couleurs = ['#4aa3ff', '#ff8a3d', '#3ddc84',
   });
 }
 
+// 36. Bouton tactile
+// :active ne réagit pas à la touche Entrée : même enfoncement au clavier.
+function initTouche(root = document) {
+  root.querySelectorAll('.fx-touche').forEach(b => {
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') b.classList.add('is-down'); });
+    ['keyup', 'blur'].forEach(t => b.addEventListener(t, () => b.classList.remove('is-down')));
+  });
+}
+
+// 37. Reçu qui s'imprime
+function initRecu(root = document) {
+  root.querySelectorAll('.fx-recu').forEach(el => {
+    const statut = el.querySelector('[role=status]'), passer = (etat, texte) => { el.dataset.etat = etat; statut.textContent = texte; };
+    el.querySelector('button').addEventListener('click', async () => {
+      if (el.dataset.etat !== 'pret') return;
+      passer('envoi', 'Paiement en cours…');
+      try { await fxAction(el); } catch { passer('pret', ''); el.dispatchEvent(new CustomEvent('fx:erreur', { bubbles: true })); return; }
+      passer('impression', 'Impression du reçu…');
+      setTimeout(() => passer('fini', '✓ Payé'), fxMs(1150));
+    });
+  });
+}
+
+// 38. Sous-menu qui pardonne
+// Vrai si p se trouve entre le point de départ et le rectangle : un des triangles départ, coin, coin le contient.
+function versLeCadre(depart, p, r) {
+  const coins = [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]];
+  const cote = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const dedans = (a, b, c) => { const s = [cote(a, b, p), cote(b, c, p), cote(c, a, p)]; return s.every(x => x >= 0) || s.every(x => x <= 0); };
+  return coins.some((a, i) => coins.slice(i + 1).some(b => dedans(depart, a, b)));
+}
+function initSousMenu(root = document) {
+  root.querySelectorAll('.fx-sous').forEach(menu => {
+    const lignes = [...menu.children];
+    let ouvert = null, avant = null, minuterie;
+    const ouvrir = li => {
+      clearTimeout(minuterie);
+      if (li === ouvert) return;
+      ouvert?.classList.remove('est-ouvert'); ouvert?.firstElementChild.setAttribute('aria-expanded', 'false');
+      ouvert = li;
+      li?.classList.add('est-ouvert'); li?.firstElementChild.setAttribute('aria-expanded', 'true');
+    };
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const p = [e.clientX, e.clientY], li = lignes.find(l => l.contains(e.target)) ?? null, depart = avant;
+      avant = p;
+      clearTimeout(minuterie);
+      if (!ouvert && !li) return;
+      if (ouvert && li !== ouvert && depart && versLeCadre(depart, p, ouvert.querySelector('ul').getBoundingClientRect())) minuterie = setTimeout(ouvrir, 50, li);
+      else ouvrir(li);
+    });
+    document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) ouvrir(null); });
+    menu.addEventListener('focusout', e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) ouvrir(null); });
+    lignes.forEach(li => {
+      const bouton = li.firstElementChild;
+      bouton.addEventListener('click', e => ouvrir(li === ouvert && e.detail === 0 ? null : li));
+      li.addEventListener('keydown', e => {
+        const liens = [...li.querySelectorAll('a')], i = liens.indexOf(document.activeElement);
+        if (e.key === 'ArrowRight' && i < 0) { ouvrir(li); liens[0].focus(); }
+        else if ((e.key === 'ArrowLeft' || e.key === 'Escape') && li === ouvert) { bouton.focus(); ouvrir(null); }
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          const groupe = i < 0 ? lignes.map(l => l.firstElementChild) : liens, rang = groupe.indexOf(document.activeElement);
+          groupe[(rang + (e.key === 'ArrowDown' ? 1 : -1) + groupe.length) % groupe.length].focus();
+        } else return;
+        e.preventDefault();
+      });
+    });
+  });
+}
+
+// 39. Compteur qui réagit
+function changerCompteur(el, valeur, texte = String(valeur)) {
+  const ancien = el.querySelector('span:not([data-sort])'), ecart = valeur - Number(ancien.textContent);
+  if (!ecart) return;
+  const nouveau = Object.assign(document.createElement('span'), { textContent: valeur });
+  el.setAttribute('aria-label', texte);
+  el.append(nouveau);
+  if (fxReduced()) return ancien.remove();
+  const sens = Math.sign(ecart), options = { duration: 250, easing: 'cubic-bezier(.22, 1, .36, 1)' };
+  ancien.dataset.sort = '';
+  ancien.animate([{ opacity: 1 }, { opacity: 0, translate: `0 ${-14 * sens}px` }], options).onfinish = () => ancien.remove();
+  nouveau.animate([{ opacity: 0, translate: `0 ${14 * sens}px` }, { opacity: 1 }], options);
+  el.animate([{ scale: 1 }, { scale: 1.22 }, { scale: 1 }], { duration: 280, easing: 'ease-out' });
+  el.querySelector('.fx-compteur__plus')?.remove();
+  const envol = Object.assign(document.createElement('i'), { className: 'fx-compteur__plus', textContent: (ecart > 0 ? '+' : '−') + Math.abs(ecart) });
+  envol.setAttribute('aria-hidden', 'true');
+  el.append(envol);
+  envol.animate([{ opacity: 1, translate: '0 6px' }, { opacity: 1, translate: '0 -4px', offset: .5 }, { opacity: 0, translate: '0 -14px' }], { duration: 650, easing: 'ease-out' }).onfinish = () => envol.remove();
+}
+
 initSwitch();
 initHold();
 initMagnet();
@@ -1553,6 +1714,9 @@ initTunnel();
 initWindow();
 initCyl();
 initBuild();
+initTouche();
+initRecu();
+initSousMenu();
 document.querySelector('.fx-hold').addEventListener('fx:confirm', e => setTimeout(() => e.target.fxReset(), 1500));
 
 (() => {
@@ -1603,6 +1767,21 @@ document.querySelector('.fx-cyl').addEventListener('click', e => e.preventDefaul
   const el = document.querySelector('.fx-build'), b = Object.assign(document.createElement('button'), { className: 'replay', type: 'button', textContent: 'Rejouer' });
   el.style.height = '215px'; el.after(b); b.onclick = el.fxPlay;
   el.addEventListener('click', e => e.preventDefault());
+})();
+
+document.querySelector('.fx-recu').addEventListener('fx:action', e => {
+  e.detail.waitUntil(new Promise(r => setTimeout(r, 1000)));
+  setTimeout(() => { e.target.dataset.etat = 'pret'; }, 6000);
+});
+
+document.querySelectorAll('.fx-sous a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+(() => {
+  let n = 0;
+  document.querySelectorAll('.fx-panier button').forEach(b => b.addEventListener('click', () => {
+    n = Math.max(0, n + Number(b.dataset.pas));
+    changerCompteur(document.querySelector('.fx-compteur'), n, `${n} article${n > 1 ? 's' : ''}`);
+  }));
 })();
 
 </script></body></html>

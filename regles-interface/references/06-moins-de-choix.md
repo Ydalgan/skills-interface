@@ -6,6 +6,8 @@
 
 **Règle** : montrer les trois actions les plus utilisées et ranger le reste derrière « Plus ». Une action dangereuse vient en dernier, séparée.
 
+**Pour des réglages** : même idée, sous le nom de « progressive disclosure ». Montrer d'abord ceux que presque tout le monde touche (luminosité, recadrer, filtres), et ouvrir les autres avec « Plus de réglages ». Le bouton reste au même endroit une fois ouvert.
+
 ```html
 <div class="demo-duo fx-hick">
   <div><b>Huit choix</b><ul><li>Dupliquer</li><li>Renommer</li><li>Déplacer</li><li>Partager</li><li>Exporter</li><li>Archiver</li><li>Épingler</li><li>Supprimer</li></ul></div>

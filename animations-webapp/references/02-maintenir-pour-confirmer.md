@@ -8,6 +8,8 @@
 
 **Variante** : pour un envoi d'argent ou une action positive, la vidéo « 11 app buttons » garde le même geste (1,5 s environ), écrit « Relâche pour annuler » sous le bouton, puis passe au vert avec le résultat (« Envoyé à Maya »). Changer alors les couleurs `--fx-danger*` et `data-done`.
 
+**Filet de sécurité** : le « Hold to confirm » de [dqnamo.com/lab](https://dqnamo.com/lab/hold-to-confirm) remplace ensuite le bouton par « Projet supprimé » et un lien « Annuler ». À reprendre quand la suppression peut être rattrapée, voir REGLE-15.
+
 **Écart volontaire** : dans la vidéo le texte devient illisible pendant le remplissage. Ici un second calque porte le texte inversé, donc chaque lettre reste contrastée.
 
 ```html

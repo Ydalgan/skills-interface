@@ -6,6 +6,8 @@
 
 **Reconnaître** : tuiles translucides qui floutent ce qui passe derrière, un filet clair sur le bord du haut, de grands arrondis. Le verre est sombre et le texte blanc : il reste lisible même quand le fond change.
 
+**À dire à Claude** : « glassmorphism ». Pour l'effet de vitre striée, voir AFFICHAGE-13.
+
 **Origine** : ajout de la bibliothèque, il ne vient pas du panneau mural.
 
 ```html

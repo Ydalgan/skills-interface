@@ -1,11 +1,11 @@
 ---
 name: affichages-tuiles
-description: Styles d'affichage de tuiles et de widgets pour applications web, tableaux de bord, écrans muraux et pages d'accueil, avec code testé (tableau de bord sombre à accents lumineux, couleur du ciel, cadre photo, affiche géante, aplats bord à bord, verre dépoli, mosaïque de couleurs, encre et papier). À utiliser dès qu'on crée ou relooke des tuiles, des cartes, des widgets, un dashboard, un kiosque ou un panneau d'affichage, qu'on demande un autre look, un thème, une ambiance ou une présentation différente des tuiles, ou quand l'utilisateur cite un code comme AFFICHAGE-01.
+description: Styles d'affichage de tuiles et de widgets pour applications web, tableaux de bord, écrans muraux et pages d'accueil, avec code testé (tableau de bord sombre à accents lumineux, couleur du ciel, cadre photo, affiche géante, aplats bord à bord, verre dépoli, mosaïque de couleurs, encre et papier, hublot plein cadre, produit en vedette, chiffres en points lumineux ou typographie modulaire, titre en rébus, verre cannelé, glassmorphism). À utiliser dès qu'on crée ou relooke des tuiles, des cartes, des widgets, un dashboard, un kiosque ou un panneau d'affichage, qu'on demande un autre look, un thème, une ambiance ou une présentation différente des tuiles, ou quand l'utilisateur cite un code comme AFFICHAGE-01.
 ---
 
 # Affichages
 
-Huit façons d'habiller les mêmes tuiles : fond, couleurs, arrondis, typographie et manière de présenter l'information. Le placement des tuiles dans la page n'est pas concerné : garder celui du projet. Pour les mouvements, voir le skill `animations-webapp` ; pour doser couleurs et arrondis, `regles-interface`.
+Treize façons d'habiller une page. Les huit premières habillent les mêmes tuiles : fond, couleurs, arrondis, typographie et manière de présenter l'information. Le placement des tuiles dans la page n'est pas concerné : garder celui du projet. Les fiches 09 à 13 sont des styles de page ou de titre, avec leur propre contenu. Pour les mouvements, voir le skill `animations-webapp` ; pour doser couleurs et arrondis, `regles-interface`.
 
 ## Choisir
 
@@ -19,6 +19,11 @@ Huit façons d'habiller les mêmes tuiles : fond, couleurs, arrondis, typographi
 | Poser des tuiles sur un fond coloré | [AFFICHAGE-06 Verre dépoli](references/06-verre-depoli.md) | avec retenue | oui |
 | Reconnaître chaque tuile à sa couleur | [AFFICHAGE-07 Mosaïque de couleurs](references/07-mosaique-de-couleurs.md) | avec retenue | oui |
 | Rester sobre, imprimable ou sur écran à encre | [AFFICHAGE-08 Encre et papier](references/08-encre-et-papier.md) | oui | oui |
+| Plonger dans un lieu ou un trajet | [AFFICHAGE-09 Hublot](references/09-hublot.md) | avec retenue | oui |
+| Vendre un objet par son image | [AFFICHAGE-10 Produit en vedette](references/10-produit-en-vedette.md) | non | oui |
+| Faire d'un chiffre le décor | [AFFICHAGE-11 Points lumineux](references/11-points-lumineux.md) | avec retenue | oui |
+| Écrire un titre qu'on n'oublie pas | [AFFICHAGE-12 Rébus](references/12-rebus.md) | non | oui |
+| Adoucir une image sans la flouter | [AFFICHAGE-13 Verre cannelé](references/13-verre-cannele.md) | non | oui |
 
 L'utilisateur choisit dans sa webapp « Skills » et désigne un affichage par son code ou son nom. Un code vaut décision : l'appliquer. Ces codes sont définitifs : ne jamais les renuméroter ni les réattribuer.
 
@@ -27,8 +32,12 @@ L'utilisateur choisit dans sa webapp « Skills » et désigne un affichage par s
 1. Relever les tuiles du projet, leur contenu et leurs états (vide, en attente, erreur, sélectionné). Ils doivent tous exister dans le nouveau style.
 2. Lire `references/00-socle.md`, puis la seule fiche choisie.
 3. Reprendre les variables du projet quand il en a, et leur donner les valeurs de la fiche. Ne pas ajouter les classes `tb` et `tu` à côté d'un système existant.
-4. Garder la grille et l'ordre des tuiles. Si une fiche demande une autre disposition (03, 04), le dire avant de déplacer quoi que ce soit.
+4. Garder la grille et l'ordre des tuiles. Si une fiche demande une autre disposition (03, 04, 09, 10), le dire avant de déplacer quoi que ce soit.
 5. Un seul affichage par page. Un même site peut en avoir deux, par exemple 05 dans la journée et 03 en veille.
+
+## Trouver le bon mot
+
+L'utilisateur décrit souvent un style sans connaître son nom. Traduire, puis citer la fiche : « texte avec des images dedans » → rébus (12) ; « lignes en verre », « vitre striée » → verre cannelé (13) ; « effet vitre », « flou derrière » → glassmorphism (06) ; « texte pixelisé », « comme un panneau de gare » → typographie modulaire (11) ; « image plein écran » → plein cadre (03, 09).
 
 ## Vérifier
 

@@ -1,6 +1,6 @@
 ---
 name: animations-webapp
-description: Catalogue de 35 micro-interactions, transitions et effets pour applications web et sites vitrines, avec code HTML/CSS/JS testé, accessible et sans dépendance (boutons qui chargent, confirment, copient, s'expliquent ou se glissent, interrupteur, onglets, menus, cartes qui s'agrandissent, secousse d'erreur, cœur, dévoilements, verre liquide, particules, tunnel, carrousel 3D, effets de défilement). À utiliser dès qu'on crée ou améliore l'interface d'une webapp ou d'un site et qu'il est question d'animation, de transition, de survol, de micro-interaction, d'état de chargement, de bouton, d'onglets, de menu, de switch, de favori, d'erreur de saisie, de défilement ou de suppression à confirmer, ou quand l'utilisateur trouve l'interface plate, générique ou « faite par l'IA », même sans prononcer le mot animation, ou quand il cite un code comme ANIM-04.
+description: Catalogue de 39 micro-interactions, transitions et effets pour applications web et sites vitrines, avec code HTML/CSS/JS testé, accessible et sans dépendance (boutons qui chargent, confirment, copient, s'expliquent ou se glissent, interrupteur, onglets, menus, cartes qui s'agrandissent, secousse d'erreur, cœur, dévoilements, verre liquide, particules, tunnel, carrousel 3D, reçu imprimé, effets de défilement). À utiliser dès qu'on crée ou améliore l'interface d'une webapp ou d'un site et qu'il est question d'animation, de transition, de survol, de micro-interaction, d'état de chargement, de bouton, d'onglets, de menu, de sous-menu, de switch, de favori, d'erreur de saisie, de défilement ou de suppression à confirmer, ou quand l'utilisateur trouve l'interface plate, générique ou « faite par l'IA », même sans prononcer le mot animation, ou quand il cite un code comme ANIM-04.
 ---
 
 # Animations webapp
@@ -46,6 +46,10 @@ Une bonne animation explique quelque chose : d'où vient l'élément, ce qui a c
 | Ouvrir une page sur une image | [ANIM-33 Fenêtre qui s'ouvre](references/33-fenetre-qui-s-ouvre.md) | non | oui |
 | Parcourir des cartes en continu | [ANIM-34 Carrousel cylindre](references/34-carrousel-cylindre.md) | non | oui |
 | Raconter une fabrication | [ANIM-35 Page qui se construit](references/35-page-qui-se-construit.md) | non | oui |
+| Donner du relief à l'action principale | [ANIM-36 Bouton tactile](references/36-bouton-tactile.md) | avec retenue | oui |
+| Conclure un paiement ou une commande | [ANIM-37 Reçu qui s'imprime](references/37-recu-qui-s-imprime.md) | avec retenue | oui |
+| Ranger des liens dans un sous-menu | [ANIM-38 Sous-menu qui pardonne](references/38-sous-menu-qui-pardonne.md) | oui | oui |
+| Faire remarquer une valeur qui change | [ANIM-39 Compteur qui réagit](references/39-compteur-qui-reagit.md) | oui | oui |
 
 L'utilisateur choisit ses animations dans sa webapp « Skills » et les désigne par leur code ou leur nom (« mets ANIM-04 sur les filtres »). Un code vaut décision : appliquer cette animation-là, et signaler en une phrase si elle convient mal à l'endroit visé plutôt que de la remplacer. Ces codes sont définitifs : ne jamais les renuméroter ni les réattribuer.
 
@@ -69,7 +73,7 @@ Garder le CSS tel quel. Porter l'état (`aria-*`, `data-state`, classes `is-*`) 
 - **Physique cohérente** : ce qui entre peut dépasser un peu sa cible ; ce qui sort est plus court et sans rebond, car l'utilisateur est déjà passé à la suite.
 - **Jamais bloquant** : l'action part tout de suite, l'animation l'accompagne. Elle doit pouvoir être interrompue en cours de route.
 - **Honnête** : pas de succès affiché avant la réponse du serveur, pas de faux pourcentage.
-- **Sobre** : dans un outil utilisé toute la journée, viser moins de 300 ms pour les gestes répétés et un seul effet marquant par écran. Les effets 26 à 35 sont des effets d'accueil : un par site, jamais dans un outil.
+- **Sobre** : dans un outil utilisé toute la journée, viser moins de 300 ms pour les gestes répétés et un seul effet marquant par écran. Les effets 26 à 35 sont des effets d'accueil : un par site, jamais dans un outil. Les réglages de base (durée, courbe, origine, sortie) sont dans REGLE-08.
 - **Accessible** : l'état passe par le texte et `aria-*`, pas par le mouvement seul. Avec `prefers-reduced-motion`, l'état final s'affiche directement.
 
 ## Enrichir le catalogue

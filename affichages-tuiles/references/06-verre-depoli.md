@@ -6,7 +6,7 @@
 
 **Reconnaître** : tuiles translucides qui floutent ce qui passe derrière, un filet clair sur le bord du haut, de grands arrondis. Le verre est sombre et le texte blanc : il reste lisible même quand le fond change.
 
-**À dire à Claude** : « glassmorphism », ou « verre dépoli ». Pour les lignes en verre, la vitre striée, voir AFFICHAGE-13.
+**À dire à Claude** : « glassmorphism », ou « verre dépoli ». Pour les lignes en verre, la vitre striée, voir AFFICHAGE-13 ; pour une vitre claire qui dévie des volumes en 3D, AFFICHAGE-15.
 
 **Origine** : ajout de la bibliothèque, il ne vient pas du panneau mural.
 

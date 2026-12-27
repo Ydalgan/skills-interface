@@ -5,7 +5,7 @@ description: Styles d'affichage de tuiles et de widgets pour applications web, t
 
 # Affichages
 
-Quatorze façons d'habiller une page. Les huit premières habillent les mêmes tuiles : fond, couleurs, arrondis, typographie et manière de présenter l'information. Le placement des tuiles dans la page n'est pas concerné : garder celui du projet. Les fiches 09 à 14 sont des styles de page ou de titre, avec leur propre contenu. Pour les mouvements, voir le skill `animations-webapp` ; pour doser couleurs et arrondis, `regles-interface`.
+Quinze façons d'habiller une page. Les huit premières habillent les mêmes tuiles : fond, couleurs, arrondis, typographie et manière de présenter l'information. Le placement des tuiles dans la page n'est pas concerné : garder celui du projet. Les fiches 09 à 15 sont des styles de page ou de titre, avec leur propre contenu. Pour les mouvements, voir le skill `animations-webapp` ; pour doser couleurs et arrondis, `regles-interface`.
 
 ## Choisir
 
@@ -25,6 +25,7 @@ Quatorze façons d'habiller une page. Les huit premières habillent les mêmes t
 | Écrire un titre qu'on n'oublie pas | [AFFICHAGE-12 Rébus](references/12-rebus.md) | non | oui |
 | Adoucir une image sans la flouter | [AFFICHAGE-13 Glassmorphism cannelé](references/13-verre-cannele.md) | non | oui |
 | Faire d'un mot une image | [AFFICHAGE-14 Typographie modulaire](references/14-typographie-modulaire.md) | non | oui |
+| Poser une phrase devant un décor en 3D | [AFFICHAGE-15 Glassmorphism en volume](references/15-glassmorphism-en-volume.md) | non | oui |
 
 L'utilisateur choisit dans sa webapp « Skills » et désigne un affichage par son code ou son nom. Un code vaut décision : l'appliquer. Ces codes sont définitifs : ne jamais les renuméroter ni les réattribuer.
 
@@ -38,7 +39,7 @@ L'utilisateur choisit dans sa webapp « Skills » et désigne un affichage par s
 
 ## Trouver le bon mot
 
-L'utilisateur décrit souvent un style sans connaître son nom. Traduire, puis citer la fiche : « texte avec des images dedans » → rébus (12) ; « lignes en verre », « vitre striée » → verre cannelé (13) ; « effet vitre », « flou derrière » → glassmorphism (06) ; « texte pixelisé », « lettres en cubes » → typographie modulaire (14) ; « comme un panneau de gare » → points lumineux (11) ; « image plein écran » → plein cadre (03, 09).
+L'utilisateur décrit souvent un style sans connaître son nom. Traduire, puis citer la fiche : « texte avec des images dedans » → rébus (12) ; « lignes en verre », « vitre striée » → verre cannelé (13) ; « effet vitre », « flou derrière » → glassmorphism (06 pour des tuiles, 15 pour une vitre claire devant des volumes) ; « texte pixelisé », « lettres en cubes » → typographie modulaire (14) ; « comme un panneau de gare » → points lumineux (11) ; « image plein écran » → plein cadre (03, 09).
 
 ## Vérifier
 

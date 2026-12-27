@@ -6,7 +6,7 @@
 
 **Reconnaître** : fond noir, chiffres dessinés point par point, tuiles éclairées par le bas d'une couleur chacune : prune, cobalt, braise. Le reste du texte est petit, fin et blanc.
 
-**À dire à Claude** : « typographie modulaire », c'est-à-dire des lettres construites avec un même module sur une grille. Pas « du texte pixelisé ».
+**À dire à Claude** : « des chiffres en matrice de points ». C'est une forme de typographie modulaire ; pour des lettres et d'autres modules, voir AFFICHAGE-14.
 
 **Origine** : une application de course refaite en vidéo (chiffre en matrice de points, tuiles à lueur interne) et une vidéo sur le nom des styles. Dessin des chiffres et code originaux.
 

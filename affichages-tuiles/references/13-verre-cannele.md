@@ -1,4 +1,4 @@
-# 13. Verre cannelé
+# 13. Glassmorphism cannelé
 
 **Essayer** : règle la largeur des cannelures.
 
@@ -6,7 +6,7 @@
 
 **Reconnaître** : l'image semble vue à travers une vitre striée. De fines bandes verticales la répètent et la décalent, avec un reflet clair sur un bord et une ombre sur l'autre. Le texte est sur une plaque pleine, jamais sur les bandes.
 
-**À dire à Claude** : « verre cannelé » (*fluted glass*). C'est une variante du *glassmorphism* ; la version lisse et floutée est AFFICHAGE-06.
+**À dire à Claude** : « glassmorphism cannelé », ou « verre cannelé » (*fluted glass*). Pas « des lignes en verre » ; la version lisse et floutée est AFFICHAGE-06.
 
 **Origine** : une vidéo sur le nom des styles, qui montre ces « lignes en verre ». Image et code originaux.
 

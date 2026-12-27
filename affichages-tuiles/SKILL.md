@@ -1,11 +1,11 @@
 ---
 name: affichages-tuiles
-description: Styles d'affichage de tuiles et de widgets pour applications web, tableaux de bord, écrans muraux et pages d'accueil, avec code testé (tableau de bord sombre à accents lumineux, couleur du ciel, cadre photo, affiche géante, aplats bord à bord, verre dépoli, mosaïque de couleurs, encre et papier, hublot plein cadre, produit en vedette, chiffres en points lumineux, typographie modulaire, titre en rébus, verre cannelé, glassmorphism). À utiliser dès qu'on crée ou relooke des tuiles, des cartes, des widgets, un dashboard, un kiosque ou un panneau d'affichage, qu'on demande un autre look, un thème, une ambiance ou une présentation différente des tuiles, ou quand l'utilisateur cite un code comme AFFICHAGE-01.
+description: Styles d'affichage de tuiles et de widgets pour applications web, tableaux de bord, écrans muraux et pages d'accueil, avec code testé (tableau de bord sombre à accents lumineux, couleur du ciel, cadre photo, affiche géante, aplats bord à bord, verre dépoli, mosaïque de couleurs, encre et papier, hublot plein cadre, produit en vedette, chiffres en points lumineux, typographie modulaire, titre en rébus, verre cannelé, glassmorphism, style Apple et Liquid Glass). À utiliser dès qu'on crée ou relooke des tuiles, des cartes, des widgets, un dashboard, un kiosque ou un panneau d'affichage, qu'on demande un autre look, un thème, une ambiance ou une présentation différente des tuiles, ou quand l'utilisateur cite un code comme AFFICHAGE-01.
 ---
 
 # Affichages
 
-Quinze façons d'habiller une page. Les huit premières habillent les mêmes tuiles : fond, couleurs, arrondis, typographie et manière de présenter l'information. Le placement des tuiles dans la page n'est pas concerné : garder celui du projet. Les fiches 09 à 15 sont des styles de page ou de titre, avec leur propre contenu. Pour les mouvements, voir le skill `animations-webapp` ; pour doser couleurs et arrondis, `regles-interface`.
+Seize façons d'habiller une page. Les huit premières habillent les mêmes tuiles : fond, couleurs, arrondis, typographie et manière de présenter l'information. Le placement des tuiles dans la page n'est pas concerné : garder celui du projet. Les fiches 09 à 16 sont des styles de page ou de titre, avec leur propre contenu. Pour les mouvements, voir le skill `animations-webapp` ; pour doser couleurs et arrondis, `regles-interface`.
 
 ## Choisir
 
@@ -26,6 +26,7 @@ Quinze façons d'habiller une page. Les huit premières habillent les mêmes tui
 | Adoucir une image sans la flouter | [AFFICHAGE-13 Glassmorphism cannelé](references/13-verre-cannele.md) | non | oui |
 | Faire d'un mot une image | [AFFICHAGE-14 Typographie modulaire](references/14-typographie-modulaire.md) | non | oui |
 | Poser une phrase devant un décor en 3D | [AFFICHAGE-15 Glassmorphism en volume](references/15-glassmorphism-en-volume.md) | non | oui |
+| Présenter simplement, avec beaucoup de vide | [AFFICHAGE-16 Style Apple](references/16-style-apple.md) | oui | oui |
 
 L'utilisateur choisit dans sa webapp « Skills » et désigne un affichage par son code ou son nom. Un code vaut décision : l'appliquer. Ces codes sont définitifs : ne jamais les renuméroter ni les réattribuer.
 
@@ -39,7 +40,7 @@ L'utilisateur choisit dans sa webapp « Skills » et désigne un affichage par s
 
 ## Trouver le bon mot
 
-L'utilisateur décrit souvent un style sans connaître son nom. Traduire, puis citer la fiche : « texte avec des images dedans » → rébus (12) ; « lignes en verre », « vitre striée » → verre cannelé (13) ; « effet vitre », « flou derrière » → glassmorphism (06 pour des tuiles, 15 pour une vitre claire devant des volumes) ; « texte pixelisé », « lettres en cubes » → typographie modulaire (14) ; « comme un panneau de gare » → points lumineux (11) ; « image plein écran » → plein cadre (03, 09).
+L'utilisateur décrit souvent un style sans connaître son nom. Traduire, puis citer la fiche : « texte avec des images dedans » → rébus (12) ; « lignes en verre », « vitre striée » → verre cannelé (13) ; « effet vitre », « flou derrière » → glassmorphism (06 pour des tuiles, 15 pour une vitre claire devant des volumes) ; « texte pixelisé », « lettres en cubes » → typographie modulaire (14) ; « comme un panneau de gare » → points lumineux (11) ; « comme Apple », « épuré », « widgets iPhone », « Liquid Glass » → style Apple (16) ; « image plein écran » → plein cadre (03, 09).
 
 ## Vérifier
 

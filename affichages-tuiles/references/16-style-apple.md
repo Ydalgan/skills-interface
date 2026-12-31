@@ -2,6 +2,8 @@
 
 **Essayer** : fais défiler le site, puis passe aux widgets.
 
+**Tags** : tableau de bord, mise en page, verre
+
 **Quand** : page d'accueil, présentation d'un produit ou d'une appli (version Site) ; tableau de bord personnel, maison, écran d'accueil (version Widgets).
 
 **Reconnaître** : beaucoup de vide, une seule idée par tuile, un titre court en demi-gras, une phrase dessous, puis l'objet. Presque pas de couleur, sauf un bleu réservé à ce qui se clique. Aucune ombre ni bordure sur les tuiles. Côté iPhone : widgets très arrondis sur un fond d'écran, chiffres fins, commandes en verre clair.

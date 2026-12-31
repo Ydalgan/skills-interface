@@ -2,6 +2,8 @@
 
 **Essayer** : touche le ciel pour passer du jour à la nuit.
 
+**Tags** : image, haut de page, verre
+
 **Quand** : suivi d'un trajet, météo, suivi d'une livraison, réservation : un écran qui raconte un lieu ou un moment.
 
 **Reconnaître** : une scène occupe tout l'écran, sans carte autour. Un seul chiffre très grand est posé directement dessus. Les détails flottent sur une plaque de verre en bas. L'ensemble change de lumière avec l'heure : bleu clair le jour, nuit violette avec un accent orangé.

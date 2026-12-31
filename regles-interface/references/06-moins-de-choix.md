@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre « Plus » dans le menu de droite.
 
+**Tags** : menu, navigation
+
 **Quand** : menu, barre d'actions ou page de choix qui dépasse cinq éléments. C'est la loi de Hick : plus il y a d'options, plus la décision est lente.
 
 **Règle** : montrer les trois actions les plus utilisées et ranger le reste derrière « Plus ». Une action dangereuse vient en dernier, séparée.

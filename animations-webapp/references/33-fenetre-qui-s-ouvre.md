@@ -2,6 +2,8 @@
 
 **Essayer** : fais défiler à l'intérieur du cadre.
 
+**Tags** : défilement, image, haut de page
+
 **Quand** : première image forte d'une page d'accueil ou d'un cas client : l'image commence en fente et finit en plein écran, avec le titre par-dessus.
 
 **Mouvement mesuré** : un trait vertical s'élargit en fenêtre, les mots s'écartent autour de lui, puis l'image remplit l'écran et le titre se recompose dessus en blanc.

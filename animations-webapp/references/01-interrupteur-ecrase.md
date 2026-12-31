@@ -2,6 +2,8 @@
 
 **Essayer** : clique plusieurs fois.
 
+**Tags** : interrupteur, bouton
+
 **Quand** : réglage binaire à effet immédiat. Pour un choix validé plus tard par « Enregistrer », utiliser une case à cocher.
 
 **Mouvement** : la pastille s'étire en partant, s'écrase contre le bord d'arrivée, puis reprend sa forme.

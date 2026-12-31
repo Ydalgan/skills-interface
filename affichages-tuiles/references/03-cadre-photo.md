@@ -2,6 +2,8 @@
 
 **Essayer** : touche l'image pour changer de photo.
 
+**Tags** : image, tableau de bord
+
 **Quand** : écran de veille, page d'accueil d'un lieu, portfolio, tout écran que l'on regarde plus qu'on ne l'utilise.
 
 **Reconnaître** : la photo occupe tout l'écran et il n'y a plus de tuiles. Les informations sont en bas, en blanc et en traits fins, sur un voile sombre qui monte du bord. Deux ou trois informations, pas plus.

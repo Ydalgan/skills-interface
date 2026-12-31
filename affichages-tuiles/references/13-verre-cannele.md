@@ -2,6 +2,8 @@
 
 **Essayer** : règle la largeur des cannelures.
 
+**Tags** : verre, image, haut de page
+
 **Quand** : fond d'une page d'accueil, pochette, écran de connexion : quand on veut une image présente mais adoucie, sans la flouter.
 
 **Reconnaître** : l'image semble vue à travers une vitre striée. De fines bandes verticales la répètent et la décalent, avec un reflet clair sur un bord et une ombre sur l'autre. Le texte est sur une plaque pleine, jamais sur les bandes.

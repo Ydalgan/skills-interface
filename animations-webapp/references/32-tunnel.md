@@ -2,6 +2,8 @@
 
 **Essayer** : fais défiler pour avancer dans le tunnel.
 
+**Tags** : 3D, défilement, haut de page
+
 **Quand** : transition spectaculaire entre deux parties d'un site, mur de réalisations, page d'année écoulée. À éviter si le public est sensible au mouvement.
 
 **Mouvement mesuré** : le défilement fait avancer dans un cylindre tapissé d'images qui grandissent en approchant et sortent par les bords. À la fin, tout s'éclaircit et laisse place à la suite.

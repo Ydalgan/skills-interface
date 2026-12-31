@@ -2,6 +2,8 @@
 
 **Essayer** : traverse les objets, puis clique au milieu.
 
+**Tags** : ludique, haut de page
+
 **Quand** : haut de page d'un site créatif, page d'attente, page 404. Purement décoratif.
 
 **Mouvement mesuré** : les objets flottent serrés au centre, le curseur les repousse, ils se cognent, tournent et reviennent. Chaque clic change la couleur d'accent. La vidéo montre de la vraie 3D ; ici, la même physique en 2D, sans bibliothèque.

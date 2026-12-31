@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre la liste.
 
+**Tags** : création, bouton
+
 **Quand** : on cherche un composant soigné à étudier, pour un projet React.
 
 **Ce qu'il fait** : ce n'est pas un skill mais un site de composants : bouton tactile, maintien pour confirmer, imprimante à reçu, lecteur de cassettes. Le code de chacun se copie depuis sa page.

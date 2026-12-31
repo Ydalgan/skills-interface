@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle et regarde le haut de l'image et les pastilles.
 
+**Tags** : image, couleur
+
 **Quand** : texte sur une photo, image qui se fond dans la page, groupe d'avatars ou d'éléments superposés que l'on estompe.
 
 **Règle** : un dégradé droit laisse une ligne visible à son début ; ajouter des étapes pour qu'il parte et arrive en douceur. Pour estomper des éléments qui se chevauchent, baisser l'opacité du groupe entier, pas de chacun, sinon on voit à travers.

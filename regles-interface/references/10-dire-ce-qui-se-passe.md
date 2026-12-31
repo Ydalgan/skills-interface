@@ -2,6 +2,8 @@
 
 **Essayer** : lance la recherche et compare les deux attentes. Elles durent le même temps.
 
+**Tags** : chargement, texte
+
 **Quand** : une attente de plus d'une seconde : import, comparaison, génération, export.
 
 **Règle** : nommer l'étape en cours (« Comparaison des prix… ») plutôt qu'écrire « Chargement… ». Si l'avancement est connu, faire accélérer la barre vers la fin : à durée égale, elle paraît plus rapide qu'une barre régulière. Terminer par le résultat, pas par « Terminé ».

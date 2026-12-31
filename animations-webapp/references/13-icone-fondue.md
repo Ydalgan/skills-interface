@@ -2,6 +2,8 @@
 
 **Essayer** : clique plusieurs fois sur l'icône.
 
+**Tags** : icône, bouton
+
 **Quand** : une icône en remplace une autre au même endroit : thème clair ou sombre, lecture et pause, menu et fermer, copier et coche.
 
 **Mouvement mesuré** : l'ancienne icône rétrécit et se floute pendant que la nouvelle grandit et devient nette, les deux en même temps, en 0,15 à 0,2 s.

@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Payer ».
 
+**Tags** : confirmation, ludique
+
 **Quand** : fin d'un paiement, d'une réservation, d'une commande ou d'un export : un moment rare, qui mérite une preuve à garder.
 
 **Mouvement mesuré** : la machine reste en place, le texte passe de « commande en cours » à « impression », puis le reçu sort de la fente vers le bas. Ici il avance par petits à-coups, comme une vraie imprimante, en 1,1 s ; pour un mouvement lisse, remplacer `steps(16)` par `var(--fx-out)`.

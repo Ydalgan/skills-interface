@@ -2,6 +2,8 @@
 
 **Essayer** : fais défiler vite, puis lentement.
 
+**Tags** : défilement, liste, image
+
 **Quand** : liste de réalisations, portfolio, galerie de grandes cartes. Pas sur une liste de travail.
 
 **Mouvement mesuré** : pendant le défilement, les côtés des cartes se courbent comme une feuille aspirée, plus larges à un bout de l'écran qu'à l'autre. À l'arrêt, ils redeviennent droits. Ici les bords sont découpés en courbe ; déformer aussi l'image demanderait WebGL.

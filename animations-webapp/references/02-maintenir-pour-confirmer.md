@@ -2,6 +2,8 @@
 
 **Essayer** : garde le bouton appuyé, puis relâche avant la fin.
 
+**Tags** : bouton, confirmation
+
 **Quand** : action destructive fréquente, là où une fenêtre de confirmation serait lourde. Pour une suppression rare et irréversible, garder une vraie confirmation qui nomme l'objet.
 
 **Mouvement mesuré** : appui, bouton à 96,5 %, libellé « Maintiens… », remplissage linéaire de gauche à droite (rythme d'environ 1,5 s au total). Au relâchement, le remplissage repart en 0,3 s : l'annulation est plus rapide que l'action.

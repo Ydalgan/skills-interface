@@ -2,6 +2,8 @@
 
 **Essayer** : déplace la vitre devant les boules, puis passe à la version cannelée.
 
+**Tags** : verre, 3D, haut de page
+
 **Quand** : page d'accueil, annonce, affiche, écran de connexion ou de fin : une seule phrase devant un beau décor.
 
 **Reconnaître** : une seule vitre, claire, presque sans flou ni couleur. Elle dévie ce qu'elle recouvre : une boule à cheval sur le bord paraît cassée en deux. Derrière, quelques volumes mats en 3D flottent avec leur ombre au sol, dans deux ou trois couleurs sourdes. Un fin reflet dessine le bord. Texte blanc centré, petites mentions en capitales aux quatre coins.

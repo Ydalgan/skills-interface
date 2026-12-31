@@ -2,6 +2,8 @@
 
 **Essayer** : fais défiler la liste, puis touche son titre.
 
+**Tags** : défilement, tactile
+
 **Quand** : longue liste ou long article sur téléphone. Le geste existe sur iPhone (toucher l'heure) ; le reprendre sur le titre collé en haut de page aide tout le monde.
 
 **À dire à Claude** : « tap sur la barre du haut pour remonter ».

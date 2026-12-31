@@ -2,6 +2,8 @@
 
 **Essayer** : enfonce la touche, garde-la appuyée, puis relâche.
 
+**Tags** : bouton, 3D
+
 **Quand** : l'action principale d'un écran calme, un lecteur, une télécommande, un clavier à l'écran. Une ou deux touches par page.
 
 **Mouvement** : la touche a une face, une tranche et une épaisseur. À l'appui, la face descend jusqu'à la tranche en 0,06 s ; au relâchement, elle remonte en 0,2 s et dépasse à peine. Le contour extérieur ne bouge jamais.

@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle et cherche combien de temps il reste.
 
+**Tags** : texte, mise en page
+
 **Quand** : fiche de suivi, tableau de bord, billet, page de détail. Demander « rends ça joli » ne dit rien ; demander une hiérarchie et une échelle de tailles donne un résultat précis.
 
 **Règle** : une seule information en très grand, celle que l'on vient chercher. Quatre tailles de texte pour toute la page, avec de vrais écarts. Dans la vidéo : 72 pour la vedette, 28 pour les repères, 16 pour le texte, 14 pour les détails, à la place de douze tailles.

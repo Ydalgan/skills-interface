@@ -2,9 +2,9 @@
 
 Du code HTML, CSS et JavaScript prêt à adapter, sans dépendance, que Claude applique quand on le lui demande.
 
-- [animations-webapp](animations-webapp/SKILL.md) : 48 animations, codes ANIM-01 à ANIM-48.
+- [animations-webapp](animations-webapp/SKILL.md) : 114 animations, codes ANIM-01 à ANIM-114.
 - [regles-interface](regles-interface/SKILL.md) : 40 règles de design, codes REGLE-01 à REGLE-40.
-- [affichages-tuiles](affichages-tuiles/SKILL.md) : 16 styles d'affichage, codes AFFICHAGE-01 à AFFICHAGE-16.
+- [affichages-tuiles](affichages-tuiles/SKILL.md) : 21 styles d'affichage, codes AFFICHAGE-01 à AFFICHAGE-21.
 - [skills-github](skills-github/SKILL.md) : 8 skills et ressources d'autres auteurs, avec leur lien, codes SKILL-01 à SKILL-08.
 
 ## Utiliser une seule fiche

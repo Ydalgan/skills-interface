@@ -2,6 +2,8 @@
 
 **Essayer** : appuie sur « Suivant », puis « Retour ».
 
+**Tags** : navigation, formulaire
+
 **Quand** : création en plusieurs étapes, commande, inscription, suivi d'un dossier ou d'une livraison.
 
 **À dire à Claude** : « progress indicators, relie chaque étape finie à la suivante ».

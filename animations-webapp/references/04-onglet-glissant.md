@@ -2,6 +2,8 @@
 
 **Essayer** : passe d'un onglet à l'autre.
 
+**Tags** : navigation, menu
+
 **Quand** : 2 à 5 onglets ou un sélecteur segmenté. Au-delà, préférer une liste ou un menu.
 
 **Mouvement mesuré** : le bord avant de la pastille part le premier (environ 0,2 s), le bord arrière le rejoint ensuite (environ 0,25 s). La pastille s'étire donc entre les deux onglets. Le texte change de couleur exactement là où passe la pastille.

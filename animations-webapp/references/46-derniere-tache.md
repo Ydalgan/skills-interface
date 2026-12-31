@@ -2,6 +2,8 @@
 
 **Essayer** : coche la tâche.
 
+**Tags** : liste, ludique
+
 **Quand** : le dernier élément d'une liste disparaît : tâche finie, message archivé, panier vidé. L'écran vide prend sa place en douceur au lieu de remplacer la page d'un coup.
 
 **À dire à Claude** : « empty state qui prend la place du dernier élément ».

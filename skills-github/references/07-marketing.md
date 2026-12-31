@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre la réponse.
 
+**Tags** : création, texte
+
 **Quand** : écrire une page de vente, un e-mail, ou comprendre pourquoi un site n'apparaît pas dans Google.
 
 **Ce qu'il fait** : une cinquantaine de skills à prendre un par un ; la vidéo montre `copywriting` (textes de vente) et `seo-audit` (référencement).

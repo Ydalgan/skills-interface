@@ -2,6 +2,8 @@
 
 **Essayer** : relance, et regarde le bouton de chaque côté quand la police arrive.
 
+**Tags** : performance, texte
+
 **Quand** : tout site qui utilise sa propre police. Le texte s'affiche d'abord avec une police de secours ; si elle est plus large ou plus étroite, tout bouge au remplacement.
 
 **À dire à Claude** : « précharge les polices, avec une police de secours de la même taille ».

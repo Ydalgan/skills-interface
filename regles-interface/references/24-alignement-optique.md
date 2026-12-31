@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle et suis des yeux le bord gauche.
 
+**Tags** : mise en page, icône
+
 **Quand** : citation en grand, menu avec une ligne active, liste avec icônes. Un alignement exact au pixel peut paraître faux à l'œil.
 
 **Règle** : le guillemet d'une citation sort dans la marge, pour que toutes les lignes commencent au même bord. Le fond de la ligne active déborde, pour que son texte reste aligné avec celui des autres lignes et ne saute pas de côté.

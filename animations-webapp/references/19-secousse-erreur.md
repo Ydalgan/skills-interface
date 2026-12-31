@@ -2,6 +2,8 @@
 
 **Essayer** : tape 4 chiffres au hasard, puis 1234.
 
+**Tags** : formulaire, erreur
+
 **Quand** : une saisie est refusée tout de suite : code reçu par SMS, code PIN, mot de passe. Pas pour un formulaire long : le message sous le champ suffit.
 
 **Mouvement mesuré** : les cases rougissent, la rangée bouge de quelques pixels à gauche et à droite en s'amortissant, en moins de 0,4 s, puis le message dit ce qui ne va pas et ce qu'il reste comme essais.

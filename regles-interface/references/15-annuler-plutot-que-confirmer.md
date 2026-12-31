@@ -2,6 +2,8 @@
 
 **Essayer** : supprime une ligne, puis annule.
 
+**Tags** : confirmation, erreur
+
 **Quand** : suppression, archivage, envoi d'un message : des gestes fréquents et presque toujours voulus. À force de lire « Êtes-vous sûr ? », on répond « Oui » sans regarder.
 
 **Règle** : agir tout de suite à l'écran, montrer « Message supprimé » avec un bouton « Annuler » pendant 6 secondes, et n'envoyer la demande au serveur qu'à la fin du délai.

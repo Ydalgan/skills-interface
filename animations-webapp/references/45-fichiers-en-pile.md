@@ -2,6 +2,8 @@
 
 **Essayer** : attrape un des fichiers choisis et dépose-le sur « Archives ».
 
+**Tags** : liste, ludique
+
 **Quand** : déplacer plusieurs fichiers, photos, cartes ou lignes à la fois. On voit ce que l'on transporte, et combien.
 
 **À dire à Claude** : « multi-selection stacking, rassemble la sélection en une pile sous le curseur ».

@@ -2,6 +2,8 @@
 
 **Essayer** : ajoute plusieurs articles à la suite.
 
+**Tags** : texte, graphique
+
 **Quand** : une action change une valeur affichée ailleurs : panier, total, notifications, stock. Un changement sans mouvement, loin du regard, passe inaperçu : c'est la cécité au changement.
 
 **Mouvement** : l'ancien nombre sort vers le haut, le nouveau entre par le bas en 0,25 s, la pastille gonfle un instant et un « +1 » s'envole. Vers le bas quand la valeur diminue.

@@ -2,6 +2,8 @@
 
 **Essayer** : ferme les deux messages et compare les temps.
 
+**Tags** : bouton, tactile
+
 **Quand** : placer l'action principale d'une fenêtre, d'une carte ou d'un écran de téléphone. C'est la loi de Fitts : plus une cible est grande et proche, plus vite on l'atteint.
 
 **Règle** : au moins 44 px de haut pour ce qui se touche, l'action principale en pleine largeur sur téléphone et en bas, près du pouce. Une petite croix peut rester, mais jamais comme seule sortie.

@@ -2,6 +2,8 @@
 
 **Essayer** : regarde le genre de réponse qu'il donne.
 
+**Tags** : création
+
 **Quand** : on se demande si un skill existe déjà pour une tâche.
 
 **Ce qu'il fait** : cherche dans l'annuaire [skills.sh](https://skills.sh) et propose des skills à installer, avec leur dépôt.

@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle et suis le contour à l'endroit où la ligne droite devient courbe.
 
+**Tags** : mise en page, carte
+
 **Quand** : icône d'application, avatar, grande carte ou grand bouton, quand l'arrondi se voit bien.
 
 **À dire à Claude** : « coins squircle, comme les icônes d'iPhone ».

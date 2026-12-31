@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle pour voir l'écran vide habituel, puis utilise l'exemple.
 
+**Tags** : liste, texte
+
 **Quand** : premier lancement, liste vide, nouveau projet. « Rien à voir ici » n'apprend rien ; un exemple montre tout de suite à quoi sert la page.
 
 **Règle** : remplir avec un cas réaliste, marqué « Exemple », que l'on peut modifier ou retirer en un geste. Une seule action principale à côté : créer le vrai.

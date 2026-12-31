@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle, puis lis le code et trouve ce qui est urgent.
 
+**Tags** : texte, accessibilité
+
 **Quand** : factures, codes d'accès, alertes, formulaires : partout où une erreur de lecture coûte quelque chose.
 
 **Règle** : zéro barré dans les codes, pour ne pas le confondre avec la lettre O. Jamais de texte fin en petite taille. Une urgence s'écrit en toutes lettres et l'action change aussi, car tout le monde ne voit pas le rouge. Le contour du champ actif reste visible au clavier.

@@ -2,6 +2,8 @@
 
 **Essayer** : fais glisser la pastille de verre sur le motif.
 
+**Tags** : verre, bouton, image
+
 **Quand** : commande posée sur une photo, une vidéo ou une carte : lecture, zoom, retour. Sur un fond uni, l'effet ne se voit pas et n'apporte rien.
 
 **Mouvement observé** : le fond reste visible à travers le bouton et se courbe près des bords, un reflet clair souligne le contour. À l'appui, le verre se resserre légèrement. La déformation est recalculée ici, la vidéo ne montre pas son code.

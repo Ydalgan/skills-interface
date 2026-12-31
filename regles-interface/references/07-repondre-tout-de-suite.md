@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur les deux cœurs, puis coche « Simuler une panne ».
 
+**Tags** : performance, chargement
+
 **Quand** : geste simple, qui réussit presque toujours et s'annule facilement : favori, case cochée, tri, note. C'est le seuil de Doherty : sous 400 ms, on garde le fil.
 
 **Règle** : afficher le résultat au clic, envoyer la demande ensuite, et revenir en arrière avec un message si elle échoue. Dans la vidéo, la version qui attend le serveur met environ 1,4 s à changer ; l'autre change au clic.

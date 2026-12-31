@@ -2,6 +2,8 @@
 
 **Essayer** : touche un montant, change-le, puis Entrée. Échap annule.
 
+**Tags** : formulaire, liste
+
 **Quand** : tableau ou fiche où l'on corrige une valeur à la fois : prix, quantité, titre, date. Ouvrir une page « Modifier » pour un seul chiffre fait perdre le fil.
 
 **Règle** : la cellule devient un champ au clic, à la même place et à la même taille. Entrée ou sortie du champ enregistre, Échap rend l'ancienne valeur. Un repère montre au survol que c'est modifiable.

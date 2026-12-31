@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur le cœur, puis encore une fois.
 
+**Tags** : bouton, ludique
+
 **Quand** : j'aime, favori, réaction, avec un compteur. Plus vif et plus court qu'ANIM-10, qui remplit le cœur comme un liquide : choisir l'un ou l'autre, pas les deux.
 
 **Mouvement mesuré** : le cœur se contracte à l'appui, grossit d'un coup en se colorant, puis un anneau et des points s'écartent. Le compteur change au même instant. Tout est fini en 0,5 s. La vidéo ajoute une petite vibration sur téléphone.

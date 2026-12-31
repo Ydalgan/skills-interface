@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre la recherche, tape « devis », puis Entrée.
 
+**Tags** : clavier, navigation
+
 **Quand** : une application qui a plus d'une dizaine d'écrans, de clients ou d'actions. Une seule fenêtre pour aller quelque part ou lancer une action, sans quitter le clavier.
 
 **Règle** : Ctrl K (⌘ K sur Mac) depuis partout, et un bouton visible pour ceux qui ne le savent pas. Actions et contenus dans la même liste, la première ligne déjà choisie, flèches pour changer, Entrée pour lancer, Échap pour fermer.

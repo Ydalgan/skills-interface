@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre les questions.
 
+**Tags** : création
+
 **Quand** : avant de lancer un projet encore flou : Claude pose les questions au lieu de deviner.
 
 **Ce qu'il fait** : interroge par séries, chaque question avec sa réponse conseillée, jusqu'à ce que tout soit décidé. Rien n'est fait avant l'accord.

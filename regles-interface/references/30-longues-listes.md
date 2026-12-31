@@ -2,6 +2,8 @@
 
 **Essayer** : fais défiler les 10 000 lignes et regarde le compteur.
 
+**Tags** : performance, liste
+
 **Quand** : au-delà de quelques centaines de lignes : clients, produits, historique, journal. Une liste entière dessinée d'un coup bloque la page et mange la mémoire.
 
 **À dire à Claude** : « liste virtualisée : n'affiche que ce qui est à l'écran ».

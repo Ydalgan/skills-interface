@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle et regarde le vide de chaque côté.
 
+**Tags** : icône, mise en page
+
 **Quand** : bouton lecture d'une vidéo ou d'un son, flèche ou chevron dans un rond.
 
 **À dire à Claude** : « play décalé vers la droite, centrage optique ».

@@ -2,6 +2,8 @@
 
 **Essayer** : touche le grand chiffre pour changer la forme des points.
 
+**Tags** : texte, tableau de bord
+
 **Quand** : sport, minuteur, compteur, musique, affichage de gare ou de score. Le chiffre devient le décor.
 
 **Reconnaître** : fond noir, chiffres dessinés point par point, tuiles éclairées par le bas d'une couleur chacune : prune, cobalt, braise. Le reste du texte est petit, fin et blanc.

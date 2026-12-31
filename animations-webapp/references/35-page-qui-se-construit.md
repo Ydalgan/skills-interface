@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Rejouer ».
 
+**Tags** : défilement, haut de page
+
 **Quand** : page d'accueil d'un outil, d'un studio ou d'un portfolio, pour raconter que la page se fabrique sous les yeux. Une seule fois, à l'arrivée.
 
 **Mouvement mesuré** : de petits curseurs colorés se déplacent, tracent un cadre de sélection, et le contenu apparaît dedans : titre, texte, image. Plusieurs blocs avancent en même temps, au fil du défilement.

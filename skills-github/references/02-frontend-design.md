@@ -2,6 +2,8 @@
 
 **Essayer** : compare avec ce que tu obtiens d'habitude.
 
+**Tags** : création, mise en page
+
 **Quand** : créer une page neuve qui ne ressemble pas à un modèle tout fait.
 
 **Ce qu'il fait** : pousse Claude à partir du sujet, puis à faire des choix nets de couleurs, de police et de composition, au lieu de la page moyenne.

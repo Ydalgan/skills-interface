@@ -2,6 +2,8 @@
 
 **Essayer** : fais avancer la journée avec le curseur.
 
+**Tags** : texte, tableau de bord
+
 **Quand** : une information domine toutes les autres et se lit de loin : heure, compte à rebours, score, numéro appelé, prix.
 
 **Reconnaître** : une page jaune, un chiffre qui touche presque les deux bords, un soleil orange derrière. Une bande bleu nuit en bas pour le reste. Trois couleurs franches, aucune ombre, aucun arrondi.

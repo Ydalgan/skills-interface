@@ -2,6 +2,8 @@
 
 **Essayer** : change de parfum avec les flèches.
 
+**Tags** : 3D, image
+
 **Quand** : une gamme dont les variantes ont la même forme : canette, flacon, boîte, pot de peinture. Trois à six variantes.
 
 **Mouvement mesuré** : l'objet bascule et fait un tour complet ; au milieu, quand on ne peut plus lire l'étiquette, elle change, et le fond prend la couleur du nouveau parfum. Environ 1 s.

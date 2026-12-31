@@ -2,6 +2,8 @@
 
 **Essayer** : change de finition avec les flèches.
 
+**Tags** : image, haut de page
+
 **Quand** : page d'accueil d'un produit, boutique avec peu d'articles, présentation d'un objet ou d'un lieu.
 
 **Reconnaître** : fond uni presque de la couleur du produit, produit immense, titre en capitales fines où un seul mot est gras. Le prix est posé près de l'image, un seul bouton au trait, et une fine barre en bas pour passer d'un modèle à l'autre.

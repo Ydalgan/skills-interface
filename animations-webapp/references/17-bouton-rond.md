@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Réserver ».
 
+**Tags** : bouton, chargement
+
 **Quand** : action dont la durée est inconnue, d'une à quelques secondes : réserver, payer, envoyer. Si le pourcentage est connu, préférer ANIM-06 ; si la réponse est quasi immédiate, ANIM-11.
 
 **Mouvement mesuré** : le libellé s'efface, le bouton se resserre en rond en 0,2 s, l'arc tourne et s'allonge, puis le rond devient vert avec une coche et le résultat s'écrit dessous.

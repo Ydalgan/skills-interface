@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle, puis fais glisser l'écran vers la gauche.
 
+**Tags** : tactile, mise en page
+
 **Quand** : avant chaque mise en ligne, sur un écran de 320 à 375 px de large.
 
 **Règle** : un bouton tient sur une ligne, quitte à passer sous son voisin. Rien ne fait défiler la page de côté : une longue adresse se coupe, une image ne dépasse pas. Un écran plein se mesure en `svh`, pas en `dvh` ni en `vh` : rien ne bouge quand la barre d'adresse se cache.

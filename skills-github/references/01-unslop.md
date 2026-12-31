@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre la réponse pour voir le genre de relevé obtenu.
 
+**Tags** : création, mise en page
+
 **Quand** : un écran sent la page générée : violet dégradé, lueurs, émojis en titre, espaces au hasard.
 
 **Ce qu'il fait** : regarde l'écran, relève les défauts un par un, propose une direction tirée du produit et attend l'accord. Il corrige ensuite couche par couche : espaces, couleurs, icônes, textes, police, mise en page, détails, visuel, mouvement. Contenu et fonctions restent.

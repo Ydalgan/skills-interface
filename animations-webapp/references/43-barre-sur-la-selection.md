@@ -2,6 +2,8 @@
 
 **Essayer** : sélectionne quelques mots, puis touche G.
 
+**Tags** : menu, texte
+
 **Quand** : éditeur de texte, commentaire, relecture, surlignage. Les commandes viennent au texte choisi, sans trajet jusqu'au haut de la page.
 
 **À dire à Claude** : « floating toolbar ancrée à la sélection ».

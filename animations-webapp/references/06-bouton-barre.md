@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Envoyer ».
 
+**Tags** : bouton, chargement
+
 **Quand** : envoi ou import qui dure plus d'une seconde environ. Pour une action quasi instantanée, un simple changement de libellé suffit.
 
 **Mouvement mesuré** : le texte s'efface, le bouton s'aplatit et s'élargit en barre (0,25 s, hauteur 48 vers 7, largeur presque doublée). La barre se remplit en vert, puis redevient un bouton vert « Envoyé » (0,25 s).

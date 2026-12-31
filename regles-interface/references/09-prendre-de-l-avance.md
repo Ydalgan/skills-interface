@@ -2,6 +2,8 @@
 
 **Essayer** : tape « latte » lettre par lettre.
 
+**Tags** : performance
+
 **Quand** : une attente est prévisible. L'application travaille pendant que l'utilisateur lit, écrit ou choisit, et le résultat est déjà là quand il le demande.
 
 **Règle** : chercher pendant la frappe, sans attendre « Entrée » ; envoyer un fichier dès qu'il est choisi, pendant que l'on écrit la légende ; charger la page suivante quand la souris approche du lien, ou le prochain élément du fil avant qu'il n'arrive à l'écran.

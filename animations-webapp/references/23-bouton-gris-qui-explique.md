@@ -2,6 +2,8 @@
 
 **Essayer** : clique d'abord sur le bouton gris, puis choisis une heure.
 
+**Tags** : bouton, erreur, formulaire
+
 **Quand** : une action n'est pas encore possible et l'utilisateur peut y remédier : choisir une date, remplir un champ. Si rien ne la rendra possible, masquer le bouton.
 
 **Mouvement mesuré** : au clic sur le bouton gris, une bulle surgit au-dessus avec la raison et les choix manquants s'entourent l'un après l'autre. Une fois l'heure choisie, la bulle part et le bouton prend le choix dans son libellé.

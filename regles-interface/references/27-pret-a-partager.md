@@ -2,6 +2,8 @@
 
 **Essayer** : change le titre et regarde l'aperçu tel qu'il apparaît dans une conversation.
 
+**Tags** : image, texte
+
 **Quand** : avant de publier. Le titre, la description et l'image sont la première chose que montrent Google, WhatsApp ou Messages. « Create Next App » sur un site fini trahit un site bâclé.
 
 **Règle** : un titre de 60 caractères au plus, qui dit le nom et ce que l'on y trouve ; une description de 150 caractères au plus ; une image de 1200 × 630 px en adresse complète. Un titre différent par page.

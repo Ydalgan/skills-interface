@@ -2,6 +2,8 @@
 
 **Essayer** : fais glisser les cartes et lâche avec de l'élan.
 
+**Tags** : 3D, carte
+
 **Quand** : montrer des réalisations, des biens ou des logos de façon continue. De huit à quatorze cartes. Si chaque carte doit être lue, une grille est plus utile.
 
 **Mouvement mesuré** : les cartes tapissent l'intérieur d'un cylindre un peu incliné, celles des côtés paraissent plus proches. On le fait tourner à la main et il continue sur son élan. Dans la vidéo chaque carte est aussi bombée ; ici elles restent plates.

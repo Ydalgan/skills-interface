@@ -2,6 +2,8 @@
 
 **Essayer** : fais varier la marge et compare les deux cartes.
 
+**Tags** : mise en page, carte
+
 **Quand** : un élément arrondi en contient un autre près de son bord : bouton dans une carte, image dans une vignette, onglet dans sa barre.
 
 **Règle** : rayon intérieur = rayon extérieur − bordure − marge. Les deux arcs partagent alors le même centre et l'écart reste constant dans l'angle. Une bordure d'un seul pixel compte.

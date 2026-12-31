@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre les réglages, puis glisse depuis le bord gauche de l'écran.
 
+**Tags** : navigation, tactile
+
 **Quand** : application installée sur téléphone, avec des écrans qui s'empilent : liste puis détail, réglages puis sous-réglage.
 
 **À dire à Claude** : « retour en glissant depuis le bord gauche, comme sur iPhone » (en anglais, *edge swipe back*).

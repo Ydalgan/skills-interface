@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre « Automatiser », puis va en diagonale vers « Modèles » en passant sur les autres lignes.
 
+**Tags** : menu, navigation
+
 **Quand** : sous-menu, barre de navigation à volets, carte qui s'ouvre au survol. Sans cela, la souris effleure la ligne voisine en chemin et le sous-menu se ferme sous les yeux de l'utilisateur.
 
 **Mouvement** : à chaque déplacement, relier la position précédente de la souris aux quatre coins du sous-menu. Tant que la souris avance dans cette zone, rien d'autre ne réagit. Dès qu'elle s'en écarte, la ligne survolée répond sans délai. Si elle s'arrête dans la zone, la ligne se réveille après 50 ms.

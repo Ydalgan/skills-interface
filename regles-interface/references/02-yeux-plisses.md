@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Plisser les yeux » et compare.
 
+**Tags** : bouton, mise en page
+
 **Quand** : relire un écran avant de le livrer, surtout une page d'accueil ou un formulaire.
 
 **Règle** : écran flouté, on ne doit remarquer qu'une seule chose, l'action principale. Si plusieurs taches se disputent le regard, retirer de la couleur ou du poids aux autres.

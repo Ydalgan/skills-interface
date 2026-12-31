@@ -2,6 +2,8 @@
 
 **Essayer** : promène le curseur ou le doigt sur la maison.
 
+**Tags** : image, ludique, haut de page
+
 **Quand** : montrer deux états d'un même sujet sur une page d'accueil : façade et structure, avant et après travaux, produit et intérieur. Une seule fois par site.
 
 **Mouvement mesuré** : le curseur laisse une traînée aux bords fondus, comme un liquide, qui découvre la seconde image. Quand il s'arrête, la tache se referme en une seconde environ.

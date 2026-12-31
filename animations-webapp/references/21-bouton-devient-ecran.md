@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Voir le bien », puis sur « Retour ».
 
+**Tags** : bouton, navigation
+
 **Quand** : passage à une étape forte depuis un bouton principal : ouvrir une fiche, démarrer un parcours. Une fois par écran au maximum.
 
 **Mouvement mesuré** : le texte du bouton s'efface, le bouton s'étire jusqu'à couvrir l'écran en 0,3 s environ, puis sa couleur se dissipe en 0,2 s et laisse voir la page suivante.

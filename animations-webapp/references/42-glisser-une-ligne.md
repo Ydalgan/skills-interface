@@ -2,6 +2,8 @@
 
 **Essayer** : glisse une ligne vers la gauche, un peu puis beaucoup.
 
+**Tags** : liste, tactile
+
 **Quand** : liste de messages, de tâches ou de notifications sur téléphone, avec une action fréquente : archiver, supprimer, marquer comme lu.
 
 **À dire à Claude** : « swipe actions, l'action apparaît sous le doigt pendant le glissement ».

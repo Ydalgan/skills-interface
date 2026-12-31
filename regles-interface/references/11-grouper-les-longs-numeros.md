@@ -2,6 +2,8 @@
 
 **Essayer** : tape ou colle un numéro, même avec des points ou des tirets.
 
+**Tags** : formulaire, texte
+
 **Quand** : téléphone, IBAN, numéro de carte, de série ou de dossier, code reçu par message. C'est le « chunking » : quatre petits groupes se relisent et se dictent mieux que seize chiffres.
 
 **Règle** : grouper à l'affichage et pendant la saisie, comme sur le document d'origine : par deux pour un téléphone, par quatre pour un IBAN ou une carte. Accepter tout ce que l'on colle, et enregistrer sans les espaces.

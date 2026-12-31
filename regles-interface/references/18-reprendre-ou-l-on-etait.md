@@ -2,6 +2,8 @@
 
 **Essayer** : change de salon, commence un message, puis « Quitter et revenir ».
 
+**Tags** : navigation
+
 **Quand** : application que l'on ouvre et ferme sans arrêt. Au retour, retrouver le même écran, le même filtre, la même position et le message commencé, comme dans Slack.
 
 **Règle** : garder trois choses sur l'appareil : l'endroit, la position de défilement, et les brouillons, un par sujet. Mettre l'endroit dans l'adresse de la page quand il doit pouvoir se partager.

@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre et ferme, puis compare les deux colonnes.
 
+**Tags** : menu
+
 **Quand** : panneau, menu, fenêtre ou message qui apparaît et disparaît. Deux applications identiques semblent bâclée ou soignée selon ces seuls réglages.
 
 **Règle** : 1. jamais linéaire, une courbe qui démarre vite et freine ; 2. entre 200 et 300 ms, pas plus ; 3. l'élément part du bouton touché, pas du centre ; 4. il sort plus vite qu'il n'est entré ; 5. il repart par le même chemin.

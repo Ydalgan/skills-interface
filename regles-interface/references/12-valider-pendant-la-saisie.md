@@ -2,6 +2,8 @@
 
 **Essayer** : tape un mot de passe et regarde la liste, puis sors du champ e-mail sans le finir.
 
+**Tags** : formulaire, erreur
+
 **Quand** : tout champ qui a une contrainte : mot de passe, e-mail, identifiant déjà pris, date. Découvrir les erreurs seulement après « Valider » est très frustrant.
 
 **Règle** : une exigence se coche dès qu'elle est remplie. Une erreur, elle, attend que l'on quitte le champ, puis disparaît dès la correction. Au clic sur « Valider », aller au premier champ à corriger.

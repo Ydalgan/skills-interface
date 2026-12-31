@@ -2,6 +2,8 @@
 
 **Essayer** : touche une image dans la phrase.
 
+**Tags** : texte, image, haut de page
+
 **Quand** : titre d'accueil, affiche, page d'événement ou de portfolio, première diapositive. Une phrase courte, dite une fois.
 
 **Reconnaître** : une phrase en capitales très grasses qui remplit la largeur, où de petites images se glissent entre les mots, à la hauteur des lettres.

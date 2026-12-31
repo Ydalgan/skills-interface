@@ -2,6 +2,8 @@
 
 **Essayer** : écris « demain » en visant mal, puis montre les zones.
 
+**Tags** : tactile, bouton, accessibilité
+
 **Quand** : petites touches serrées : clavier, pavé de note, calendrier, icônes d'une barre. L'affichage ne change pas, seule la zone sensible grandit autour du choix le plus probable.
 
 **À dire à Claude** : « clavier prédictif : agrandis la zone tactile de la prochaine touche probable, sans changer l'affichage ».

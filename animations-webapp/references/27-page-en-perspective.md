@@ -2,6 +2,8 @@
 
 **Essayer** : fais défiler à l'intérieur du cadre.
 
+**Tags** : 3D, haut de page, image
+
 **Quand** : annonce de nouveautés, frise, présentation d'une gamme. Pas pour une page que l'on doit lire ou remplir.
 
 **Mouvement mesuré** : la page est couchée comme une piste qui part vers l'horizon. Le défilement fait avancer au-dessus d'elle ; les sections arrivent par le bas en grand et s'éloignent en rapetissant.

@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur le bouton et regarde la coche.
 
+**Tags** : confirmation, icône
+
 **Quand** : confirmer un enregistrement ou un envoi court, sans ouvrir de message. Si l'attente dépasse une seconde, préférer ANIM-17 ; si l'avancement est connu, ANIM-06.
 
 **Mouvement mesuré** : le fond passe au vert en 0,1 s, la coche se trace en 0,15 s environ, le bouton gonfle de 5 % puis revient, un anneau s'écarte et s'efface. Le tout tient en une demi-seconde.

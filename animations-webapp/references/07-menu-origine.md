@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre et ferme le menu.
 
+**Tags** : menu, bouton
+
 **Quand** : menu contextuel, « Options », actions d'une ligne de tableau.
 
 **Mouvement mesuré** : le menu naît du bouton et grandit depuis lui, dépasse d'environ 13 % puis se pose. Les entrées apparaissent l'une après l'autre (environ 60 ms d'écart). La fermeture le ravale vers le bouton, plus vite (environ 0,15 s).

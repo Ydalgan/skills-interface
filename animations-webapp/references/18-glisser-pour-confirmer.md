@@ -2,6 +2,8 @@
 
 **Essayer** : fais glisser le rond jusqu'au bout, ou lâche-le avant.
 
+**Tags** : confirmation, tactile, bouton
+
 **Quand** : engagement important sur téléphone : valider un départ, accepter une mission, signer une remise. Sur ordinateur, ANIM-02 est plus naturel. Une seule fois par parcours, sinon le geste devient pénible.
 
 **Mouvement mesuré** : le rond suit le doigt et le texte s'efface sous lui. Arrivé au bout, la piste passe au vert et affiche le résultat. Le retour élastique, si on lâche trop tôt, est un ajout.

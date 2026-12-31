@@ -2,6 +2,8 @@
 
 **Essayer** : attrape la liste et tire-la au-delà du bord.
 
+**Tags** : défilement, tactile, liste
+
 **Quand** : panneau, liste ou carte que l'on fait glisser à la souris ou au doigt. L'élastique dit « tu es au bout » sans donner l'impression d'un blocage. Pour une page normale, le téléphone le fait déjà : ne rien ajouter.
 
 **Mouvement mesuré** : sous le doigt, la liste suit de moins en moins à mesure qu'on tire. Au relâchement, elle revient en 0,3 s environ.

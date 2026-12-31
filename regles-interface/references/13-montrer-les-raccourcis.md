@@ -2,6 +2,8 @@
 
 **Essayer** : passe sur les outils, ou appuie sur P, G ou T.
 
+**Tags** : clavier, bouton
+
 **Quand** : une application utilisée tous les jours, au clavier. On reconnaît plus facilement qu'on ne se rappelle : personne n'apprend une liste de raccourcis, mais on retient celui que l'on voit à chaque clic.
 
 **Règle** : écrire le raccourci à droite de chaque entrée de menu, et dans l'infobulle de chaque icône. La même idée vaut ailleurs : montrer les dernières recherches, les valeurs possibles, le format attendu.

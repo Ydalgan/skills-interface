@@ -2,6 +2,8 @@
 
 **Essayer** : règle l'épaisseur du verre avec le curseur.
 
+**Tags** : tableau de bord, verre
+
 **Quand** : on veut garder un fond coloré ou une photo visible derrière plusieurs tuiles, page d'accueil, lecteur de musique, écran d'accueil d'une appli.
 
 **Reconnaître** : tuiles translucides qui floutent ce qui passe derrière, un filet clair sur le bord du haut, de grands arrondis. Le verre est sombre et le texte blanc : il reste lisible même quand le fond change.

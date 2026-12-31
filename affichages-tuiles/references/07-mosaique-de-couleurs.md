@@ -2,6 +2,8 @@
 
 **Essayer** : touche une tuile pour changer sa couleur.
 
+**Tags** : tableau de bord, couleur
+
 **Quand** : menu d'accueil, appli pour enfants ou grand public, peu de tuiles (quatre à huit) que l'on doit retrouver d'un coup d'œil.
 
 **Reconnaître** : chaque tuile a sa couleur pleine, très arrondie, sans bordure ni ombre, sur un fond neutre. Chaque couleur est livrée avec son encre, claire ou foncée.

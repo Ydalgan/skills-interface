@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle et regarde le bouton et l'ombre.
 
+**Tags** : couleur
+
 **Quand** : fond coloré, page à dominante chaude ou froide, carte posée sur une couleur. Des gris de familles différentes sur la même page sont un signe courant d'interface faite par l'IA.
 
 **Règle** : tirer tous les gris de la même teinte que le fond, très peu saturés. Une ombre prend la couleur du fond en plus foncé : une ombre grise paraît sale sur de la couleur.

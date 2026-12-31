@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur le cœur, puis reclique.
 
+**Tags** : bouton, ludique
+
 **Quand** : favori, « j'aime », objectif atteint. La même technique remplit toute forme SVG (goutte, jauge, badge).
 
 **Mouvement mesuré** : le cœur vide se remplit par le bas en 0,55 s environ. Deux vagues décalées ondulent à la surface, celle du fond plus claire. Une fois plein, tout est calme.

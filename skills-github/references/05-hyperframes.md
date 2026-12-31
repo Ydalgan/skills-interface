@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre la réponse.
 
+**Tags** : création, image
+
 **Quand** : faire une courte vidéo animée : présentation d'une application, sous-titres, titre, graphique.
 
 **Ce qu'il fait** : Claude écrit la vidéo comme une page web, l'affiche en aperçu, puis la transforme en fichier MP4.

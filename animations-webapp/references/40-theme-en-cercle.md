@@ -2,6 +2,8 @@
 
 **Essayer** : touche la lune, puis le soleil.
 
+**Tags** : couleur, bouton
+
 **Quand** : bouton clair / sombre, changement de couleur de marque ou d'ambiance. Le nouveau thème part de l'endroit touché, au lieu de clignoter partout d'un coup.
 
 **À dire à Claude** : « theme switching, révèle le nouveau thème en cercle depuis le bouton ».

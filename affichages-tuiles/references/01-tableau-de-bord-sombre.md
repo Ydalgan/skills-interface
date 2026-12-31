@@ -2,6 +2,8 @@
 
 **Essayer** : touche les raccourcis de couleur.
 
+**Tags** : tableau de bord, couleur
+
 **Quand** : écran allumé en continu, tableau de bord, suivi de machines ou de mesures, page consultée le soir.
 
 **Reconnaître** : fond presque noir, tuiles à peine plus claires avec un liseré, grands arrondis. Le texte reste blanc ou gris : la couleur vive est réservée aux jauges, courbes et boutons, une par sujet.

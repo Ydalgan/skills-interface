@@ -2,6 +2,8 @@
 
 **Essayer** : écris ton mot, puis change de module.
 
+**Tags** : texte, haut de page
+
 **Quand** : logo, titre court, affiche, pochette, page d'un événement ou d'un studio. Un mot devient l'image de la page.
 
 **Reconnaître** : des lettres construites comme un jeu de cubes, toutes sur la même grille, que l'on laisse parfois visible. Un seul module répété fait toute la lettre : bloc arrondi, pixel, rayure ou point. Noir sur blanc, très grand, très serré.

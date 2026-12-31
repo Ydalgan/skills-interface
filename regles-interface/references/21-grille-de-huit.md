@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle, puis affiche la grille.
 
+**Tags** : mise en page
+
 **Quand** : dès la première mise en page, et chaque fois qu'un écran paraît « presque bien » sans que l'on sache dire pourquoi.
 
 **Règle** : toutes les marges et tous les écarts sont des multiples de 8 (4 pour les petits détails). 24 sur les bords, 16 entre les blocs, 8 à l'intérieur d'un groupe. L'écart dans un groupe reste plus petit que l'écart entre deux groupes.

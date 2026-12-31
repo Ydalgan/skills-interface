@@ -2,6 +2,8 @@
 
 **Essayer** : décoche la règle pour revoir la version « générée ».
 
+**Tags** : mise en page, couleur
+
 **Quand** : un écran marche mais ressemble à tous les autres : violet dégradé, émojis partout, « Bon retour ! », pastilles, chiffres criards. En anglais on parle de « slop ».
 
 **Règle** : corriger dans cet ordre, sur tout l'écran, une couche à la fois : 1. espaces, sur une grille ; 2. couleurs, un gris neutre et un seul accent ; 3. icônes, un seul jeu au trait à la place des émojis ; 4. mots, le contexte à la place du bonjour, jamais de point d'exclamation ; 5. police, deux graisses et peu de tailles ; 6. un seul élément riche, le reste se tait.

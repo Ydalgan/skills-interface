@@ -2,6 +2,8 @@
 
 **Essayer** : ferme puis rouvre l'application.
 
+**Tags** : performance, chargement
+
 **Quand** : écran que l'on consulte souvent et qui change peu : commandes, messages, agenda, tableau de bord.
 
 **À dire à Claude** : « cache d'abord : affiche la dernière version connue, puis mets à jour derrière » (en anglais, *stale-while-revalidate*).

@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur la loupe, puis Échap.
 
+**Tags** : formulaire, bouton
+
 **Quand** : recherche secondaire dans un en-tête chargé. Si chercher est l'action principale de l'écran, laisser le champ ouvert en permanence.
 
 **Mouvement mesuré** : un rond avec une loupe s'élargit en champ, dépasse d'environ 5 % puis se cale. L'icône reste à gauche, l'invite « Rechercher » et le curseur de saisie sont prêts tout de suite.

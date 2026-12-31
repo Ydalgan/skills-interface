@@ -2,6 +2,8 @@
 
 **Essayer** : appuie, garde le doigt une seconde, puis relâche.
 
+**Tags** : performance, bouton, tactile
+
 **Quand** : commandes répétées et sans danger : plus et moins, lecture, onglet, touche d'un clavier, outil de dessin.
 
 **À dire à Claude** : « déclenche au pointer down, pas au clic ».

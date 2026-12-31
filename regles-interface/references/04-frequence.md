@@ -2,6 +2,8 @@
 
 **Essayer** : clique vite plusieurs fois sur les flèches et compare les deux listes.
 
+**Tags** : accessibilité
+
 **Quand** : décider si un geste mérite une animation.
 
 **Règle** : ce qui se répète des dizaines de fois par jour répond d'un coup : sélection au clavier, raccourcis, frappe, tri, changement de ligne. Plusieurs fois par jour : moins de 200 ms. Une fois de temps en temps : une vraie animation est la bienvenue. Les durées sont des repères ajoutés ; la vidéo donne seulement le principe.

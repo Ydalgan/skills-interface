@@ -2,6 +2,8 @@
 
 **Essayer** : tape un mot de passe, lettre par lettre.
 
+**Tags** : formulaire, tactile
+
 **Quand** : mot de passe ou code secret tapé sur un petit clavier. On vérifie chaque lettre sans montrer le tout.
 
 **À dire à Claude** : « la dernière lettre du mot de passe reste visible une seconde ».

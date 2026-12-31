@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BLOCK = re.compile(r"^```(html|css|js)( demo)?\n(.*?)^```$", re.M | re.S)
 
 css, js, demo_js, cards, inits = [], [], [], [], []
-for md in sorted((ROOT / "references").glob("[0-9][0-9]-*.md")):
+for md in sorted((ROOT / "references").glob("[0-9]*-*.md"), key=lambda p: int(p.name.split("-")[0])):
     text = md.read_text(encoding="utf-8")
     title = text.splitlines()[0].lstrip("# ")
     html = ""

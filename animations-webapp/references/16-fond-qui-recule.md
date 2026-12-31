@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Renommer », puis valide.
 
+**Tags** : navigation
+
 **Quand** : une fenêtre demande une réponse et tout le reste doit se taire : renommer, confirmer, saisir un montant. Pas pour un simple menu.
 
 **Mouvement mesuré** : le fond s'assombrit et se floute au moment où la fenêtre arrive. La fermeture prend 0,15 s environ. Le léger recul du fond est un ajout.

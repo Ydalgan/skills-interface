@@ -2,6 +2,8 @@
 
 **Essayer** : touche l'heure pour inverser le noir et le blanc.
 
+**Tags** : tableau de bord, texte
+
 **Quand** : beaucoup de texte et de chiffres, document à imprimer, écran à encre électronique, outil où rien ne doit distraire.
 
 **Reconnaître** : ni fond de tuile, ni arrondi, ni couleur. Un trait noir épais ouvre chaque bloc, des filets fins séparent les lignes, et la hiérarchie vient seulement de la taille et de la graisse du texte.

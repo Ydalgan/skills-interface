@@ -2,6 +2,8 @@
 
 **Essayer** : ouvre la réponse.
 
+**Tags** : création
+
 **Quand** : Claude Code doit aller sur un site : remplir un formulaire, vérifier une page en ligne, prendre une capture.
 
 **Ce qu'il fait** : donne à Claude son propre navigateur, piloté en ligne de commande, sans occuper le tien.

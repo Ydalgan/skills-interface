@@ -2,6 +2,8 @@
 
 **Essayer** : passe le curseur ou le doigt sur le mot.
 
+**Tags** : texte, ludique, haut de page
+
 **Quand** : logo ou mot fort en haut d'une page d'accueil, étape spectaculaire d'une présentation.
 
 **Mouvement mesuré** : la forme est faite de grains ; le curseur les souffle, ils s'éclaircissent en s'envolant, puis reviennent reformer l'objet en une à deux secondes. La vidéo annonce 150 000 particules sur un modèle 3D ; ici quelques milliers suffisent pour un mot.

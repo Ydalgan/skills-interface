@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur la carte, puis clique à nouveau.
 
+**Tags** : carte, navigation
+
 **Quand** : ouvrir le détail d'une carte sans perdre de vue d'où il vient : fiche client, projet, photo. Pour un contenu long ou partageable, préférer une vraie page.
 
 **Mouvement mesuré** : c'est le même objet qui grandit, en 0,35 s environ. Le titre reste à sa place dans la carte et le contenu ajouté n'apparaît qu'à la fin. Au retour, le contenu disparaît d'abord et la carte rétrécit plus vite.

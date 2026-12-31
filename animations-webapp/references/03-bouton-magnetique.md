@@ -2,6 +2,8 @@
 
 **Essayer** : approche la souris du bouton (sans effet au doigt).
 
+**Tags** : bouton, ludique
+
 **Quand** : un seul appel à l'action principal, sur une page d'accueil ou de présentation. À éviter dans les tableaux, formulaires et barres d'outils : une cible qui bouge ralentit le travail.
 
 **Mouvement mesuré** : le bouton est attiré avant même que le curseur le touche. Le texte se déplace environ 1,7 fois plus que le bouton, ce qui crée la profondeur. Retour en ressort.

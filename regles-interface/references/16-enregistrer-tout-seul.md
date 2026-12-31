@@ -2,6 +2,8 @@
 
 **Essayer** : écris dans la note et attends une seconde. Coche « Couper le réseau » pour voir l'échec.
 
+**Tags** : formulaire
+
 **Quand** : note, fiche, brouillon, réglages : tout ce que l'on modifie longtemps. Personne ne devrait perdre un texte parce qu'il a oublié un bouton.
 
 **Règle** : enregistrer 0,8 s après la dernière frappe et en quittant le champ. Montrer l'état en toutes lettres, au même endroit : « Enregistrement… », puis « Enregistré ». En cas d'échec, le dire, garder le texte et réessayer.

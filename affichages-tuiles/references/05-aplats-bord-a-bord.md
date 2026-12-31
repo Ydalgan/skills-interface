@@ -2,6 +2,8 @@
 
 **Essayer** : coche une ligne de la liste.
 
+**Tags** : tableau de bord, couleur, mise en page
+
 **Quand** : planning, semaine, tableau partagé, écran dense où chaque pixel compte.
 
 **Reconnaître** : aucune marge entre les tuiles, aucun arrondi, aucune ombre. Ce sont les fonds qui séparent : bandeau bleu marine, jour en cours jaune, listes bleu pâle. Seuls les événements sont des étiquettes arrondies, une couleur par personne.

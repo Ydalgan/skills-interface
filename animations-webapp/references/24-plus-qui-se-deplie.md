@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur le bouton rond, puis choisis une action.
 
+**Tags** : bouton, menu
+
 **Quand** : une page où l'on crée plusieurs sortes de choses, surtout sur téléphone : note, photo, rendez-vous. De deux à quatre actions. Pour des actions secondaires attachées à un élément, ANIM-07 convient mieux.
 
 **Mouvement mesuré** : la page s'assombrit, le plus tourne en croix, et les actions sortent du bouton l'une après l'autre, à 0,06 s d'écart, avec un petit dépassement.

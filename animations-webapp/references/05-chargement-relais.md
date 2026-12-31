@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Rejouer ».
 
+**Tags** : chargement, carte
+
 **Quand** : contenu dont la mise en page est connue avant les données (fiche, carte, tête de page). Sous 200 ms de chargement, ne pas afficher de squelette du tout.
 
 **Mouvement mesuré** : une onde traverse le squelette de gauche à droite, image puis textes. La dernière onde révèle le vrai contenu sur son passage, au lieu d'un fondu ou d'un saut.

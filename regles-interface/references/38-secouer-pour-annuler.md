@@ -2,6 +2,8 @@
 
 **Essayer** : écris un message, puis simule la secousse.
 
+**Tags** : tactile, erreur
+
 **Quand** : application de notes ou de messages sur téléphone, en plus d'un bouton « Annuler ». Sur iPhone, ce geste est connu depuis longtemps mais peu de gens y pensent.
 
 **À dire à Claude** : « secouer le téléphone pour annuler la saisie ».

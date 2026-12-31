@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Copier ».
 
+**Tags** : bouton, confirmation
+
 **Quand** : copier un code, un lien, un IBAN, une adresse. La réponse s'affiche là où l'on a cliqué, sans message ailleurs.
 
 **Mouvement mesuré** : le bouton devient vert avec une coche, le texte copié se surligne, puis tout revient seul à l'état de départ après 1 s environ.

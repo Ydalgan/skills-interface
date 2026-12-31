@@ -2,6 +2,8 @@
 
 **Essayer** : touche le soleil pour passer du jour au crépuscule, puis à la nuit.
 
+**Tags** : tableau de bord, couleur
+
 **Quand** : page d'accueil, météo, écran partagé à la maison ou au bureau, tout ce qui doit rester clair et familier.
 
 **Reconnaître** : une seule couleur pleine pour toute la page, qui suit l'heure. L'heure et le soleil sont écrits directement dessus, sans tuile. Le reste est posé sur des tuiles blanches peu arrondies, qui s'assombrissent la nuit.

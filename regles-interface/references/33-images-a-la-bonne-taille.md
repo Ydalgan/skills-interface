@@ -2,6 +2,8 @@
 
 **Essayer** : change d'écran et compare le poids des deux images.
 
+**Tags** : performance, image
+
 **Quand** : tout site avec des photos. Un téléphone n'a pas à charger une image faite pour un ordinateur.
 
 **À dire à Claude** : « images en AVIF ou WebP, avec srcset et la bonne taille par écran ».

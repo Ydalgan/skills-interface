@@ -2,6 +2,8 @@
 
 **Essayer** : clique sur « Rejouer ».
 
+**Tags** : image, texte
+
 **Quand** : faire entrer une image, un titre ou un bloc important à l'arrivée dans l'écran. Un seul bloc par écran, pas toute la page.
 
 **Mouvement mesuré** : l'image se découvre du bas vers le haut en 0,4 s environ, à pleine opacité, avec ses coins déjà arrondis. Le texte arrive juste après.

@@ -2,6 +2,8 @@
 
 **Essayer** : balaie l'image à la souris (étiquette fixe au doigt).
 
+**Tags** : image, 3D
+
 **Quand** : galerie, portfolio, carte image cliquable. Décoratif : à éviter dans un outil de travail.
 
 **Mouvement mesuré** : une étiquette suit le curseur avec du retard, juste en dessous. Elle penche dans le sens du déplacement, d'autant plus que le geste est rapide (jusqu'à 35° environ), et se redresse à l'arrêt avec un léger balancement.

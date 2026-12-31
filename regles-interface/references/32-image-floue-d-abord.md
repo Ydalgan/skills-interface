@@ -2,6 +2,8 @@
 
 **Essayer** : recharge l'image.
 
+**Tags** : performance, image, chargement
+
 **Quand** : photos de produits, galerie, couverture d'article, sur une connexion moyenne.
 
 **À dire à Claude** : « blur placeholder sur les images ».

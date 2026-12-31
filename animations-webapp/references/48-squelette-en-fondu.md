@@ -2,6 +2,8 @@
 
 **Essayer** : relance le chargement.
 
+**Tags** : chargement, carte
+
 **Quand** : grille de cartes, liste, tableau de bord. La version calme de ANIM-05, à prendre quand plusieurs blocs se chargent en même temps.
 
 **À dire à Claude** : « skeleton transition, même taille que le contenu, en fondu ».

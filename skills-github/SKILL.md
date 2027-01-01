@@ -1,11 +1,11 @@
 ---
 name: skills-github
-description: Sélection de skills et de ressources publiés sur GitHub par d'autres auteurs, avec leur usage, leur lien, leur commande d'installation, leur licence et leurs pièges (unslop, frontend-design, find-skills, agent-browser, HyperFrames, grill-me, marketing skills, dqnamo lab). À utiliser quand l'utilisateur cherche un skill à installer, demande si un skill existe pour une tâche, veut retrouver un lien GitHub vu en vidéo, ou cite un code comme SKILL-01.
+description: Sélection de skills et de ressources publiés sur GitHub par d'autres auteurs, avec leur usage, leur lien, leur commande d'installation, leur licence et leurs pièges (unslop, frontend-design, find-skills, agent-browser, HyperFrames, grill-me, marketing skills, dqnamo lab, RTK). À utiliser quand l'utilisateur cherche un skill à installer, demande si un skill existe pour une tâche, veut retrouver un lien GitHub vu en vidéo, veut économiser des tokens dans Claude Code, ou cite un code comme SKILL-01.
 ---
 
 # Skills GitHub
 
-Des skills faits par d'autres, repérés dans des vidéos et retrouvés à la source. Rien n'est copié ici : chaque fiche renvoie au dépôt d'origine, qui reste à jour. Dépôts et commandes vérifiés le 27 décembre 2026, sans les installer ; le site de SKILL-08 était alors en pause.
+Des skills et outils faits par d'autres, repérés dans des vidéos ou proposés par des membres, et retrouvés à la source. Rien n'est copié ici : chaque fiche renvoie au dépôt d'origine, qui reste à jour. Dépôts et commandes vérifiés le 27 décembre 2026 (SKILL-09 : le 1er janvier 2027), sans les installer ; le site de SKILL-08 était alors en pause.
 
 ## Choisir
 
@@ -19,6 +19,7 @@ Des skills faits par d'autres, repérés dans des vidéos et retrouvés à la so
 | Clarifier un projet avant de commencer | [SKILL-06 Grill me](references/06-grill-me.md) | oui | oui |
 | Écrire pour vendre et être trouvé | [SKILL-07 Marketing skills](references/07-marketing.md) | non | oui |
 | Trouver des composants React soignés | [SKILL-08 Dqnamo Lab](references/08-dqnamo-lab.md) | avec retenue | oui |
+| Économiser des tokens dans Claude Code | [SKILL-09 RTK](references/09-rtk.md) | oui | oui |
 
 L'utilisateur choisit dans sa webapp « Skills » et désigne un skill par son code ou son nom. Ces codes sont définitifs : ne jamais les renuméroter ni les réattribuer.
 
